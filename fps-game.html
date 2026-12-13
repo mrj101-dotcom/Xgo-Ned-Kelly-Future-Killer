@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#c1440e">
-<title>Ned Kelly: Future Killer — Real Game v1.8.4</title>
+<title>Ned Kelly: Future Killer — Real Game v100.0</title>
 <style>
   *{box-sizing:border-box}
   body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0a0014;color:#eaf6ff;font-size:18px}
@@ -67,7 +67,7 @@
     #page-play.active #miniCanvas{width:88px!important;height:88px!important}
     #page-play.active #gameMsg{bottom:176px;max-width:56%;font-size:13px}
   }
-  /* v1.8.1 — Season banner menu, gold pro style (original Garland/Ned Kelly only) */
+  /* v1.8.1 — Season banner menu, gold pro style (original Xgo/Ned Kelly only) */
   header{background:#0d0d0d;border-bottom:3px solid #ffcd00}
   header h1{color:#ffcd00;letter-spacing:2px}
   .btn.gold,.season-update-btn{background:linear-gradient(180deg,#ffe066,#ffcd00 55%,#e6a800);color:#111;font-weight:bold}
@@ -87,7 +87,7 @@
   #focusWrap{display:none}
   #page-play.active #focusWrap{display:inline}
 
-  /* v1.8.3 — console-style touch controls, SMALLER (original Garland buttons, no Xbox/PlayStation logos) */
+  /* v1.8.3 — console-style touch controls, SMALLER (original Xgo buttons, no Xbox/PlayStation logos) */
   /* Left: virtual thumbstick, 100px outer circle, 48px nub. Right: 4 face buttons in a diamond, 50px each (0.05 scale). */
   #stick{display:none;position:absolute;left:10px;bottom:54px;width:100px;height:100px;border-radius:50%;background:rgba(20,10,30,.55);border:2px solid rgba(255,205,0,.5);z-index:6;touch-action:none}
   #stickNub{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5a5a6e,#23232e 70%);border:2px solid #ffcd00;pointer-events:none}
@@ -122,19 +122,142 @@
     body{font-size:17px}
     nav button,.btn{min-height:56px}
   }
+
+  /* v1.8.5 — PlayStation-style starting screen + Ned Kelly logo (original art only, no PlayStation logo/trademark) */
+  #psDash{background:linear-gradient(180deg,#0b0e1a,#101a2e 55%,#0b0e1a);border:1px solid #2a4a8a;border-radius:16px;padding:14px;margin:12px 0;overflow:hidden}
+  #psTopBar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  #psProfile{display:flex;align-items:center;gap:10px}
+  #psAvatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#ffcd00,#c1440e);color:#111;font-weight:bold;display:flex;align-items:center;justify-content:center;font-size:20px;border:2px solid #fff}
+  #psProfile .ps-name{font-weight:bold;font-size:18px}
+  #psProfile .ps-sub{font-size:13px;color:#9db4d8}
+  #psClock{font-size:14px;color:#cfe0ff;display:flex;gap:8px;align-items:center}
+  #psSettingsBtn{background:#1c2a4a;color:#fff;border:1px solid #4a6aa8;border-radius:8px;padding:8px 12px;font-size:14px;cursor:pointer;min-height:44px}
+  /* v1.8.6 — simpler front page: one small profile line, one big START GAME button. */
+  #psProfileLine{font-size:14px;color:#cfe0ff}
+  #startBtnBig{display:block;width:100%;max-width:420px;margin:10px auto 4px;font-size:22px;padding:16px 20px;min-height:60px}
+  #psLogo{text-align:center;margin:8px 0 4px}
+  #nedLogoCanvas{display:block;margin:0 auto;max-width:100%;height:auto}
+  #psLogo h2{margin:2px 0 0;color:#ffcd00;font-size:34px;letter-spacing:4px}
+  #psLogo p{margin:0;color:#eaf6ff;font-size:16px;letter-spacing:6px;font-weight:bold}
+  #psTiles{display:flex;gap:10px;overflow-x:auto;padding:12px 2px;scroll-snap-type:x mandatory}
+  .ps-tile{flex:0 0 150px;min-height:150px;scroll-snap-align:center;border-radius:14px;padding:12px;cursor:pointer;border:2px solid transparent;color:#fff;text-align:left;background:#1c2a4a;transition:transform .15s,border-color .15s,box-shadow .15s}
+  .ps-tile.featured{flex-basis:260px;min-height:190px;background:linear-gradient(135deg,#c1440e,#ffcd00 70%,#7b00ff);color:#111}
+  .ps-tile.wide{flex-basis:200px;background:#123a2e}
+  .ps-tile.blue{background:#0d2a6e}.ps-tile.purple{background:#3a1a5e}.ps-tile.teal{background:#0a4a4a}.ps-tile.red{background:#5e1a1a}
+  .ps-tile .ps-icon{font-size:34px;display:block;margin-bottom:6px}
+  .ps-tile h3{margin:4px 0;font-size:18px}
+  .ps-tile p{margin:0;font-size:13px;opacity:.9}
+  .ps-tile.focused{transform:scale(1.07);border-color:#ffcd00;box-shadow:0 0 0 3px rgba(255,205,0,.5),0 8px 22px rgba(0,0,0,.5);z-index:2}
+  #psNav{display:flex;align-items:center;justify-content:center;gap:12px}
+  #psNav button{background:#1c2a4a;color:#ffcd00;border:2px solid #ffcd00;border-radius:8px;font-size:20px;padding:6px 14px;cursor:pointer;min-height:44px}
+  #psDots{display:flex;gap:8px;justify-content:center}
+  #psDots button{width:12px;height:12px;border-radius:50%;border:0;background:#5a6b8a;cursor:pointer;padding:0}
+  #psDots button.on{background:#ffcd00}
+  #pauseOverlay{display:none;position:absolute;inset:0;z-index:9;background:rgba(5,0,20,.78);color:#fff;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px}
+  #pauseOverlay h2{color:#ffcd00;font-size:30px;margin:0 0 8px}
+  @media (max-width:640px){ #psLogo h2{font-size:26px} .ps-tile{flex-basis:130px;min-height:140px} .ps-tile.featured{flex-basis:220px;min-height:170px} }
+
+  /* v100.0 — alignment system: one spacing scale, everything stays in line.
+     Header / nav / HUD / play bar share the same gap and padding; on a 375px
+     phone the nav scrolls sideways instead of wrapping, the HUD wraps cleanly,
+     and no panel overflows the viewport. */
+  header{padding:12px 16px}
+  nav{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin}
+  nav button{flex:0 0 auto}
+  #hud{align-items:center}
+  #hud span{white-space:nowrap}
+  .crypto-chip{background:#1c1a2e;border:1px solid #f7931a;border-radius:20px;padding:4px 10px;font-weight:bold;color:#f7931a}
+  @media (max-width:375px){
+    header h1{font-size:19px;letter-spacing:1px}
+    .badge{font-size:12px;padding:3px 8px}
+    body{font-size:16px}
+    #hud{font-size:12px;gap:4px 8px;padding:5px 8px}
+    #page-play.active #playBar .btn{font-size:12px}
+    #psLogo h2{font-size:24px;letter-spacing:3px}
+    .cod-grid{grid-template-columns:1fr}
+    main{padding:10px}
+    .card{padding:12px}
+  }
+  /* v1.8.7 — lobby / ranked / store / pass screens, in the STYLE of a modern mobile shooter (original Ned Kelly art only, no copied branding, logo, names, characters or images). In-game coins only — no real money. */
+  .cod-page{background:linear-gradient(180deg,#14100a,#1a1a24 45%,#0d0d14);border:1px solid #ffcd00;border-radius:14px;padding:14px;margin:12px 0}
+  .cod-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}
+  .cod-player{display:flex;gap:10px;align-items:center;background:rgba(0,0,0,.45);border:1px solid #5a5a6e;border-radius:10px;padding:8px 12px}
+  .cod-avatar{width:48px;height:48px;border-radius:8px;background:linear-gradient(135deg,#ffcd00,#c1440e);color:#111;font-weight:bold;display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid #fff}
+  .cod-player .cod-name{font-weight:bold;font-size:18px}
+  .cod-player .cod-sub{font-size:13px;color:#cfe0ff}
+  .cod-currency{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .cod-coins{background:#1c1a2e;border:1px solid #ffcd00;border-radius:20px;padding:8px 12px;font-weight:bold;color:#ffcd00}
+  .cod-note{background:#2a0a1e;border-left:4px solid #ffcd00;padding:10px;border-radius:8px;margin:10px 0;font-size:15px}
+  .cod-grid{display:grid;grid-template-columns:190px 1fr 230px;gap:12px;align-items:start}
+  .cod-left,.cod-right{display:flex;flex-direction:column;gap:8px}
+  .cod-menu-btn{background:#23232e;color:#fff;border:1px solid #5a5a6e;border-left:5px solid transparent;border-radius:8px;padding:12px;font-size:16px;font-weight:bold;text-align:left;cursor:pointer;min-height:52px}
+  .cod-menu-btn.on{background:#eaf6ff;color:#111;border-left-color:#ffcd00}
+  .cod-menu-btn.gold{background:#ffcd00;color:#111}
+  .cod-hero{width:100%;height:auto;display:block;border-radius:12px;border:1px solid #5a5a6e;background:#2a1608}
+  .cod-hero-title{text-align:center;margin:8px 0 0;color:#ffcd00;font-size:20px;letter-spacing:2px}
+  .cod-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .cod-tile{background:#1c1a2e;border:1px solid #5a5a6e;border-radius:10px;padding:10px;cursor:pointer;color:#fff;text-align:left;min-height:64px}
+  .cod-tile b{display:block;font-size:16px}
+  .cod-tile span{font-size:13px;color:#cfe0ff}
+  .cod-gold-go{background:linear-gradient(180deg,#ffe066,#ffcd00 55%,#e6a800);color:#111;font-weight:bold;border:0;border-radius:8px;padding:14px 44px;font-size:22px;cursor:pointer;min-height:60px}
+  .cod-ghost{background:#23232e;color:#fff;border:1px solid #8a8aa0;border-radius:8px;padding:12px 18px;font-size:16px;cursor:pointer;min-height:52px}
+  .cod-bottom{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .cod-rank-card{background:linear-gradient(180deg,#3a2a1a,#1c1410);border:1px solid #ffcd00;border-radius:12px;padding:14px;text-align:center}
+  .cod-rank-card .cod-rank{font-size:22px;font-weight:bold;color:#ffcd00}
+  .cod-progress{height:12px;background:#3a1a5e;border-radius:6px;overflow:hidden;margin:8px 0}
+  .cod-progress i{display:block;height:100%;background:#ffcd00;width:1%}
+  .cod-rewards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+  .cod-reward{background:#2a2438;border:1px solid #7a5aa0;border-radius:10px;padding:10px;text-align:center;font-size:13px}
+  .cod-reward b{display:block;font-size:22px;margin-bottom:4px}
+  .cod-store-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+  .cod-item{background:#1c1a2e;border:1px solid #5a5a6e;border-radius:12px;padding:12px;text-align:left;color:#fff}
+  .cod-item b{display:block;font-size:16px}
+  .cod-item span{font-size:13px;color:#cfe0ff}
+  .cod-item .cod-price{display:block;margin:8px 0;color:#ffcd00;font-weight:bold}
+  .cod-item button{width:100%}
+  .cod-item.owned{border-color:#00e5a0}
+  .cod-pass-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:10px}
+  .cod-pass-card{background:#1c1a2e;border:1px solid #5a5a6e;border-radius:12px;padding:12px;color:#fff;text-align:left}
+  .cod-pass-card .cod-new{background:#00c853;color:#fff;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:bold}
+  .cod-pass-card h3{margin:8px 0 4px;font-size:17px}
+  @media (max-width:640px){ .cod-grid{grid-template-columns:1fr} .cod-left,.cod-right{flex-direction:row;overflow-x:auto} .cod-menu-btn{flex:0 0 auto;min-width:150px} .cod-rewards{grid-template-columns:repeat(2,1fr)} }
 </style>
 </head>
 <body>
-<header><h1>NED KELLY: FUTURE KILLER</h1><span class="badge">v1.8.4 &bull; US$19 one-off &bull; 2077 &bull; AI engine</span></header>
+<header><h1>NED KELLY: FUTURE KILLER</h1><span class="badge">v100.0 &bull; US$19 one-off &bull; 2077 &bull; AI engine</span></header>
 <nav>
-  <button data-page="menu" class="active">Menu</button>
+  <button data-page="menu">Menu</button>
   <button data-page="play">Play</button>
   <button data-page="how">How to play</button>
   <button data-page="score">Score</button>
   <button data-page="multiplayer">Multiplayer</button>
+  <button data-page="lobby" class="active">Lobby</button>
+  <button data-page="ranked">Ranked</button>
+  <button data-page="store">Store</button>
+  <button data-page="pass">Battle Pass</button>
 </nav>
 <main>
-  <section class="page active" id="page-menu">
+  <section class="page" id="page-menu">
+    <div id="psDash">
+      <div id="psTopBar">
+        <div id="psProfileLine">NK &bull; <span id="psPlayerName">Player 1</span> &bull; Best: <span id="psBestScore">0</span> &bull; Season 1</div>
+        <div id="psClock"><span id="psTime">--:--</span><button id="psSettingsBtn" type="button">&#9881; Settings</button></div>
+      </div>
+      <div id="psLogo">
+        <canvas id="nedLogoCanvas" width="520" height="200" aria-label="Ned Kelly logo — original iron helmet silhouette drawn in code"></canvas>
+        <h2>NED KELLY</h2>
+        <p>FUTURE KILLER</p>
+      </div>
+      <button class="btn gold" id="startBtnBig" type="button">&#9654; START GAME</button>
+      <button class="btn ghost" id="menuLobbyBtn" type="button" style="display:block;width:100%;max-width:420px;margin:6px auto">Open Lobby</button>
+      <div id="psTiles" aria-label="Game tiles">
+        <button class="ps-tile featured" id="tilePlay" type="button"><span class="ps-icon">&#9654;</span><h3>Play / Start Game</h3><p>Story, Free Roam or Wave Arena — tap to play now.</p></button>
+        <button class="ps-tile wide" id="tileMissions" type="button"><span class="ps-icon">&#9873;</span><h3>Missions</h3><p>5 story missions — hideout, rescue, defend, escape.</p></button>
+        <button class="ps-tile blue" id="tileMultiplayer" type="button"><span class="ps-icon">&#128101;</span><h3>Multiplayer</h3><p>Co-op with a friend — peer-to-peer, revive your mate.</p></button>
+        <button class="ps-tile purple" id="tileSettings" type="button"><span class="ps-icon">&#9881;</span><h3>Settings</h3><p>Difficulty, sound, sensitivity, weather.</p></button>
+      </div>
+      <div id="psNav"><button id="psPrev" type="button" aria-label="Previous tile">&#8249;</button><div id="psDots"><button aria-label="Tile 1"></button><button aria-label="Tile 2"></button><button aria-label="Tile 3"></button><button aria-label="Tile 4"></button></div><button id="psNext" type="button" aria-label="Next tile">&#8250;</button></div>
+    </div>
     <div id="seasonCarousel">
       <canvas id="seasonBanner" width="1200" height="630"></canvas>
       <button class="season-arrow" id="seasonPrev" aria-label="Previous banner">&#8249;</button>
@@ -142,11 +265,15 @@
       <div id="seasonDots"><button aria-label="Banner 1"></button><button aria-label="Banner 2"></button><button aria-label="Banner 3"></button></div>
     </div>
     <div id="updateBar">
-      <p>Update found. v1.8.4 is here — Reload is now a square PlayStation-style □ button above the face-button diamond.</p>
-      <p class="ver">(Version #: 1.8.4)</p>
+      <p>Update found — v100.0 is here. (Version #: 100.0)</p>
       <button class="season-update-btn" id="updateNowBtn">UPDATE NOW</button>
     </div>
-    <div class="card"><h2>Brain Interface — input your way</h2>
+    <div class="card" id="dailyCard"><h2>Daily challenges — today</h2>
+      <p>New challenges every day. Complete them in-game for bonus Outback Coins — in-game only, no real money.</p>
+      <ul id="dailyList"><li>Loading daily challenges…</li></ul>
+      <p class="hint" id="dailyNote">Play a game to track today&apos;s challenges.</p>
+    </div>
+    <div class="card" id="bciCard"><h2>Brain Interface — input your way</h2>
       <p>Play with keyboard, touch, voice, dwell aiming, a single switch — or a simulated brain interface for testing. <strong>No real brain-signal decoder, no Neuralink, no mind-reading, no medical BCI is in this game.</strong> Bluetooth / Serial below are hooks for a future device only — a real BCI would need an approved medical device, clinical approval and your consent. See <strong>BRAIN_INTERFACE.md</strong>.</p>
       <label for="bciModeSelect">Brain Interface input mode</label>
       <select id="bciModeSelect"><option value="off" selected>Off — keyboard + touch (default)</option><option value="simulated">Simulated BCI — focus + dwell to aim, hold to fire</option><option value="voice">Voice commands — say "fire", "reload", "forward"</option><option value="dwell">Dwell aim — stare at a target to fire</option><option value="switch">Single-switch — one button cycles the controls</option></select>
@@ -157,12 +284,17 @@
       </div>
       <p class="hint" id="bciStatus">Brain Interface: off. Simulated BCI, voice, dwell and single-switch all work today in this file — no device needed. Bluetooth / Serial hooks need a future device and your permission.</p>
     </div>
-    <div class="card"><h2>Future Killer — Neo-Outback City, 2077</h2>
+    <details class="card" id="aboutDetails"><summary><strong>About this game — story, how to win &amp; what&apos;s new</strong> (tap to expand)</summary><h2>Future Killer — Neo-Outback City, 2077</h2>
       <p>It is 2077. Ned Kelly — reimagined as a futuristic outlaw hero in neon iron armour — patrols the Neo-Outback: red dust, gum trees, sunset skies and outback towns, with a neon sun on the horizon. Robot outlaws roam the streets and shoot light bolts back at you. You are Ned, the future killer. Tag them with your Neon Blaster, watch your health and ammo, and play the story. Energy cores are bonus targets worth 10 points. No gore, no real weapons, no copied maps or characters. This is fiction — a futuristic reimagining, not history.</p>
       <p><strong>Story missions (5 now):</strong> 1. Reach the hideout &nbsp;|&nbsp; 2. Tag 10 robot outlaws &nbsp;|&nbsp; 3. Rescue the trapped civilian robot &nbsp;|&nbsp; 4. Defend the hideout — tag the attacking wave &nbsp;|&nbsp; 5. Escape in the vehicle. Or pick <strong>Free Roam</strong> to explore the city, or <strong>Wave Arena</strong> for the original 5-wave game. <strong>Multiplayer:</strong> co-op against robot waves with a friend — Create / Join a lobby from the Multiplayer page.</p>
       <p><strong>v1.8.1 — GTA 6-style AI + bigger world + multiplayer:</strong> a 28&times;28 open world (was 20&times;20) with more gum trees, rocks, buildings and roads, a day/night cycle and a dust-storm toggle. Robot outlaws now run a whole new AI brain: each one remembers where it last saw you, scores its goals (hunt, flank, distract, investigate, guard, protect, regroup, retreat, surrender) and picks the best — squads share what they know, one distracts while others flank, and a losing squad retreats together. Civilians remember if you helped or hurt them, and warn each other. Traffic and world events run on the same brain. Two new story missions (rescue a civilian robot, defend the hideout). Online multiplayer is peer-to-peer (WebRTC, no game server) — see the Multiplayer page. Simple in-code AI, not AAA, not Rockstar.</p>
       <p><strong>v1.8.1 — fixed controls + realistic look:</strong> the whole game now fits on ONE screen — HUD on top, D-pad bottom-left, FIRE and AIM bottom-right, all on-screen, no scrolling on phone or desktop. Walls, floor, sky, robots and the gun are shaded and textured in code, and the menu has a new Season 1 banner. Story Mission 4 can no longer soft-lock (its attackers now only spawn on open ground).</p>
-      <p><strong>v1.8.3 — smaller console-style controls (0.05 size):</strong> left side is a virtual thumbstick (100px circle, 48px nub — drag it to move, like a console left stick), right side is a 4-button diamond, 50px each (0.05 scale): top Y/AIM (yellow), left X/SHOOT (blue), right B/KNEEL (red), bottom A/JUMP (green), each labelled with its action. Jump (Space / A): a short hop, you can still shoot while jumping. Kneel (C / B, toggle): slower, steadier aim, robot bolts do half damage. Pause is a compact shoulder-style pill (44px tall); Reload was a pill in the bottom bar in v1.8.3 and is a square button in v1.8.4 (see below). Original Garland buttons only — no Xbox/PlayStation logos or artwork.</p>
+      <p><strong>v1.8.3 — smaller console-style controls (0.05 size):</strong> left side is a virtual thumbstick (100px circle, 48px nub — drag it to move, like a console left stick), right side is a 4-button diamond, 50px each (0.05 scale): top Y/AIM (yellow), left X/SHOOT (blue), right B/KNEEL (red), bottom A/JUMP (green), each labelled with its action. Jump (Space / A): a short hop, you can still shoot while jumping. Kneel (C / B, toggle): slower, steadier aim, robot bolts do half damage. Pause is a compact shoulder-style pill (44px tall); Reload was a pill in the bottom bar in v1.8.3 and is a square button in v1.8.4 (see below). Original Xgo buttons only — no Xbox/PlayStation logos or artwork.</p>
+      <p><strong>v1.8.5 — better game + PlayStation-style starting screen + Ned Kelly logo:</strong> the starting screen is now a dashboard — profile card top-left, time and Settings top-right, the original Ned Kelly iron-helmet logo front and centre, and mixed-size tiles (big featured Play tile, wide Missions tile, smaller Multiplayer / Brain Interface / Settings / How to Play tiles) you can swipe or arrow through, with a focused tile that grows and glows. No PlayStation logo or artwork — original Xgo / Ned Kelly branding only. Gameplay is better too: health and ammo pickups, combo scoring, aiming does double damage, easier Easy mode (1-hit robots), clearer objectives, hitmarker + screen shake, rain weather, smoother movement and aim, FPS counter, working sensitivity / volume / invert-look settings, and your best score now saves on this device.</p>
+      <p><strong>v100.0 — crypto coins, levels, daily challenges, alignment &amp; performance (13 Dec 2026):</strong> in-game crypto coins (Bitcoin ₿ +50, Morpho M +40, Ethereum Ξ +35, Solana ◎ +25) spawn around Neon Outback City — collect them on foot for score and Outback Coins, in-game only, no real crypto, no real money, no real trading. Levels: every 500 points = level up (+50 bonus, level-up sound). Streak bonus: tagging robots without taking a hit builds a streak (best streak saved on this device). Daily challenges on the Menu page (tag 20 robots, collect 4 crypto coins, reach Wave 3) — new each day, tracked in-game. Alignment: one spacing system, HUD / nav / play bar line up on a 375px phone and desktop, no overlap, no horizontal scroll. Performance: HUD elements cached (no repeated DOM lookups each tick), minimap redraws only every 3rd frame, raycast unchanged at 2px columns. All v1.8.8 features kept; version numbers are labels — the work above is the real upgrade.</p>
+      <p><strong>v1.8.8 — version bump only (13 Dec 2026):</strong> no gameplay changes — version number updated in the title, header badge, update bar and footer. All v1.8.7 features kept.</p>
+      <p><strong>v1.8.7 — lobby, ranked, store &amp; battle pass (modern mobile-shooter style, original art only):</strong> a new Lobby is now the front page — player card top-left, Outback Coins top (in-game coins earned by playing, no real money), a Ned Kelly soldier with a rifle in an outback sunset drawn in code, left tiles, right menu (Ranked / Multiplayer / Battle Royale / DMZ: Recon / Tournament) and a gold GO button. Ranked shows a Season 1 badge, Rookie I rank card (1/200, local progress only) and a rewards row. Store and Battle Pass sell in-game items for Outback Coins only — no real-money purchases, no gambling, no loot boxes for real money. All v1.8.6 features kept.</p>
+      <p><strong>v1.8.6 — better buildings &amp; cars, 5 weapons, cleaner front page:</strong> buildings now have windows (some lit), doors, pitched or flat corrugated roofs, chimneys, awnings and signs — houses, shops, pubs, sheds and garages, each a different type. Cars are now detailed utes, sedans, trucks and police cars with wheels and hubs, windows, headlights and taillights, bumpers, grilles and number plates, plus the driveable vehicle. Five weapons: Pistol, Shotgun, Semi-Automatic, Machine Gun and LMG — each with its own damage, fire rate, range, ammo, reload time, sound and gun model in code; switch with keys 1–5 or the Weapon button by the ammo bar. The starting screen is simpler now — Ned Kelly logo, big START GAME, Season 1 banner and 4 tiles (Play, Missions, Multiplayer, Settings); the long About text is collapsed. The play bottom bar is slimmer too — the duplicate Reload pill is gone (Reload is the square □ button above the diamond, or R); Settings lives only on the starting screen. All v1.8.5 features kept.</p>
       <p><strong>v1.8.4 — square Reload button (Joel asked for Reload as a square):</strong> Reload is now a 50px x 50px SQUARE button (□, pink like the PlayStation square button, labelled RELOAD) in the console-control area, centred above the 4-button diamond (right:58px, bottom:212px) — same 50px size as the face buttons, square corners (6px radius, not a pill, not a circle). Tap it, press R, say "reload", or use bciCommand("reload") — all still reload (12 shots, about 1 second). Pause stays a compact pill (44px tall). Thumbstick 100px / 48px nub and the 50px face-button diamond are unchanged.</p>
       <p><strong>v1.8.1 — AI engine (whole new build):</strong> memory + goals + utility scoring + squad coordination — see <strong>AI_ENGINE.md</strong>. The old patrol/chase/flee/cover state machine is gone. Simple AI in code — not a real AAA AI.</p>
       <p><strong>v1.6.0 — outback, 1080p, gun in hand:</strong> Outback theme as the default — red dust, gum trees, sunset sky, distant red mesas and outback buildings. The game canvas is now 1920×1080 (1080p, scaled to fit your screen or phone). You can see your Neon Blaster held in two realistic hands at the bottom of the screen — it kicks when you fire and drops while you reload. Realistic sound effects, all made in code: gun fire, reload clicks, footsteps, vehicle engine, robot bolts, wave-clear and win jingles. Still single-file, offline, no external requests.</p>
@@ -171,8 +303,8 @@
         <button class="btn" id="startBtn">Start game</button>
         <button class="btn gold" id="howBtn">How to play</button>
       </div>
-    </div>
-    <div class="card"><h2>Choose difficulty</h2>
+    </details>
+    <div class="card" id="settingsCard"><h2>Choose difficulty</h2>
       <label for="difficultySelect">Difficulty</label>
       <select id="difficultySelect"><option value="easy">Easy — robot outlaws slow, 8 damage, 5 lives</option><option value="normal" selected>Normal — robot outlaws medium, 10 damage, 3 lives</option><option value="hard">Hard — robot outlaws fast, 14 damage, 2 lives</option></select>
       <label for="modeSelect">Game mode</label>
@@ -185,15 +317,140 @@
       <label for="playerName">Player name</label>
       <input id="playerName" maxlength="20" value="Player 1">
       <label><input type="checkbox" id="soundToggle" checked style="width:auto"> Sound on (simple tones)</label>
+      <label for="sensitivityRange">Look sensitivity — <span id="sensitivityNow">100%</span></label>
+      <input type="range" id="sensitivityRange" min="50" max="200" value="100" step="10">
+      <label for="volumeRange">Volume — <span id="volumeNow">80%</span></label>
+      <input type="range" id="volumeRange" min="0" max="100" value="80" step="5">
+      <label><input type="checkbox" id="invertLook" style="width:auto"> Invert look (drag left to look right)</label>
+      <label><input type="checkbox" id="rainToggle" style="width:auto"> Rain weather — wet outback, streaks in the air</label>
       <label><input type="checkbox" id="aiToggle" checked style="width:auto"> AI engine on (GTA-style AI: patrol / chase / cover / traffic / civilians)</label>
       <p class="hint">Tip: click the game screen first, then use your mouse to look. On a phone, drag on the screen to look and tap FIRE. Press R to reload. Your Neon Blaster and both hands are shown at the bottom of the screen in 1080p — it kicks when you fire and drops while you reload.</p>
     </div>
-    <div class="card"><h2>How to win</h2>
+    <details class="card"><summary><strong>How to win &amp; the story</strong> (tap to expand)</summary><h2>How to win</h2>
       <p><strong>Story:</strong> Mission 1 — reach the green hideout. Mission 2 — tag 10 robot outlaws. Mission 3 — get in the gold vehicle (press E) and drive to the blue escape zone. Wanted level rises when robots spot you — more stars means more robots and faster bolts. <strong>Wave Arena:</strong> clear Wave 1 to Wave 5. If your health reaches 0 you lose a life and restart the wave with full health. Lose all your lives and it is game over — your score is saved on this page only.</p>
     </div>
     <div class="card"><h2>The story — 2077</h2>
       <p>Two hundred years after the real Ned Kelly, a new Ned Kelly walks Neo-Outback City in neon iron armour. The city is run by robot outlaws. Kelly is the future killer — the outlaw hero who tags them, one wave at a time, and takes the city back.</p>
       <p><strong>Fictional only:</strong> this is a futuristic reimagining of Ned Kelly, not history. The real Ned Kelly was an Australian bushranger of the 1870s, famous for his iron helmet and armour. This game imagines him in 2077 — neon armour, a light blaster, and a city full of robots. No real person is shown, and nothing here is a true account of Ned Kelly's life.</p>
+    </details>
+  </section>
+
+
+  <section class="page active" id="page-lobby">
+    <div class="cod-page">
+      <div class="cod-top">
+        <div class="cod-player"><div class="cod-avatar">NK</div><div><div class="cod-name"><span id="lobbyPlayerName">Player 1</span> &bull; LV. 10</div><div class="cod-sub">Best score: <span id="lobbyBest">0</span> &bull; Season 1: Neo-Outback</div></div></div>
+        <div class="cod-currency"><span class="cod-coins">&#9679; <span id="coinNow">0</span> Outback Coins</span><span class="cod-coins">&#9733; <span id="coinNow2">0</span></span><button class="cod-ghost" id="lobbySettingsBtn" type="button">&#9881; Settings</button></div>
+      </div>
+      <p class="cod-note"><strong>In-game only.</strong> Outback Coins are earned by playing — you get coins at the end of each game. No real-money purchases, no gambling, no loot boxes for real money. Ranked, Battle Royale and Tournament below are local in-game modes — there is no real online matchmaking, no real leaderboard and no real server in this file.</p>
+      <div class="cod-grid">
+        <div class="cod-left">
+          <button class="cod-tile" id="lobbyVehicleTile" type="button"><b>&#128663; Gold Ute</b><span>Driveable vehicle — plate NED-77</span></button>
+          <button class="cod-tile" id="lobbySeasonTile" type="button"><b>&#127774; Season 1: Neo-Outback</b><span>Red dust, sunset, iron helmet</span></button>
+          <button class="cod-tile" id="lobbyStoreTile" type="button"><b>&#128722; Store</b><span>In-game skins &amp; gear — coins only</span></button>
+          <button class="cod-tile" id="lobbyEventsTile" type="button"><b>&#127775; Events</b><span>Daily outback challenges — play to earn coins</span></button>
+        </div>
+        <div>
+          <canvas class="cod-hero" id="lobbyHeroCanvas" width="900" height="420" aria-label="Ned Kelly soldier with a rifle in an outback sunset, drawn in code"></canvas>
+          <p class="cod-hero-title">NED KELLY &bull; FUTURE KILLER &bull; SEASON 1</p>
+          <div class="cod-tiles">
+            <button class="cod-tile" id="lobbyPlayTile" type="button"><b>&#9654; Play — Story</b><span>5 missions, hideout to escape</span></button>
+            <button class="cod-tile" id="lobbyWavesTile" type="button"><b>&#9873; Wave Arena</b><span>Clear 5 waves of robot outlaws</span></button>
+          </div>
+        </div>
+        <div class="cod-right">
+          <button class="cod-menu-btn gold" id="lobbyRankedBtn" type="button">RANKED &bull; S1</button>
+          <button class="cod-menu-btn" id="lobbyMultiBtn" type="button">MULTIPLAYER</button>
+          <button class="cod-menu-btn" id="lobbyRoyaleBtn" type="button">BATTLE ROYALE</button>
+          <button class="cod-menu-btn" id="lobbyDmzBtn" type="button">DMZ: RECON</button>
+          <button class="cod-menu-btn" id="lobbyTourneyBtn" type="button">TOURNAMENT</button>
+          <p class="cod-note" style="margin:0">Battle Royale = Wave Arena with more robots. DMZ: Recon = Free Roam, explore and tag. Tournament = Ranked solo progress.</p>
+        </div>
+      </div>
+      <div class="cod-bottom">
+        <button class="cod-ghost" id="loadoutBtn" type="button">&#128230; LOADOUT — <span id="loadoutNow">Pistol</span></button>
+        <span id="lobbyMsg" style="font-size:15px">Ready, Ned? Pick a mode and press GO.</span>
+        <button class="cod-gold-go" id="lobbyGoBtn" type="button">GO</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-ranked">
+    <div class="cod-page">
+      <div class="cod-top"><h2 style="margin:0;color:#ffcd00">RANKED MATCH &bull; SEASON 1</h2><button class="cod-ghost" id="rankedBackBtn" type="button">&larr; Lobby</button></div>
+      <p class="cod-note">Local ranked progress only — your rank is earned by playing on this device. No online leaderboard, no real matchmaking, no real server.</p>
+      <div class="cod-grid">
+        <div class="cod-left">
+          <button class="cod-menu-btn on" type="button">MULTIPLAYER</button>
+          <button class="cod-menu-btn" id="rankedRoyaleBtn" type="button">BATTLE ROYALE</button>
+          <button class="cod-menu-btn" id="rankedDmzBtn" type="button">DMZ: RECON</button>
+        </div>
+        <div>
+          <canvas class="cod-hero" id="rankBadgeCanvas" width="900" height="420" aria-label="Season 1 rank badge with an iron helmet, drawn in code"></canvas>
+          <p class="cod-hero-title">SEASON 1 &bull; NEO-OUTBACK &bull; RANKED</p>
+        </div>
+        <div class="cod-right">
+          <div class="cod-rank-card"><div class="cod-rank">&#9733; ROOKIE I</div><div><span id="rankProgressNow">1</span>/200</div><div class="cod-progress"><i id="rankProgressFill"></i></div><button class="cod-ghost" id="viewRewardsBtn" type="button">VIEW REWARDS</button></div>
+        </div>
+      </div>
+      <div class="cod-rewards" id="rankRewards">
+        <div class="cod-reward"><b>&#127991;</b>S1 Badge<span>Season 1 rank badge</span></div>
+        <div class="cod-reward"><b>&#128298;</b>Dust Gold Pistol<span>In-game skin — 200 coins in Store</span></div>
+        <div class="cod-reward"><b>&#9679; 100</b>Outback Coins<span>Earned by playing</span></div>
+        <div class="cod-reward"><b>&#128444;</b>Iron Frame<span>Profile frame — 150 coins in Store</span></div>
+      </div>
+      <p id="rankedMsg" style="font-size:15px">Win games to climb from Rookie I. Your progress is <span id="rankProgressNow2">1</span>/200.</p>
+      <div class="cod-bottom"><button class="cod-ghost" id="rankedDetailsBtn" type="button">&#9776; DATA DETAILS</button><button class="cod-gold-go" id="rankedGoBtn" type="button">GO</button></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-store">
+    <div class="cod-page">
+      <div class="cod-top"><h2 style="margin:0;color:#ffcd00">STORE</h2><span class="cod-coins">&#9679; <span id="coinStoreNow">0</span> Outback Coins</span></div>
+      <p class="cod-note"><strong>IN-GAME ONLY.</strong> Everything here is bought with Outback Coins earned by playing. No real-money purchases, no gambling, no loot boxes for real money, nothing for sale for cash. If you do not have enough coins, play a game to earn more.</p>
+      <div class="cod-grid">
+        <div class="cod-left">
+          <button class="cod-menu-btn on" data-store-filter="all" type="button">&#9733; FEATURED</button>
+          <button class="cod-menu-btn" data-store-filter="weapons" type="button">&#128077; FOR YOU</button>
+          <button class="cod-menu-btn" data-store-filter="crates" type="button">&#9638; LUCKY BOX</button>
+          <button class="cod-menu-btn" data-store-filter="crates" type="button">&#128230; STRONGBOX</button>
+          <button class="cod-menu-btn" data-store-filter="crates" type="button">&#128451; CRATES</button>
+        </div>
+        <div>
+          <canvas class="cod-hero" id="storeHeroCanvas" width="900" height="420" aria-label="Featured LMG with a gold finish, drawn in code"></canvas>
+          <p class="cod-hero-title">NEO-OUTBACK POWER PACK &bull; DEFEAT THE ENEMY WITH THE LMG!</p>
+          <p id="storeMsg" style="font-size:15px">Featured: Dust Storm LMG — 400 Outback Coins. Tap BUY on any item below.</p>
+          <button class="cod-gold-go" id="storeGoBtn" type="button">GO</button>
+        </div>
+        <div class="cod-right">
+          <button class="cod-tile" id="storeCardDust" type="button"><b>Red Dust</b><span>Outback sunset skin pack</span></button>
+          <button class="cod-tile" id="storeCardUte" type="button"><b>Sunset Ute</b><span>Gold ute paint — 400 coins</span></button>
+          <button class="cod-tile" id="storeCardHelmet" type="button"><b>Iron Helmet</b><span>Profile frame — 150 coins</span></button>
+        </div>
+      </div>
+      <div class="cod-store-grid" id="storeGrid"></div>
+      <div class="cod-bottom"><button class="cod-ghost" id="storeBackBtn" type="button">&larr; Lobby</button><span>Outback Coins: <b id="coinStoreNow2">0</b> — earned by playing, never bought.</span></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-pass">
+    <div class="cod-page">
+      <div class="cod-top"><h2 style="margin:0;color:#ffcd00">BATTLE PASS</h2><span class="cod-coins">&#9679; <span id="coinPassNow">0</span> Outback Coins</span></div>
+      <p class="cod-note"><strong>Battle Pass Vault — in-game only.</strong> Pass cards are unlocked with Outback Coins earned by playing. No real-money purchases. Once unlocked, a card is yours on this device.</p>
+      <div class="cod-grid">
+        <div class="cod-left">
+          <button class="cod-menu-btn on" id="passTabBtn" type="button">BATTLE PASS</button>
+          <button class="cod-menu-btn" id="passGroundBtn" type="button">GROUND FORCES</button>
+          <button class="cod-menu-btn" id="passVaultBtn" type="button">BP VAULT</button>
+        </div>
+        <div>
+          <canvas class="cod-hero" id="passHeroCanvas" width="900" height="420" aria-label="Battle Pass vault banner with an iron helmet, drawn in code"></canvas>
+          <p class="cod-hero-title">BATTLE PASS VAULT &bull; SEASON 1 &bull; NEO-OUTBACK</p>
+          <p id="passMsg" style="font-size:15px">Pick a pass card below to unlock it with Outback Coins.</p>
+        </div>
+        <div class="cod-right"><button class="cod-ghost" id="passBackBtn" type="button">&larr; Lobby</button><button class="cod-gold-go" id="passGoBtn" type="button">GO</button></div>
+      </div>
+      <div class="cod-pass-grid" id="passGrid"></div>
     </div>
   </section>
 
@@ -207,16 +464,24 @@
       <span>Wanted: <span id="wantedNow">0</span>/5</span>
       <span>AI: <span id="aiNow">Patrol</span></span>
       <span>Vehicle: <span id="vehicleNow">On foot</span></span>
+      <span>Weapon: <span id="weaponNow">Pistol</span></span>
       <span>Stance: <span id="stanceNow">Standing</span></span>
       <span>City: <span id="ambienceNow">Night Neon</span></span>
       <span>Time: <span id="timeNow">Day</span></span>
       <span>Players: <span id="playersNow">1</span></span>
       <span>Event: <span id="eventNow">—</span></span>
+      <span>Combo: <span id="comboNow">x1</span></span>
+      <span class="crypto-chip">Crypto: <span id="cryptoNow">0</span></span>
+      <span>Level: <span id="levelNow">1</span></span>
+      <span>Streak: <span id="streakNow">0</span></span>
+      <span>Objective: <span id="objectiveNow">—</span></span>
+      <span>FPS: <span id="fpsNow">—</span></span>
       <span id="focusWrap">Focus: <span id="focusNow">0</span>%</span>
     </div>
     <div class="row barrow">
       <div class="barwrap">Health: <span id="healthNow">100</span><div id="healthBar"><div id="healthFill"></div></div></div>
       <div class="barwrap">Ammo: <span id="ammoNow">12</span>/12<div id="ammoBar"><div id="ammoFill"></div></div><div id="reloadBar" style="display:none"><div id="reloadFill"></div></div></div>
+      <button class="btn" id="weaponBtn" type="button" style="min-width:150px">Weapon: Pistol (1–5)</button>
     </div>
     <div class="wrap" style="margin-top:10px"><canvas id="gameCanvas" width="1920" height="1080"></canvas><div id="crosshair">+</div></div>
     <p class="hint" id="missionNow">Mission: —</p>
@@ -227,12 +492,12 @@
       <button class="btn gold" id="fireBtn">FIRE</button>
       <button class="btn" id="aimBtn">AIM (F)</button>
       <button class="btn" id="reviveBtn" style="display:none">Revive teammate</button>
-      <button class="btn" id="reloadBtn">Reload (R)</button>
       <button class="btn" id="pauseBtn">Pause</button>
       <button class="btn red" id="restartBtn">Restart</button>
       <button class="btn ghost" id="quitBtn">&larr; Back to Home</button>
     </div>
 
+    <div id="pauseOverlay"><h2>PAUSED</h2><p>Take a break, Ned. Your game is waiting.</p><p>Press Pause / P again to keep playing.</p></div>
     <div id="touchActions" aria-label="Console face buttons: Jump, Kneel, Shoot, Aim">
       <button class="face" id="aimTouch" aria-label="Aim"><span class="face-letter">Y</span><span class="face-action">AIM</span></button>
       <button class="face" id="fireTouch" aria-label="Shoot"><span class="face-letter">X</span><span class="face-action">SHOOT</span></button>
@@ -244,7 +509,7 @@
     <p class="hint" id="gameMsg">Click the game screen, then move with W A S D and look with the mouse. Click or tap SHOOT to tag a robot outlaw. Press Space to jump, C to kneel, R to reload. On a phone, use the on-screen arrows to move, drag the screen to look, and tap FIRE.</p>
     <div class="card play-controls-card"><h2>Controls</h2>
       <p>W / Up — forward &nbsp;|&nbsp; S / Down — back &nbsp;|&nbsp; A / D — strafe &nbsp;|&nbsp; Mouse / drag — look &nbsp;|&nbsp; Click / Space / FIRE — shoot &nbsp;|&nbsp; F / AIM — iron sights (slower, steadier, better aim) &nbsp;|&nbsp; Right-click — aim too &nbsp;|&nbsp; R — reload &nbsp;|&nbsp; P — pause</p>
-      <p>On a phone: console-style controls — drag the left thumbstick (100px, 48px nub) to move; right side is a 4-button diamond, 50px each (0.05 scale): top Y/AIM (yellow), left X/SHOOT (blue), right B/KNEEL (red), bottom A/JUMP (green). Reload is a 50px square &#9633; button above the face-button diamond (tap it or press R); Pause is a compact shoulder-style pill (44px tall) in the bottom bar. Dust storm and day/night are on the Menu page. Multiplayer is peer-to-peer — no server.</p>
+      <p>On a phone: console-style controls — drag the left thumbstick (100px, 48px nub) to move; right side is a 4-button diamond, 50px each (0.05 scale): top Y/AIM (yellow), left X/SHOOT (blue), right B/KNEEL (red), bottom A/JUMP (green). Reload is a 50px square &#9633; button above the face-button diamond (tap it or press R) — there is no second Reload button in the bottom bar. Pause is in the bottom bar. Weapons: keys 1–5 or the Weapon button by the ammo bar. Dust storm and day/night are on the Menu page. Multiplayer is peer-to-peer — no server.</p>
     </div>
   </section>
 
@@ -257,6 +522,8 @@
         <li>Robot outlaws move and shoot light bolts back. If a bolt hits you, you lose health. Health 0 costs a life.</li>
         <li>You have 12 shots before you must reload (R, or the Reload button). Reloading takes about 1 second.</li>
         <li>Energy cores are bonus targets worth 10 points and do not shoot back.</li>
+        <li><strong>Crypto coins (new in v100.0):</strong> Bitcoin ₿ +50, Morpho M +40, Ethereum Ξ +35 and Solana ◎ +25 spawn around the city — walk over one to collect it. In-game demo coins only — no real crypto, no real money, no real trading.</li>
+        <li><strong>Levels:</strong> every 500 points you level up (+50 bonus). <strong>Streak:</strong> tag robots without taking a hit to build a streak — your best streak saves on this device.</li>
         <li>Clear all the robot outlaws in a wave to go to the next wave. Clear Wave 5 to win. Lose all your lives and it is game over.</li>
         <li><strong>Story mode:</strong> follow the mission text — reach the green hideout, tag 10 robot outlaws, then press <strong>E</strong> near the gold vehicle to get in, drive with W A S D (A / D steer), and drive to the blue escape zone. <strong>Free Roam:</strong> explore Neon Outback City with no timer — tag robot outlaws, drive the vehicle, and watch your wanted level.</li>
         <li><strong>Wanted level:</strong> robots that spot you raise your wanted level (0–5 stars). Higher wanted means more robots appear and they shoot faster. Break line of sight and stay away from robots to cool down.</li>
@@ -308,16 +575,47 @@
     </div>
   </section>
 </main>
-<footer>Ned Kelly: Future Killer v1.8.4 — a real single-player open-world game in code with a GTA-style AI engine. More realistic v1.6.0: textured shaded walls, distance fog, shaded floor and ceiling, night / sunset / dawn ambience, detailed robot outlaws and vehicle, richer sound. US$19 web / US$2.99 Google Play. A fictional futuristic reimagining of Ned Kelly in 2077, in Neon Outback City. Original — not a copy of any other game. Single-player works offline; multiplayer is peer-to-peer only (WebRTC, no server, no matchmaking). No real military training, no real weapons.</footer>
+<footer>Ned Kelly: Future Killer v100.0 — a real single-player open-world game in code with a GTA-style AI engine. More realistic v1.6.0: textured shaded walls, distance fog, shaded floor and ceiling, night / sunset / dawn ambience, detailed robot outlaws and vehicle, richer sound. US$19 web / US$2.99 Google Play. A fictional futuristic reimagining of Ned Kelly in 2077, in Neon Outback City. Original — not a copy of any other game. Single-player works offline; multiplayer is peer-to-peer only (WebRTC, no server, no matchmaking). No real military training, no real weapons.</footer>
 <script>
 (function(){
   "use strict";
   var DIFF = {
-    easy:   { robotSpeed:0.35, robotDamage:8,  lives:5, shotGap:2600, robotCount:3 },
-    normal: { robotSpeed:0.55, robotDamage:10, lives:3, shotGap:2000, robotCount:4 },
-    hard:   { robotSpeed:0.85, robotDamage:14, lives:2, shotGap:1500, robotCount:5 }
+    easy:   { robotSpeed:0.35, robotDamage:8,  lives:5, shotGap:2600, robotCount:3, robotHp:1 },
+    normal: { robotSpeed:0.55, robotDamage:10, lives:3, shotGap:2000, robotCount:4, robotHp:2 },
+    hard:   { robotSpeed:0.85, robotDamage:14, lives:2, shotGap:1500, robotCount:5, robotHp:3 }
   };
   var MAX_WAVE = 5, MAG = 12;
+  // v1.8.6 — FIVE weapons (Joel's exact list), all original code. Each has its own
+  // damage, fire rate, range, ammo, reload time, spread, sound and gun model.
+  var WEAPONS = [
+    { id:"pistol",  name:"Pistol",         mag:12, dmg:1, range:8,  fireMs:180, reloadMs:700,  spread:0.25, pellets:1, auto:false },
+    { id:"shotgun", name:"Shotgun",        mag:6,  dmg:3, range:5,  fireMs:800, reloadMs:1400, spread:0.45, pellets:5, auto:false },
+    { id:"semi",    name:"Semi-Automatic", mag:15, dmg:2, range:11, fireMs:320, reloadMs:900,  spread:0.20, pellets:1, auto:false },
+    { id:"machine", name:"Machine Gun",    mag:30, dmg:1, range:9,  fireMs:95,  reloadMs:1300, spread:0.30, pellets:1, auto:true },
+    { id:"lmg",     name:"LMG",            mag:60, dmg:2, range:10, fireMs:110, reloadMs:2600, spread:0.35, pellets:1, auto:true }
+  ];
+  // v100.0 — in-game crypto coins (collectibles only). Values are points, not
+  // money: Bitcoin +50, Morpho +40, Ethereum +35, Solana +25. No real crypto,
+  // no real money, no real trading — they convert to Outback Coins at the end
+  // of a game, exactly like score does.
+  var CRYPTO_COINS = [
+    { id:"btc",    sym:"\u20BF", name:"Bitcoin",  value:50, colour:"#f7931a" },
+    { id:"morpho", sym:"M",       name:"Morpho",   value:40, colour:"#00a0e9" },
+    { id:"eth",    sym:"\u039E", name:"Ethereum", value:35, colour:"#627eea" },
+    { id:"sol",    sym:"\u25CE", name:"Solana",   value:25, colour:"#9945ff" }
+  ];
+  function curWeapon(){ return WEAPONS[state.weapon || 0]; }
+  function switchWeapon(i){
+    if (!WEAPONS[i]) return;
+    if (state.reloading) { state.reloading = false; var rb = $("reloadBar"); if (rb) rb.style.display = "none"; var rt = $("reloadTouch"); if (rt) rt.classList.remove("reloading"); }
+    state.weapon = i;
+    state.ammo = state.weaponAmmo[i];
+    var w = WEAPONS[i];
+    $("gameMsg").textContent = w.name + " — " + w.mag + " shots, " + (w.auto ? "hold to fire" : "one shot per pull") + ". Press 1–5 or tap Weapon to switch.";
+    tone(660, 0.08, "square", 0.05);
+    updateHud();
+  }
+  function cycleWeapon(){ switchWeapon(((state.weapon || 0) + 1) % WEAPONS.length); }
   var HIDEOUT = { x:25.5, y:2.5 }, ESCAPE = { x:25.5, y:25.5 }, VEHICLE_SPOT = { x:14.5, y:14.5 };
   var RESCUE_SPOT = { x:3.5, y:25.5 };
   var MISSIONS = [
@@ -328,7 +626,7 @@
     "Mission 5/5 — Get in the vehicle (press E) and drive to the blue escape zone."
   ];
   var state = { page:"menu", playing:false, paused:false, won:false, over:false,
-    score:0, hits:0, shots:0, timeLeft:60, wave:1, health:100, lives:3, ammo:MAG, reloading:false,
+    score:0, hits:0, shots:0, timeLeft:60, wave:1, health:100, lives:3, ammo:MAG, reloading:false, weapon:0, weaponAmmo:[12,6,15,30,60], lastFireAt:0, holdingFire:false,
     angle:0, px:2.5, py:2.5, keys:{}, enemies:[], bonuses:[], markers:[], gameNo:0, best:0, bestWave:0,
     history:[], timer:null, lastX:0, dragging:false, lastEnemyShot:0, sound:true, flash:0,
     mode:"story", mission:0, missionTags:0, alert:0, wanted:0, inVehicle:false, ambience:"outback", muzzle:0,
@@ -341,7 +639,10 @@
     worldEvent:"", lastEvent:0, missionDefend:0, missionDefendTotal:0, rescued:false,
     mp:{ room:"", isHost:false, connected:false, players:[], peers:[], pc:null, dc:null, offer:"", sharedScore:0 },
     squads:[], worldBrain:{ threat:0, lastEvent:0 },
-    bci:{ mode:"off", focus:0, dwellMs:0, scanIdx:0, scanTimer:null, voiceOn:false, rec:null } };
+    pickups:[], combo:0, comboUntil:0, hitmark:0, shake:0, fps:0, fpsFrames:0, fpsLast:0,
+    sensitivity:1, volume:0.8, invertLook:false, rain:false, rainDrops:[], moveVel:{x:0,y:0}, lookVel:0,
+    bci:{ mode:"off", focus:0, dwellMs:0, scanIdx:0, scanTimer:null, voiceOn:false, rec:null },
+    coins:0, rankProgress:1, owned:[], passOwned:[], cryptoCoins:[], cryptoTotal:0, cryptoCollected:0, level:1, streak:0, bestStreak:0, bestCrypto:0, dailyDone:{}, dailyProgress:{ tags:0, crypto:0, wave:0 } };
   var MAP = [
     "############################",
     "#..........................#",
@@ -397,7 +698,7 @@
       var o = ctx.createOscillator(), g = ctx.createGain();
       o.type = type || "square"; o.frequency.setValueAtTime(freq || 440, ctx.currentTime);
       if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), ctx.currentTime + (dur || 0.08));
-      g.gain.setValueAtTime(vol || 0.05, ctx.currentTime);
+      g.gain.setValueAtTime((vol || 0.05) * (state.volume == null ? 0.8 : state.volume), ctx.currentTime);
       g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (dur || 0.08));
       o.connect(g); g.connect(ctx.destination);
       o.start(); o.stop(ctx.currentTime + (dur || 0.08) + 0.02);
@@ -410,7 +711,7 @@
       var src = ctx.createBufferSource(); src.buffer = noiseBuf;
       var f = ctx.createBiquadFilter(); f.type = type || "lowpass"; f.frequency.value = filterFreq || 1200;
       var g = ctx.createGain();
-      g.gain.setValueAtTime(vol || 0.15, ctx.currentTime);
+      g.gain.setValueAtTime((vol || 0.15) * (state.volume == null ? 0.8 : state.volume), ctx.currentTime);
       g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (dur || 0.15));
       src.connect(f); f.connect(g); g.connect(ctx.destination);
       src.start(); src.stop(ctx.currentTime + (dur || 0.15) + 0.02);
@@ -421,7 +722,7 @@
   function sfx(name){
     if (!state.sound) return;
     try {
-      if (name === "fire") { noise(0.12, 0.22, 2800, "bandpass"); tone(150, 0.12, "sine", 0.18, 45); tone(1200, 0.05, "square", 0.04, 300); }
+      if (name === "fire") { var wf = curWeapon(); if (wf.id === "shotgun") { noise(0.25, 0.3, 900, "lowpass"); tone(90, 0.25, "sine", 0.22, 40); } else if (wf.id === "pistol") { noise(0.08, 0.2, 3200, "bandpass"); tone(220, 0.08, "sine", 0.16, 60); } else if (wf.id === "semi") { noise(0.12, 0.22, 2400, "bandpass"); tone(140, 0.12, "sine", 0.18, 45); tone(1000, 0.05, "square", 0.04, 300); } else if (wf.id === "lmg") { noise(0.14, 0.24, 1800, "bandpass"); tone(110, 0.14, "sine", 0.2, 40); } else { noise(0.1, 0.2, 2800, "bandpass"); tone(150, 0.1, "sine", 0.18, 45); } }
       else if (name === "hit") { tone(1046, 0.1, "triangle", 0.07); setTimeout(function(){ tone(1568, 0.14, "triangle", 0.05); }, 60); }
       else if (name === "bolt") { tone(700, 0.2, "sawtooth", 0.06, 120); noise(0.1, 0.05, 900); }
       else if (name === "reload") { tone(900, 0.05, "square", 0.05); noise(0.05, 0.07, 2000); setTimeout(function(){ tone(500, 0.05, "square", 0.05); }, 350); setTimeout(function(){ tone(1100, 0.07, "square", 0.06); noise(0.06, 0.06, 2000); }, 700); }
@@ -433,6 +734,10 @@
       else if (name === "revive") { tone(523, 0.12, "triangle", 0.06); setTimeout(function(){ tone(784, 0.18, "triangle", 0.06); }, 130); }
       else if (name === "surrender") { tone(660, 0.15, "sine", 0.05, 440); }
       else if (name === "win") { tone(523, 0.12, "triangle", 0.06); setTimeout(function(){ tone(659, 0.12, "triangle", 0.06); }, 120); setTimeout(function(){ tone(784, 0.2, "triangle", 0.06); }, 240); }
+      else if (name === "pickup") { tone(880, 0.08, "triangle", 0.07); setTimeout(function(){ tone(1174, 0.12, "triangle", 0.07); }, 70); }
+      else if (name === "hurt") { tone(180, 0.18, "sawtooth", 0.07, 70); }
+      else if (name === "combo") { tone(1046, 0.07, "triangle", 0.05); setTimeout(function(){ tone(1318, 0.09, "triangle", 0.05); }, 60); }
+      else if (name === "mission") { tone(523, 0.1, "triangle", 0.06); setTimeout(function(){ tone(659, 0.1, "triangle", 0.06); }, 100); setTimeout(function(){ tone(784, 0.1, "triangle", 0.06); }, 200); setTimeout(function(){ tone(1046, 0.18, "triangle", 0.06); }, 300); }
     } catch (e) { /* sound is optional */ }
   }
   function showPage(name){
@@ -463,8 +768,15 @@
       state.trees.push({ x:p.x, y:p.y, r:0.3, kind:"tree", colour:"#5a7d3a", h: 1.6 + Math.random()*0.9 });
     }
     for (var r2=0;r2<18;r2++){ var rp = randomOpen(); state.rocks.push({ x:rp.x, y:rp.y, r:0.4, kind:"rock", colour:"#8d6e63", h: 0.8 + Math.random()*0.7 }); }
-    // Outback buildings: red-rock / corrugated-iron blocks placed on wall cells, drawn as landmarks.
-    for (var b2=0;b2<10;b2++){ var bp = randomOpen(); state.buildings.push({ x:bp.x, y:bp.y, r:0.5, kind:"building", colour:"#b2542c", h: 2.2 + Math.random()*1.2 }); }
+    // v1.8.6 — outback buildings with real types: house / shop / pub / shed / garage.
+    var BTYPES = [
+      { btype:"house",  colour:"#b2542c", roof:"pitched", sign:"",       h:2.4 },
+      { btype:"shop",   colour:"#8a6d3b", roof:"flat",    sign:"SHOP",   h:2.2 },
+      { btype:"pub",    colour:"#6e3a22", roof:"pitched", sign:"PUB",    h:2.8 },
+      { btype:"shed",   colour:"#7a7a7a", roof:"pitched", sign:"",       h:1.8 },
+      { btype:"garage", colour:"#4a6a8a", roof:"flat",    sign:"GARAGE", h:2.0 }
+    ];
+    for (var b2=0;b2<10;b2++){ var bp = randomOpen(); var bt = BTYPES[b2 % BTYPES.length]; state.buildings.push({ x:bp.x, y:bp.y, r:0.5, kind:"building", colour:bt.colour, h: bt.h + Math.random()*0.6, btype:bt.btype, roof:bt.roof, sign:bt.sign, lit:(b2 % 3 !== 0) }); }
   }
   function spawnRobot(){
     var p = randomOpen(), d = diff();
@@ -474,6 +786,7 @@
       dir:Math.random()*Math.PI*2, colour:"#e53935", hp:2, maxHp:2, kind:"robot",
       aiState:"guard", patrolX:p.x, patrolY:p.y, coverX:p.x, coverY:p.y, coverUntil:0, fleeUntil:0,
       surrenderUntil:0, flankSide:(state.enemies.length % 2 === 0 ? 1 : -1), investigateX:p.x, investigateY:p.y };
+    rob.hp = d.robotHp || 2; rob.maxHp = d.robotHp || 2;
     rob.brain = newBrain("robot", "member");
     state.enemies.push(rob);
     assignSquad(rob);
@@ -656,8 +969,18 @@
   function spawnTraffic(){
     var wp = state.traffic.length % TRAFFIC_ROUTE.length;
     var start = TRAFFIC_ROUTE[wp];
+    // v1.8.6 — traffic cars have real types: ute / sedan / truck / police, with plates.
+    var CTYPES = [
+      { carType:"ute",    colour:"#e53935" },
+      { carType:"sedan",  colour:"#29b6f6" },
+      { carType:"truck",  colour:"#eceff1" },
+      { carType:"police", colour:"#f5f5f5" },
+      { carType:"sedan",  colour:"#7b1fa2" }
+    ];
+    var ct = CTYPES[state.traffic.length % CTYPES.length];
     var v = { x:start.x, y:start.y, r:0.5, speed:0.15, dir:0,
-      colour:"#29b6f6", hp:1, kind:"traffic", wp:(wp+1) % TRAFFIC_ROUTE.length };
+      colour:ct.colour, carType:ct.carType, plate:"NK-" + (100 + state.traffic.length * 7),
+      hp:1, kind:"traffic", wp:(wp+1) % TRAFFIC_ROUTE.length };
     v.brain = newBrain("traffic", "driver");
     state.traffic.push(v);
   }
@@ -802,6 +1125,162 @@
     }
   }
   // ================= end AI ENGINE =================
+
+  // v1.8.5 — saved best score (localStorage, this device only, guarded) + settings.
+  function loadSavedScores(){
+    try {
+      var raw = window.localStorage && window.localStorage.getItem("nedKellyBest");
+      if (raw) { var d = JSON.parse(raw); if (d) { state.best = d.best || 0; state.bestWave = d.bestWave || 0; if (d.history) state.history = d.history.slice(0, 10); if (d.coins) state.coins = d.coins; if (d.bestCrypto) state.bestCrypto = d.bestCrypto; if (d.bestStreak) state.bestStreak = d.bestStreak; if (d.dailyDone) state.dailyDone = d.dailyDone; if (d.rankProgress) state.rankProgress = d.rankProgress; if (d.owned) state.owned = d.owned; if (d.passOwned) state.passOwned = d.passOwned; } }
+      var rawS = window.localStorage && window.localStorage.getItem("nedKellySettings");
+      if (rawS) { var st = JSON.parse(rawS); if (st) { if (st.sensitivity) state.sensitivity = st.sensitivity; if (st.volume != null) state.volume = st.volume; state.invertLook = !!st.invertLook; state.rain = !!st.rain; } }
+    } catch (e) { /* storage unavailable — scores stay in-page only */ }
+  }
+  function saveScores(){
+    try { if (window.localStorage) window.localStorage.setItem("nedKellyBest", JSON.stringify({ best: state.best, bestWave: state.bestWave, history: state.history.slice(-10), coins: state.coins, rankProgress: state.rankProgress, owned: state.owned, passOwned: state.passOwned, bestCrypto: state.bestCrypto, bestStreak: state.bestStreak, dailyDone: state.dailyDone })); } catch (e) {}
+    try { if (window.localStorage) window.localStorage.setItem("nedKellySettings", JSON.stringify({ sensitivity: state.sensitivity, volume: state.volume, invertLook: state.invertLook, rain: state.rain })); } catch (e) {}
+  }
+  // v100.0 — crypto coins: spawn 6 around open ground, respawn on collect.
+  function spawnCryptoCoins(){
+    state.cryptoCoins = [];
+    for (var ci=0; ci<6; ci++){
+      var cp = randomOpen(), cc = CRYPTO_COINS[ci % CRYPTO_COINS.length];
+      state.cryptoCoins.push({ x:cp.x, y:cp.y, r:0.35, kind:"crypto-" + cc.id, sym:cc.sym, name:cc.name, value:cc.value, colour:cc.colour });
+    }
+  }
+  function checkCryptoCoins(){
+    if (!state.playing) return;
+    var reach = state.magnetUntil && Date.now() < state.magnetUntil ? 2.5 : 0.9;
+    for (var i=state.cryptoCoins.length-1;i>=0;i--){
+      var c = state.cryptoCoins[i];
+      var dx = c.x - state.px, dy = c.y - state.py;
+      if (Math.sqrt(dx*dx+dy*dy) < reach) {
+        state.cryptoTotal += c.value; state.cryptoCollected++;
+        state.score += c.value; state.dailyProgress.crypto = (state.dailyProgress.crypto || 0) + 1;
+        state.streak = (state.streak || 0) + 1;
+        if (state.streak > (state.bestStreak || 0)) state.bestStreak = state.streak;
+        $("gameMsg").textContent = c.name + " coin collected! +" + c.value + " points (in-game only — no real crypto).";
+        sfx("pickup"); state.cryptoCoins.splice(i, 1);
+        var np = randomOpen(), nc = CRYPTO_COINS[Math.floor(Math.random()*CRYPTO_COINS.length)];
+        state.cryptoCoins.push({ x:np.x, y:np.y, r:0.35, kind:"crypto-" + nc.id, sym:nc.sym, name:nc.name, value:nc.value, colour:nc.colour });
+        checkLevelUp(); updateHud();
+      }
+    }
+  }
+  // v100.0 — levels: every 500 points = level up, +50 bonus.
+  function checkLevelUp(){
+    var lv = 1 + Math.floor(state.score / 500);
+    if (lv > (state.level || 1)) {
+      state.level = lv; state.score += 50;
+      $("gameMsg").textContent = "Level " + lv + "! +50 bonus points.";
+      tone(1046, 0.25, "triangle", 0.07);
+    }
+  }
+  // v100.0 — daily challenges: 3 per day, same for everyone on the same date.
+  function dailyChallenges(){
+    var d = new Date(); var key = d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate();
+    return { key:key, list:[
+      { id:"tags",   text:"Tag 20 robot outlaws", target:20 },
+      { id:"crypto", text:"Collect 4 crypto coins", target:4 },
+      { id:"wave",   text:"Reach Wave 3", target:3 }
+    ]};
+  }
+  function renderDaily(){
+    var dc = dailyChallenges(), ul = $("dailyList"); if (!ul) return;
+    var html = "";
+    for (var i=0;i<dc.list.length;i++){
+      var ch = dc.list[i];
+      var prog = (state.dailyProgress && state.dailyProgress[ch.id]) || 0;
+      var done = state.dailyDone && state.dailyDone[dc.key + ":" + ch.id];
+      html += "<li>" + (done ? "✓ " : "○ ") + ch.text + " — " + Math.min(prog, ch.target) + "/" + ch.target + (done ? " — DONE (+25 coins)" : "") + "</li>";
+    }
+    ul.innerHTML = html;
+    var dn = $("dailyNote"); if (dn) dn.textContent = "Challenges reset daily. Date: " + dc.key + ".";
+  }
+  function checkDaily(){
+    var dc = dailyChallenges();
+    for (var i=0;i<dc.list.length;i++){
+      var ch = dc.list[i];
+      var prog = ch.id === "wave" ? state.wave : (state.dailyProgress[ch.id] || 0);
+      if (!state.dailyDone[dc.key + ":" + ch.id] && prog >= ch.target) {
+        state.dailyDone[dc.key + ":" + ch.id] = true;
+        state.coins = (state.coins || 0) + 25;
+        $("gameMsg").textContent = "Daily challenge done: " + ch.text + "! +25 Outback Coins.";
+        tone(880, 0.2, "triangle", 0.06);
+      }
+    }
+    renderDaily();
+  }
+  function spawnPickups(){
+    state.pickups = [];
+    var kinds = ["health", "ammo", "health", "ammo"];
+    for (var i=0;i<kinds.length;i++){
+      var p = randomOpen();
+      state.pickups.push({ x:p.x, y:p.y, r:0.35, kind:"pickup-" + kinds[i], colour: kinds[i] === "health" ? "#00e5a0" : "#ffcd00", pickup: kinds[i] });
+    }
+  }
+  function checkPickups(){
+    if (!state.playing) return;
+    for (var i=state.pickups.length-1;i>=0;i--){
+      var pk = state.pickups[i];
+      var dx = pk.x - state.px, dy = pk.y - state.py;
+      if (Math.sqrt(dx*dx+dy*dy) < 0.9) {
+        if (pk.pickup === "health") { state.health = Math.min(100, state.health + 25); $("gameMsg").textContent = "Health pickup! +25 health."; }
+        else { var wp0 = curWeapon(); state.ammo = Math.min(wp0.mag, state.ammo + 6); state.weaponAmmo[state.weapon || 0] = state.ammo; $("gameMsg").textContent = "Ammo pickup! +6 shots for your " + wp0.name + "."; }
+        state.score += 5; sfx("pickup");
+        state.pickups.splice(i, 1);
+        var np = randomOpen(); state.pickups.push({ x:np.x, y:np.y, r:0.35, kind:"pickup-" + pk.pickup, colour: pk.colour, pickup: pk.pickup });
+        updateHud();
+      }
+    }
+  }
+  function updateObjective(){
+    var el = $("objectiveNow"); if (!el) return;
+    var txt = "—";
+    if (state.mode === "story") {
+      if (state.mission === 0) txt = "Reach the hideout";
+      else if (state.mission === 1) txt = "Tag robots " + state.missionTags + "/10";
+      else if (state.mission === 2) txt = "Rescue the civilian";
+      else if (state.mission === 3) txt = "Defend " + state.missionDefend + "/" + (state.missionDefendTotal || 5);
+      else txt = "Drive to the escape zone";
+    } else if (state.mode === "waves") txt = "Clear wave " + state.wave + "/5";
+    else txt = "Explore — no fail";
+    el.textContent = txt;
+  }
+  function drawNedLogo(){
+    var cv = $("nedLogoCanvas"); if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext("2d"); if (!ctx) return;
+    var W = cv.width, H = cv.height;
+    ctx.clearRect(0, 0, W, H);
+    var g = ctx.createLinearGradient(0, 0, W, 0);
+    g.addColorStop(0, "#0b0e1a"); g.addColorStop(0.5, "#1c2a4a"); g.addColorStop(1, "#0b0e1a");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#ffcd00"; ctx.beginPath(); ctx.arc(150, 70, 46, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "rgba(255,205,0,0.25)"; ctx.beginPath(); ctx.arc(150, 70, 64, 0, Math.PI*2); ctx.fill();
+    // Original iron-helmet silhouette, drawn in code: dome, slit visor, skirt.
+    ctx.fillStyle = "#14141c";
+    ctx.beginPath(); ctx.arc(260, 105, 62, Math.PI, 0); ctx.fill();
+    ctx.fillRect(198, 105, 124, 42);
+    ctx.fillStyle = "#2c2c38"; ctx.fillRect(198, 105, 124, 8);
+    ctx.fillStyle = "#ffcd00"; ctx.fillRect(222, 96, 76, 9);
+    ctx.fillStyle = "#00e5ff"; ctx.fillRect(232, 118, 56, 6);
+    ctx.fillStyle = "#c1440e"; ctx.fillRect(198, 147, 124, 6);
+    ctx.fillStyle = "#ffcd00"; ctx.font = "bold 22px Arial"; ctx.textAlign = "left";
+    ctx.fillText("2077", 360, 92);
+    ctx.fillStyle = "#eaf6ff"; ctx.font = "16px Arial";
+    ctx.fillText("NEO-OUTBACK", 360, 118);
+    ctx.fillStyle = "#9db4d8"; ctx.font = "14px Arial";
+    ctx.fillText("SEASON 1", 360, 140);
+  }
+  var psTileIdx = 0;
+  function psFocus(n){
+    var tiles = document.querySelectorAll(".ps-tile");
+    if (!tiles.length) return;
+    psTileIdx = ((n % tiles.length) + tiles.length) % tiles.length;
+    for (var i=0;i<tiles.length;i++) tiles[i].classList.toggle("focused", i === psTileIdx);
+    var t = tiles[psTileIdx]; if (t && t.scrollIntoView) { try { t.scrollIntoView({ behavior:"smooth", inline:"center", block:"nearest" }); } catch (e) {} }
+    var dots = document.querySelectorAll("#psDots button");
+    for (var d=0; d<dots.length; d++) dots[d].classList.toggle("on", d === psTileIdx);
+  }
   function startStory(){
     state.mission = 0; state.missionTags = 0; state.alert = 0; state.wanted = 0; state.inVehicle = false;
     state.missionDefend = 0; state.missionDefendTotal = 0; state.rescued = false; state.downed = false;
@@ -810,7 +1289,7 @@
     for (var i=0;i<4;i++) spawnRobot();
     for (var j=0;j<2;j++){ var b = randomOpen(); state.bonuses.push({ x:b.x, y:b.y, r:0.3, speed:0.3, dir:Math.random()*Math.PI*2, moving:true, colour:"#ffcd00", kind:"bonus" }); }
     setMarkers([{x:HIDEOUT.x,y:HIDEOUT.y,colour:"#00e5a0"},{x:RESCUE_SPOT.x,y:RESCUE_SPOT.y,colour:"#4db6ac"},{x:VEHICLE_SPOT.x,y:VEHICLE_SPOT.y,colour:"#ffcd00"},{x:ESCAPE.x,y:ESCAPE.y,colour:"#29b6f6"}]);
-    initAI();
+    initAI(); spawnPickups();
     renderMissions();
     state.timeLeft = 420;
     $("missionNow").textContent = MISSIONS[0];
@@ -823,7 +1302,7 @@
     for (var i=0;i<6;i++) spawnRobot();
     for (var j=0;j<2;j++){ var b = randomOpen(); state.bonuses.push({ x:b.x, y:b.y, r:0.3, speed:0.3, dir:Math.random()*Math.PI*2, moving:true, colour:"#ffcd00", kind:"bonus" }); }
     setMarkers([{x:VEHICLE_SPOT.x,y:VEHICLE_SPOT.y,colour:"#ffcd00"}]);
-    initAI();
+    initAI(); spawnPickups();
     state.timeLeft = 9999;
     $("missionNow").textContent = "Free Roam — explore Neon Outback City. No timer, no fail. Tag robot outlaws, drive the vehicle, watch your wanted level.";
     $("gameMsg").textContent = "Free Roam: explore the city. Press E near the gold vehicle to drive it.";
@@ -888,7 +1367,7 @@
   }
   function spawnRobotAt(x, y){
     var d = diff();
-    var rob2 = { x:x, y:y, r:0.35, speed:d.robotSpeed + 0.1, dir:Math.random()*Math.PI*2, colour:"#e53935", hp:2, maxHp:2, kind:"robot",
+    var rob2 = { x:x, y:y, r:0.35, speed:d.robotSpeed + 0.1, dir:Math.random()*Math.PI*2, colour:"#e53935", hp:(d.robotHp || 2), maxHp:(d.robotHp || 2), kind:"robot",
       aiState:"hunt", patrolX:x, patrolY:y, coverX:x, coverY:y, coverUntil:0, fleeUntil:0, surrenderUntil:0, flankSide:1, investigateX:x, investigateY:y };
     rob2.brain = newBrain("robot", "member");
     state.enemies.push(rob2);
@@ -941,7 +1420,7 @@
     for (var i=0;i<count;i++){
       var p = randomOpen();
       var wr = { x:p.x, y:p.y, r:0.35, speed:d.robotSpeed + state.wave*0.08 + Math.random()*0.2,
-        dir:Math.random()*Math.PI*2, colour:"#e53935", hp:2, maxHp:2, kind:"robot",
+        dir:Math.random()*Math.PI*2, colour:"#e53935", hp:(d.robotHp || 2), maxHp:(d.robotHp || 2), kind:"robot",
         aiState:"guard", patrolX:p.x, patrolY:p.y, coverX:p.x, coverY:p.y, coverUntil:0, fleeUntil:0,
         surrenderUntil:0, flankSide:(i % 2 === 0 ? 1 : -1), investigateX:p.x, investigateY:p.y };
       wr.brain = newBrain("robot", "member");
@@ -954,6 +1433,7 @@
       state.bonuses.push({ x:b.x, y:b.y, r:0.3, speed:0.3, dir:Math.random()*Math.PI*2, moving:true, colour:"#ffcd00", kind:"bonus" });
     }
     state.timeLeft = 60;
+    if (!state.pickups || !state.pickups.length) spawnPickups();
     $("waveNow").textContent = state.wave;
     $("gameMsg").textContent = "Wave " + state.wave + " — " + count + " robot outlaws. Tag them all!";
   }
@@ -969,7 +1449,8 @@
   function startGame(){
     var d = diff();
     state.score = 0; state.hits = 0; state.shots = 0; state.downed = false; state.jumping = false; state.jumpT = 0; state.crouched = false;
-    state.wave = 1; state.health = 100; state.lives = d.lives; state.ammo = MAG; state.reloading = false;
+    state.combo = 0; state.comboUntil = 0; state.pickups = []; state.hitmark = 0; state.shake = 0; state.moveVel = {x:0, y:0}; state.lookVel = 0; state.cryptoCoins = []; state.cryptoTotal = 0; state.cryptoCollected = 0; state.level = 1; state.streak = 0; state.dailyProgress = { tags:0, crypto:0, wave:0 };
+    state.wave = 1; state.health = 100; state.lives = d.lives; state.weapon = 0; state.weaponAmmo = WEAPONS.map(function(w){ return w.mag; }); state.ammo = WEAPONS[0].mag; state.lastFireAt = 0; state.holdingFire = false; state.reloading = false;
     state.px = 2.5; state.py = 2.5; state.angle = 0; state.markers = [];
     state.squads = [];
     spawnTrees();
@@ -986,6 +1467,7 @@
     else if (state.mode === "freeroam") { startFreeRoam(); }
     else { setMarkers([]); $("missionNow").textContent = "Wave Arena — clear all robot outlaws in each wave. Clear Wave 5 to win."; spawnWave(); initAI(); }
     $("pauseBtn").textContent = "Pause";
+    spawnCryptoCoins(); renderDaily();
     updateHud();
     if (state.timer) clearInterval(state.timer);
     state.timer = setInterval(tick, 100);
@@ -996,9 +1478,17 @@
     state.playing = false; state.over = true;
     if (state.timer) { clearInterval(state.timer); state.timer = null; }
     var acc = state.shots ? Math.round(state.hits/state.shots*100) : 0;
-    state.history.push({ game: state.gameNo, score: state.score, wave: state.wave, hits: state.hits, shots: state.shots });
+    state.history.push({ game: state.gameNo, score: state.score, wave: state.wave, hits: state.hits, shots: state.shots, crypto: state.cryptoTotal || 0 });
     if (state.score > state.best) state.best = state.score;
     if (state.wave > state.bestWave) state.bestWave = state.wave;
+    var earned = 10 + Math.floor(state.score / 10) + (state.cryptoTotal || 0);
+    if ((state.cryptoTotal || 0) > (state.bestCrypto || 0)) state.bestCrypto = state.cryptoTotal;
+    state.coins = (state.coins || 0) + earned;
+    state.rankProgress = Math.min(200, 1 + Math.floor(state.best / 10));
+    updateHud();
+    saveScores();
+    var grade = acc >= 80 && state.score >= 800 ? "S" : acc >= 60 && state.score >= 400 ? "A" : acc >= 40 ? "B" : "C";
+    result = result + " Grade: " + grade + ".";
     $("lastScore").textContent = state.score;
     $("accuracy").textContent = acc + "%";
     $("resultLine").textContent = result + " Final score: " + state.score + " — reached Wave " + state.wave + " (" + state.hits + " hits, " + acc + "% accuracy).";
@@ -1017,6 +1507,7 @@
       return;
     }
     state.downed = false;
+    state.streak = 0;
     state.lives--;
     tone(196, 0.3, "sawtooth", 0.06);
     if (state.lives <= 0) { state.health = 0; updateHud(); finishGame("Game over — out of lives."); return; }
@@ -1053,7 +1544,11 @@
   }
   function tick(){
     if (!state.playing || state.paused) return;
+    // v1.8.6: hold FIRE to keep firing an automatic weapon (Machine Gun / LMG).
+    if (state.holdingFire && curWeapon().auto) fire();
     if (state.timeMode === "cycle") { state.dayTime = (state.dayTime + 0.001) % 1; }
+    if (state.lookVel) { state.angle += state.lookVel; state.lookVel *= 0.55; if (Math.abs(state.lookVel) < 0.0005) state.lookVel = 0; }
+    checkPickups(); checkCryptoCoins(); checkDaily(); updateObjective();
     if (state.downed && Date.now() > state.downedUntil) { state.downed = false; var rb2 = $("reviveBtn"); if (rb2) rb2.style.display = "none"; loseLife(); return; }
     if (state.reloading) { var rp = Math.min(100, (Date.now() - state.reloadStart) / 10); var rf = $("reloadFill"); if (rf) rf.style.width = rp + "%"; }
     if (state.jumping) { state.jumpT += 0.1; if (state.jumpT >= 0.6) { state.jumping = false; state.jumpT = 0; } }
@@ -1096,14 +1591,21 @@
       return;
     }
     var sp = (state.aiming || state.crouched) ? 0.06 : 0.12, dx = 0, dy = 0, k = state.keys; // aiming/kneeling: slower, steadier
+    // v1.8.6 LMG: heavy — slower movement while firing.
+    if ((state.weapon || 0) === 4 && Date.now() - (state.lastFireAt || 0) < 600) sp *= 0.55;
     if (k["w"] || k["arrowup"]) { dx += Math.cos(state.angle)*sp; dy += Math.sin(state.angle)*sp; }
     if (k["s"] || k["arrowdown"]) { dx -= Math.cos(state.angle)*sp; dy -= Math.sin(state.angle)*sp; }
     if (k["a"] || k["arrowleft"]) { dx += Math.cos(state.angle - Math.PI/2)*sp; dy += Math.sin(state.angle - Math.PI/2)*sp; }
     if (k["d"] || k["arrowright"]) { dx += Math.cos(state.angle + Math.PI/2)*sp; dy += Math.sin(state.angle + Math.PI/2)*sp; }
-    var nx = state.px + dx, ny = state.py + dy;
+    // v1.8.5 smoother movement: velocity eases toward the wanted direction, so
+    // starting/stopping is not instant and jerky.
+    if (!state.moveVel) state.moveVel = {x:0, y:0};
+    state.moveVel.x += (dx - state.moveVel.x) * 0.35;
+    state.moveVel.y += (dy - state.moveVel.y) * 0.35;
+    var nx = state.px + state.moveVel.x, ny = state.py + state.moveVel.y;
     var ox = state.px, oy = state.py;
-    if (!isWall(nx, state.py)) state.px = nx;
-    if (!isWall(state.px, ny)) state.py = ny;
+    if (!isWall(nx, state.py)) state.px = nx; else state.moveVel.x = 0;
+    if (!isWall(state.px, ny)) state.py = ny; else state.moveVel.y = 0;
     state.stepDist = (state.stepDist || 0) + Math.sqrt((state.px-ox)*(state.px-ox)+(state.py-oy)*(state.py-oy));
     if (state.stepDist > 0.9) { state.stepDist = 0; sfx("step"); }
   }
@@ -1145,7 +1647,7 @@
         state.flash = 1;
         var dmg = state.crouched ? Math.ceil(d.robotDamage / 2) : d.robotDamage;
         state.health -= dmg;
-        sfx("bolt");
+        sfx("bolt"); sfx("hurt"); state.shake = 8;
         $("gameMsg").textContent = "A robot outlaw bolt hit you! -" + dmg + " health." + (state.crouched ? " (kneeling — half damage)" : "");
         if (state.health <= 0) { state.health = 0; updateHud(); loseLife(); }
         updateHud();
@@ -1178,29 +1680,39 @@
     updateHud();
   }
   function reload(){
-    if (!state.playing || state.paused || state.reloading || state.ammo === MAG) return;
+    // v1.8.6: reload refills the CURRENT weapon (each has its own mag + reload time).
+    // v1.8.6: the duplicate Reload pill in the bottom bar is gone — Reload is the
+    // square button above the diamond (or R / voice / BCI). No duplicate Reload pill here.
+    var wr = curWeapon();
+    if (!state.playing || state.paused || state.reloading || state.ammo === wr.mag) return;
+    var wIdx = state.weapon || 0;
     state.reloading = true; state.reloadStart = Date.now();
     var rbar = $("reloadBar"); if (rbar) rbar.style.display = "block";
-    $("gameMsg").textContent = "Reloading…";
-    $("reloadBtn").textContent = "Reloading…";
+    $("gameMsg").textContent = "Reloading " + wr.name + "…";
     var rt0 = $("reloadTouch"); if (rt0) rt0.classList.add("reloading");
     sfx("reload");
     setTimeout(function(){
-      state.ammo = MAG; state.reloading = false;
+      // If the player switched weapon mid-reload, don't give the new weapon the old mag.
+      if ((state.weapon || 0) !== wIdx) { state.reloading = false; var rbX = $("reloadBar"); if (rbX) rbX.style.display = "none"; updateHud(); return; }
+      state.ammo = wr.mag; state.weaponAmmo[state.weapon || 0] = wr.mag; state.reloading = false;
       var rbar2 = $("reloadBar"); if (rbar2) rbar2.style.display = "none";
-      $("reloadBtn").textContent = "Reload (R)";
       var rt1 = $("reloadTouch"); if (rt1) rt1.classList.remove("reloading");
-      $("gameMsg").textContent = "Reloaded — 12 shots ready.";
+      $("gameMsg").textContent = "Reloaded — " + wr.name + ", " + wr.mag + " shots ready.";
       tone(523, 0.1, "square", 0.04);
       updateHud();
-    }, 1000);
+    }, wr.reloadMs);
   }
   function fire(){
     if (!state.playing || state.paused) return;
     if (state.inVehicle) { $("gameMsg").textContent = "You cannot fire while driving — press E to get out first."; return; }
     if (state.reloading) { $("gameMsg").textContent = "Reloading — wait a moment."; return; }
-    if (state.ammo <= 0) { $("gameMsg").textContent = "Out of ammo — press R to reload!"; tone(110, 0.15, "square", 0.05); return; }
-    state.ammo--; state.shots++; state.lastShotAt = Date.now();
+    // v1.8.6: fire rate + stats come from the current weapon.
+    var w = curWeapon();
+    var nowF = Date.now();
+    if (nowF - (state.lastFireAt || 0) < w.fireMs) return;
+    state.lastFireAt = nowF;
+    if (state.ammo <= 0) { $("gameMsg").textContent = "Out of ammo — press R to reload your " + w.name + "!"; tone(110, 0.15, "square", 0.05); return; }
+    state.ammo--; state.weaponAmmo[state.weapon || 0] = state.ammo; state.shots++; state.lastShotAt = Date.now();
     state.noiseX = state.px; state.noiseY = state.py;
     // Shooting makes shops/civilians close up for a while — the world reacts.
     state.shopsClosedUntil = Date.now() + 10000;
@@ -1234,16 +1746,26 @@
       var dist = Math.sqrt(dx*dx + dy*dy);
       var ang = Math.atan2(dy, dx);
       var diffAng = Math.abs(((ang - state.angle + Math.PI*3) % (Math.PI*2)) - Math.PI);
-      var aimTol = state.aiming ? 0.15 : 0.25; // iron sights: steadier, narrower, better aim
-      if (diffAng < aimTol && dist < 8 && diffAng/dist < bestD) { best = t; bestD = diffAng/dist; }
+      var aimTol = (state.aiming ? 0.15 : 0.25) + w.spread * 0.3; // iron sights: steadier, narrower, better aim; shotgun spread is wider
+      if (diffAng < aimTol && dist < w.range && diffAng/dist < bestD) { best = t; bestD = diffAng/dist; }
     }
     if (best) {
-      state.hits++;
-      var pts = best.kind === "robot" ? 20 : 10;
-      if (best.kind === "robot" && best.hp > 1) {
-        // Armour takes two tags now: first hit cracks it, robot retreats / surrenders.
-        best.hp -= 1; if (best.brain) { best.brain.memory.hurtT = Date.now(); best.brain.memory.morale = Math.max(0, best.brain.memory.morale - 25); }
-        $("gameMsg").textContent = "Hit! Robot armour cracked (1 hit left) — it is retreating. +" + pts + " points.";
+      state.hits++; state.dailyProgress.tags = (state.dailyProgress.tags || 0) + 1; state.streak = (state.streak || 0) + 1; if (state.streak > (state.bestStreak || 0)) state.bestStreak = state.streak; checkLevelUp();
+      // v1.8.5 combo: hits within 3s of each other build a combo (x1 to x2 max).
+      var nowC = Date.now();
+      state.combo = (nowC < (state.comboUntil || 0)) ? (state.combo || 0) + 1 : 1;
+      state.comboUntil = nowC + 3000;
+      var mult = 1 + Math.min(state.combo - 1, 4) * 0.25;
+      if (state.combo >= 3) sfx("combo");
+      var basePts = best.kind === "robot" ? 20 : 10;
+      var pts = Math.round(basePts * mult);
+      state.hitmark = nowC + 250; state.shake = Math.max(state.shake || 0, 4);
+      // v1.8.5 aiming crit: iron sights do double damage. v1.8.6: base damage is the weapon's.
+      var dmgDone = w.dmg * (state.aiming ? 2 : 1);
+      if (best.kind === "robot" && best.hp > dmgDone) {
+        // Armour takes tags now: a hit cracks it, robot retreats / surrenders.
+        best.hp -= dmgDone; if (best.brain) { best.brain.memory.hurtT = Date.now(); best.brain.memory.morale = Math.max(0, best.brain.memory.morale - 25); }
+        $("gameMsg").textContent = "Hit! Robot armour cracked (" + best.hp + " hit" + (best.hp === 1 ? "" : "s") + " left) — it is retreating. +" + pts + " points" + (state.combo > 1 ? " (combo x" + mult.toFixed(2).replace(/0$/, "") + ")" : "") + ".";
         state.score += pts; sfx("hit");
         if (state.mp && state.mp.connected) mpSend({ type:"tag", score:state.score });
         updateHud(); draw(); return;
@@ -1285,7 +1807,14 @@
     updateHud();
     draw();
   }
+  // v100.0 performance: HUD elements are looked up once and cached, instead
+  // of calling getElementById for every span on every 100ms tick.
+  var __hudCache = {};
+  function hudEl(id){ if (!__hudCache[id]) __hudCache[id] = document.getElementById(id); return __hudCache[id]; }
   function updateHud(){
+    var _cn = hudEl("cryptoNow"); if (_cn) _cn.textContent = state.cryptoTotal || 0;
+    var _lv = hudEl("levelNow"); if (_lv) _lv.textContent = state.level || 1;
+    var _st = hudEl("streakNow"); if (_st) _st.textContent = state.streak || 0;
     $("score").textContent = state.score;
     $("waveNow").textContent = state.wave;
     $("livesNow").textContent = state.lives;
@@ -1300,11 +1829,27 @@
     var pl = $("playersNow"); if (pl) pl.textContent = 1 + (state.mp && state.mp.peers ? state.mp.peers.length : 0) + (state.mp && state.mp.connected ? " (co-op)" : "");
     var ev = $("eventNow"); if (ev) ev.textContent = state.worldEvent || "—";
     var fc = $("focusNow"); if (fc) fc.textContent = state.bci ? (state.bci.focus || 0) : 0;
+    var cb = $("comboNow"); if (cb) cb.textContent = "x" + (1 + Math.min(Math.max(state.combo - 1, 0), 4) * 0.25).toFixed(2).replace(/0$/, "");
+    var fp = $("fpsNow"); if (fp) fp.textContent = state.fps ? state.fps : "—";
+    var pb = $("psBestScore"); if (pb) pb.textContent = state.best;
+    var cn = $("coinNow"); if (cn) cn.textContent = state.coins || 0;
+    var cn2 = $("coinNow2"); if (cn2) cn2.textContent = state.coins || 0;
+    var cs = $("coinStoreNow"); if (cs) cs.textContent = state.coins || 0;
+    var cs2 = $("coinStoreNow2"); if (cs2) cs2.textContent = state.coins || 0;
+    var cp = $("coinPassNow"); if (cp) cp.textContent = state.coins || 0;
+    var lb = $("lobbyBest"); if (lb) lb.textContent = state.best;
+    var rp = $("rankProgressNow"); if (rp) rp.textContent = state.rankProgress || 1;
+    var rp2 = $("rankProgressNow2"); if (rp2) rp2.textContent = state.rankProgress || 1;
+    var rf = $("rankProgressFill"); if (rf) rf.style.width = Math.max(1, Math.min(100, ((state.rankProgress || 1) / 200) * 100)) + "%";
+    var lo = $("loadoutNow"); if (lo) lo.textContent = curWeapon().name;
+    updateObjective();
     var ch = $("crosshair"); if (ch) ch.textContent = state.aiming ? "⊙" : "+";
     $("healthNow").textContent = Math.max(0, state.health);
     $("ammoNow").textContent = state.ammo;
+    var wn = $("weaponNow"); if (wn) wn.textContent = curWeapon().name;
+    var wb = $("weaponBtn"); if (wb) wb.textContent = "Weapon: " + curWeapon().name + " (1–5)";
     $("healthFill").style.width = Math.max(0, state.health) + "%";
-    $("ammoFill").style.width = (state.ammo / MAG * 100) + "%";
+    $("ammoFill").style.width = (state.ammo / curWeapon().mag * 100) + "%";
     $("bestScore").textContent = state.best;
     $("bestScore2").textContent = state.best;
     $("bestWave").textContent = state.bestWave;
@@ -1342,12 +1887,135 @@
     if (state.ambience === "dawn") return { skyTop:"#0a1a3a", skyBot:"#00e5ff", groundTop:"#14243a", groundBot:"#050a14", fog:"#0a1424", fogRgb:"10,20,36", wall:["#2a6a8a","#3a4a8a","#2a8a7a"] };
     return { skyTop:"#05001a", skyBot:"#ff2d55", groundTop:"#1a0f2e", groundBot:"#05010a", fog:"#0a0014", fogRgb:"10,0,20", wall:["#ff2d55","#7b00ff","#00b8cc"] };
   }
+  // v1.8.6 — detailed buildings and cars, all drawn in code (original only).
+  // Buildings: house / shop / pub / shed / garage, each with windows (some lit),
+  // a door, a roof (pitched or flat corrugated), texture, and signs / awnings.
+  function drawBuilding(ctx, sx, size, t, fogB, H){
+    var hs = (t.h || 2.4) / 2.4;
+    var top = H/2 - size*1.2*hs, bot = H/2 + size*0.4, w = size*1.6, x0 = sx - size*0.8;
+    var bodyC = shade(t.colour || "#b2542c", fogB);
+    var darkC = shade(t.colour || "#b2542c", fogB * 0.55);
+    var roofC = shade(t.roof === "pitched" ? "#5d4037" : "#37474f", fogB);
+    ctx.fillStyle = "rgba(0,0,0,0.4)"; ctx.beginPath(); ctx.ellipse(sx, bot + size*0.06, size*0.95, size*0.12, 0, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = bodyC; ctx.fillRect(x0, top, w, bot - top);
+    if (t.btype === "house" || t.btype === "pub") {
+      ctx.fillStyle = "rgba(0,0,0,0.18)";
+      for (var r=0;r<5;r++) ctx.fillRect(x0, top + (bot-top)*(r+1)/6, w, 2);
+      ctx.fillStyle = "rgba(255,255,255,0.08)";
+      for (var r2=0;r2<4;r2++) ctx.fillRect(x0 + w*(r2+1)/5, top, 2, bot-top);
+    } else if (t.btype === "shed") {
+      ctx.fillStyle = "rgba(0,0,0,0.2)";
+      for (var r3=0;r3<6;r3++) ctx.fillRect(x0, top + (bot-top)*(r3+1)/7, w, 2);
+    } else {
+      ctx.fillStyle = "rgba(0,0,0,0.2)";
+      for (var c=0;c<6;c++) ctx.fillRect(x0 + w*c/6, top, size*0.05, bot-top);
+    }
+    if (t.roof === "pitched") {
+      ctx.fillStyle = roofC; ctx.beginPath(); ctx.moveTo(x0 - size*0.1, top); ctx.lineTo(sx, top - size*0.45); ctx.lineTo(x0 + w + size*0.1, top); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,0.15)"; ctx.beginPath(); ctx.moveTo(x0 - size*0.1, top); ctx.lineTo(sx, top - size*0.45); ctx.lineTo(sx, top); ctx.closePath(); ctx.fill();
+    } else {
+      ctx.fillStyle = roofC; ctx.fillRect(x0 - size*0.06, top - size*0.18, w + size*0.12, size*0.18);
+      ctx.fillStyle = "rgba(255,255,255,0.12)"; ctx.fillRect(x0 - size*0.06, top - size*0.18, w + size*0.12, size*0.05);
+    }
+    if (t.btype === "house") {
+      ctx.fillStyle = darkC; ctx.fillRect(sx + size*0.45, top - size*0.55, size*0.16, size*0.55);
+      ctx.fillStyle = roofC; ctx.fillRect(sx + size*0.42, top - size*0.6, size*0.22, size*0.08);
+    }
+    var winY = top + size*0.35, winW = size*0.3, winH = size*0.4;
+    var wins = (t.btype === "shop" || t.btype === "pub") ? 3 : 2;
+    for (var wi=0; wi<wins; wi++){
+      var wx = x0 + size*0.12 + wi * (w - size*0.24 - winW) / Math.max(1, wins-1);
+      var lit = t.lit || (wi === 0);
+      ctx.fillStyle = "#eceff1"; ctx.fillRect(wx - 2, winY - 2, winW + 4, winH + 4);
+      ctx.fillStyle = lit ? "#ffd76a" : "#16233d"; ctx.fillRect(wx, winY, winW, winH);
+      ctx.fillStyle = "rgba(0,0,0,0.35)"; ctx.fillRect(wx + winW/2 - 1, winY, 2, winH); ctx.fillRect(wx, winY + winH/2 - 1, winW, 2);
+      if (lit) { ctx.fillStyle = "rgba(255,215,106,0.25)"; ctx.fillRect(wx - size*0.08, winY - size*0.06, winW + size*0.16, winH + size*0.12); }
+    }
+    var dx0 = sx - size*0.15;
+    ctx.fillStyle = "#3e2723"; ctx.fillRect(dx0, bot - size*0.55, size*0.3, size*0.55);
+    ctx.fillStyle = "#ffcd00"; ctx.beginPath(); ctx.arc(dx0 + size*0.22, bot - size*0.28, Math.max(2, size*0.03), 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#8d6e63"; ctx.fillRect(dx0 - size*0.06, bot, size*0.42, size*0.06);
+    if (t.btype === "shop" || t.btype === "pub") {
+      var ay = top + size*0.18;
+      for (var ai=0; ai<6; ai++){ ctx.fillStyle = ai % 2 ? "#eceff1" : "#c62828"; ctx.fillRect(x0 + ai*w/6, ay, w/6, size*0.16); }
+      ctx.fillStyle = "rgba(0,0,0,0.25)"; ctx.fillRect(x0, ay + size*0.16, w, size*0.04);
+    }
+    if (t.sign) {
+      ctx.fillStyle = "#1a1a22"; ctx.fillRect(sx - size*0.55, top - size*0.02, size*1.1, size*0.3);
+      ctx.fillStyle = "#ffcd00"; ctx.font = "bold " + Math.max(12, size*0.2) + "px Arial"; ctx.textAlign = "center";
+      ctx.fillText(t.sign, sx, top + size*0.22);
+    }
+  }
+  // Cars: ute / sedan / truck / police — wheels with hubs, windows, headlights
+  // and taillights, bumpers, grille, number plate, shading and reflections.
+  function drawCar(ctx, sx, size, car, fogB, H){
+    var type = car.carType || "sedan";
+    var bodyC = shade(car.colour || "#29b6f6", fogB);
+    var darkC = shade(car.colour || "#29b6f6", fogB * 0.55);
+    var cy = H/2;
+    function wheel(wx){
+      ctx.fillStyle = "#111"; ctx.beginPath(); ctx.arc(wx, cy + size*0.42, size*0.26, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = "#9aa0a6"; ctx.beginPath(); ctx.arc(wx, cy + size*0.42, size*0.13, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(wx - size*0.04, cy + size*0.38, size*0.04, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.fillStyle = "rgba(0,0,0,0.45)"; ctx.beginPath(); ctx.ellipse(sx, cy + size*0.55, size*1.0, size*0.14, 0, 0, Math.PI*2); ctx.fill();
+    if (type === "truck") {
+      ctx.fillStyle = shade("#eceff1", fogB); ctx.fillRect(sx - size*1.1, cy - size*0.75, size*1.3, size*0.95);
+      ctx.fillStyle = "rgba(0,0,0,0.15)";
+      for (var i=0;i<4;i++) ctx.fillRect(sx - size*1.1 + i*size*0.33, cy - size*0.75, size*0.04, size*0.95);
+      ctx.fillStyle = "#455a64"; ctx.fillRect(sx - size*1.1, cy - size*0.75, size*1.3, size*0.08);
+      ctx.fillStyle = bodyC; ctx.fillRect(sx + size*0.25, cy - size*0.55, size*0.75, size*0.75);
+      ctx.fillStyle = "#263238"; ctx.fillRect(sx + size*0.45, cy - size*0.5, size*0.4, size*0.35);
+      ctx.fillStyle = "#b3e5fc"; ctx.fillRect(sx + size*0.5, cy - size*0.46, size*0.3, size*0.25);
+      wheel(sx - size*0.7); wheel(sx - size*0.25); wheel(sx + size*0.65);
+    } else {
+      var bodyH = size*0.55, bodyY = cy - size*0.05;
+      ctx.fillStyle = bodyC; ctx.fillRect(sx - size*0.95, bodyY, size*1.9, bodyH);
+      ctx.fillStyle = "rgba(255,255,255,0.25)"; ctx.fillRect(sx - size*0.95, bodyY, size*1.9, size*0.08);
+      ctx.fillStyle = "rgba(0,0,0,0.25)"; ctx.fillRect(sx - size*0.95, bodyY + bodyH - size*0.1, size*1.9, size*0.1);
+      if (type === "ute") {
+        ctx.fillStyle = bodyC; ctx.fillRect(sx - size*0.85, cy - size*0.55, size*0.8, size*0.5);
+        ctx.fillStyle = "#263238"; ctx.fillRect(sx - size*0.7, cy - size*0.48, size*0.5, size*0.32);
+        ctx.fillStyle = "#b3e5fc"; ctx.fillRect(sx - size*0.66, cy - size*0.45, size*0.42, size*0.24);
+        ctx.strokeStyle = "#37474f"; ctx.lineWidth = Math.max(2, size*0.06);
+        ctx.beginPath(); ctx.moveTo(sx + size*0.05, cy - size*0.05); ctx.lineTo(sx + size*0.05, cy - size*0.45); ctx.lineTo(sx + size*0.55, cy - size*0.45); ctx.stroke();
+        ctx.fillStyle = darkC; ctx.fillRect(sx + size*0.1, cy - size*0.05, size*0.8, size*0.12);
+      } else {
+        ctx.fillStyle = bodyC; ctx.beginPath(); ctx.moveTo(sx - size*0.55, bodyY); ctx.lineTo(sx - size*0.35, cy - size*0.55); ctx.lineTo(sx + size*0.4, cy - size*0.55); ctx.lineTo(sx + size*0.6, bodyY); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "#263238"; ctx.fillRect(sx - size*0.28, cy - size*0.5, size*0.6, size*0.34);
+        ctx.fillStyle = "#b3e5fc"; ctx.fillRect(sx - size*0.24, cy - size*0.47, size*0.24, size*0.26); ctx.fillRect(sx + size*0.08, cy - size*0.47, size*0.24, size*0.26);
+        if (type === "police") {
+          ctx.fillStyle = "#111"; ctx.fillRect(sx - size*0.2, cy - size*0.68, size*0.4, size*0.12);
+          var blink = (Date.now() % 1000) < 500;
+          ctx.fillStyle = blink ? "#ff1744" : "#2979ff"; ctx.beginPath(); ctx.arc(sx - size*0.1, cy - size*0.62, size*0.09, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = blink ? "#2979ff" : "#ff1744"; ctx.beginPath(); ctx.arc(sx + size*0.1, cy - size*0.62, size*0.09, 0, Math.PI*2); ctx.fill();
+          if (size > 60) { ctx.fillStyle = "#111"; ctx.font = "bold " + Math.max(12, size*0.16) + "px Arial"; ctx.textAlign = "center"; ctx.fillText("POLICE", sx, bodyY + size*0.32); }
+        }
+      }
+      ctx.fillStyle = "#cfd8dc"; ctx.fillRect(sx + size*0.88, bodyY + size*0.18, size*0.12, size*0.18);
+      ctx.fillStyle = "#37474f"; ctx.fillRect(sx + size*0.8, bodyY + size*0.3, size*0.14, size*0.08);
+      ctx.fillStyle = "#fff59d"; ctx.beginPath(); ctx.arc(sx + size*0.92, bodyY + size*0.12, size*0.1, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = "#ff1744"; ctx.beginPath(); ctx.arc(sx - size*0.92, bodyY + size*0.12, size*0.09, 0, Math.PI*2); ctx.fill();
+      wheel(sx - size*0.55); wheel(sx + size*0.55);
+    }
+    ctx.fillStyle = "#fff"; ctx.fillRect(sx + size*0.55, cy + size*0.28, size*0.5, size*0.16);
+    if (size > 70 && car.plate) { ctx.fillStyle = "#111"; ctx.font = "bold " + Math.max(10, size*0.11) + "px Arial"; ctx.textAlign = "center"; ctx.fillText(car.plate, sx + size*0.8, cy + size*0.41); }
+    ctx.fillStyle = "rgba(255,255,255,0.18)"; ctx.fillRect(sx - size*0.3, cy - size*0.02, size*0.12, size*0.4);
+  }
   function draw(){
     var c = $("gameCanvas");
     if (!c || !c.getContext) return;
     var ctx = c.getContext("2d");
     if (!ctx) return; // no canvas (e.g. headless test) — game logic still runs
     var W = c.width, H = c.height, pal = palette();
+    // v1.8.5 FPS counter (frames in the last second).
+    state.fpsFrames = (state.fpsFrames || 0) + 1;
+    var nowF = Date.now();
+    if (!state.fpsLast) state.fpsLast = nowF;
+    if (nowF - state.fpsLast >= 1000) { state.fps = Math.round(state.fpsFrames * 1000 / (nowF - state.fpsLast)); state.fpsFrames = 0; state.fpsLast = nowF; var fp2 = $("fpsNow"); if (fp2) fp2.textContent = state.fps; }
+    // v1.8.5 screen shake on hits (decays fast).
+    var shook = false;
+    if (state.shake > 0.5) { ctx.save(); shook = true; ctx.translate((Math.random() - 0.5) * state.shake, (Math.random() - 0.5) * state.shake); state.shake *= 0.7; }
     // Ceiling: neon sky gradient, stars, distant skyline silhouette.
     var sky = ctx.createLinearGradient(0, 0, 0, H/2);
     sky.addColorStop(0, pal.skyTop); sky.addColorStop(1, pal.skyBot);
@@ -1404,7 +2072,7 @@
       var fogA = Math.min(state.dustStorm ? 0.85 : 0.55, Math.max(0, (dist - (state.dustStorm ? 1.5 : 4)) / (state.dustStorm ? 6 : 12)));
       if (fogA > 0){ ctx.fillStyle = "rgba(" + (pal.fogRgb || "10,0,20") + "," + fogA.toFixed(2) + ")"; ctx.fillRect(x, (H-wallH)/2, 2, wallH); }
     }
-    var list = state.enemies.concat(state.bonuses).concat(state.markers || []).concat(state.trees || []).concat(state.rocks || []).concat(state.buildings || []).concat(state.traffic).concat(state.civilians).concat(state.mp && state.mp.peers ? state.mp.peers : []).slice().sort(function(a,b){
+    var list = state.enemies.concat(state.bonuses).concat(state.markers || []).concat(state.pickups || []).concat(state.cryptoCoins || []).concat(state.trees || []).concat(state.rocks || []).concat(state.buildings || []).concat(state.traffic).concat(state.civilians).concat(state.mp && state.mp.peers ? state.mp.peers : []).slice().sort(function(a,b){
       var da = (a.x-state.px)*(a.x-state.px)+(a.y-state.py)*(a.y-state.py);
       var db = (b.x-state.px)*(b.x-state.px)+(b.y-state.py)*(b.y-state.py);
       return db-da;
@@ -1430,11 +2098,13 @@
         ctx.fillStyle = "rgba(255,255,255,0.22)"; ctx.beginPath(); ctx.arc(sx - size*0.2, H/2 + size*0.05, size*0.25, Math.PI, 0); ctx.fill();
         ctx.fillStyle = "#6d4c41"; ctx.beginPath(); ctx.arc(sx - size*0.3, H/2 + size*0.25, size*0.35, Math.PI, 0); ctx.fill();
       } else if (t.kind === "building") {
-        ctx.fillStyle = "#b2542c"; ctx.fillRect(sx - size*0.8, H/2 - size*1.2, size*1.6, size*1.6);
-        ctx.fillStyle = "rgba(0,0,0,0.20)";
-        ctx.fillRect(sx - size*0.4, H/2 - size*1.2, size*0.08, size*1.6); ctx.fillRect(sx, H/2 - size*1.2, size*0.08, size*1.6); ctx.fillRect(sx + size*0.4, H/2 - size*1.2, size*0.08, size*1.6);
-        ctx.fillStyle = "#6e3a22"; ctx.fillRect(sx - size*0.8, H/2 - size*1.4, size*1.6, size*0.25);
-        ctx.fillStyle = "#ffcd00"; ctx.fillRect(sx - size*0.4, H/2 - size*0.6, size*0.3, size*0.4); ctx.fillRect(sx + size*0.1, H/2 - size*0.6, size*0.3, size*0.4);
+        drawBuilding(ctx, sx, size, t, fogB, H);
+      } else if (t.kind === "pickup-health" || t.kind === "pickup-ammo") {
+        var pulse2 = 1 + 0.15 * Math.sin(Date.now()/250);
+        ctx.fillStyle = t.kind === "pickup-health" ? "#00e5a0" : "#ffcd00";
+        ctx.beginPath(); ctx.arc(sx, H/2, size*0.45*pulse2, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = "#111"; ctx.font = "bold " + Math.max(16, size*0.4) + "px Arial"; ctx.textAlign = "center";
+        ctx.fillText(t.kind === "pickup-health" ? "+" : "A", sx, H/2 + size*0.15);
       } else if (t.kind === "robot") {
         var bob = Math.sin(Date.now()/300 + t.x*3) * size * 0.06;
         // Health bar above a damaged robot (2 hits to tag).
@@ -1451,6 +2121,8 @@
         // Helmet dome + glowing visor slit
         ctx.fillStyle = shade("#8e0000", fogB); ctx.beginPath(); ctx.arc(sx, H/2 - size*0.35 + bob, size*0.55, Math.PI, 0); ctx.fill();
         ctx.fillStyle = "#00e5ff"; ctx.fillRect(sx - size*0.4, H/2 - size*0.42 + bob, size*0.8, size*0.14);
+        ctx.fillStyle = shade("#5a0000", fogB); ctx.fillRect(sx - size*0.75, H/2 - size*0.4 + bob, size*0.25, size*0.2); ctx.fillRect(sx + size*0.5, H/2 - size*0.4 + bob, size*0.25, size*0.2);
+        ctx.fillStyle = "#37474f"; ctx.fillRect(sx - size*0.3, H/2 + size*0.35 + bob, size*0.6, size*0.12);
         // Arms
         ctx.strokeStyle = shade("#8e0000", fogB); ctx.lineWidth = Math.max(2, size*0.12);
         ctx.beginPath(); ctx.moveTo(sx - size*0.55, H/2 - size*0.1 + bob); ctx.lineTo(sx - size*0.85, H/2 + size*0.35 + bob); ctx.stroke();
@@ -1463,6 +2135,13 @@
         ctx.fillStyle = "rgba(255,205,0,0.3)"; ctx.beginPath(); ctx.arc(sx, H/2, size*0.9*pulse, 0, Math.PI*2); ctx.fill();
         ctx.fillStyle = "#ffcd00"; ctx.beginPath(); ctx.arc(sx, H/2, size*0.55, 0, Math.PI*2); ctx.fill();
         ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(sx, H/2, size*0.25, 0, Math.PI*2); ctx.fill();
+      } else if (t.kind && t.kind.indexOf("crypto-") === 0) {
+        // v100.0 — in-game crypto coin: coloured spinning disc with its symbol.
+        var spin = 1 + 0.15 * Math.sin(Date.now()/200 + t.x);
+        ctx.fillStyle = "rgba(255,255,255,0.25)"; ctx.beginPath(); ctx.arc(sx, H/2, size*0.7*spin, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = t.colour || "#f7931a"; ctx.beginPath(); ctx.arc(sx, H/2, size*0.5, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = "#fff"; ctx.font = "bold " + Math.max(12, size*0.45) + "px Arial"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillText(t.sym || "C", sx, H/2 + 1);
       } else if (t.kind === "tree") {
         // Gum tree: trunk + canopy, scaled by distance.
         var th = size * (t.h || 1.8);
@@ -1474,14 +2153,7 @@
         ctx.fillStyle = "rgba(255,255,255,0.18)";
         ctx.beginPath(); ctx.arc(sx - size*0.15, H/2 - th*0.4, size*0.3, 0, Math.PI*2); ctx.fill();
       } else if (t.kind === "traffic") {
-        // AI traffic: a cyan city buggy driving its route, with headlights.
-        ctx.fillStyle = shade("#00838f", fogB); ctx.fillRect(sx - size*0.9, H/2 - size*0.1, size*1.8, size*0.55);
-        ctx.fillStyle = "#263238"; ctx.fillRect(sx - size*0.45, H/2 - size*0.55, size*0.9, size*0.5);
-        ctx.fillStyle = "#00e5ff"; ctx.fillRect(sx - size*0.35, H/2 - size*0.48, size*0.7, size*0.3);
-        ctx.fillStyle = "#111"; ctx.beginPath(); ctx.arc(sx - size*0.55, H/2 + size*0.5, size*0.28, 0, Math.PI*2); ctx.fill();
-        ctx.beginPath(); ctx.arc(sx + size*0.55, H/2 + size*0.5, size*0.28, 0, Math.PI*2); ctx.fill();
-        ctx.fillStyle = "#fff59d"; ctx.beginPath(); ctx.arc(sx - size*0.85, H/2 + size*0.1, size*0.12, 0, Math.PI*2); ctx.fill();
-        ctx.beginPath(); ctx.arc(sx + size*0.85, H/2 + size*0.1, size*0.12, 0, Math.PI*2); ctx.fill();
+        drawCar(ctx, sx, size, t, fogB, H);
       } else if (t.kind === "civilian") {
         // AI civilian: a friendly teal robot walking around, no weapon, waving.
         var bob2 = Math.sin(Date.now()/300 + t.x*3) * size * 0.06;
@@ -1497,14 +2169,7 @@
         beam.addColorStop(0, "rgba(255,255,255,0)"); beam.addColorStop(1, t.colour);
         ctx.fillStyle = beam; ctx.fillRect(sx - size*0.15, H/2 - size*2, size*0.3, size*3);
         if (isVeh) {
-          // Detailed driveable vehicle: low buggy body, cabin, wheels, headlights.
-          ctx.fillStyle = shade("#ff8f00", fogB); ctx.fillRect(sx - size*0.9, H/2 - size*0.1, size*1.8, size*0.55);
-          ctx.fillStyle = "#263238"; ctx.fillRect(sx - size*0.45, H/2 - size*0.55, size*0.9, size*0.5);
-          ctx.fillStyle = "#00e5ff"; ctx.fillRect(sx - size*0.35, H/2 - size*0.48, size*0.7, size*0.3);
-          ctx.fillStyle = "#111"; ctx.beginPath(); ctx.arc(sx - size*0.55, H/2 + size*0.5, size*0.28, 0, Math.PI*2); ctx.fill();
-          ctx.beginPath(); ctx.arc(sx + size*0.55, H/2 + size*0.5, size*0.28, 0, Math.PI*2); ctx.fill();
-          ctx.fillStyle = "#fff59d"; ctx.beginPath(); ctx.arc(sx - size*0.85, H/2 + size*0.1, size*0.12, 0, Math.PI*2); ctx.fill();
-          ctx.beginPath(); ctx.arc(sx + size*0.85, H/2 + size*0.1, size*0.12, 0, Math.PI*2); ctx.fill();
+          drawCar(ctx, sx, size, { carType:"ute", colour:"#ff8f00", plate:"NED-77" }, fogB, H);
         } else {
           ctx.fillStyle = t.colour; ctx.beginPath(); ctx.moveTo(sx, H/2 - size*0.7); ctx.lineTo(sx + size*0.4, H/2); ctx.lineTo(sx, H/2 + size*0.7); ctx.lineTo(sx - size*0.4, H/2); ctx.closePath(); ctx.fill();
           ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
@@ -1535,8 +2200,22 @@
     if (state.health <= 30 && state.playing) {
       ctx.strokeStyle = "rgba(255,30,30,0.7)"; ctx.lineWidth = 14; ctx.strokeRect(0, 0, W, H);
     }
+    // v1.8.5 rain weather: streaks falling, wet darker overlay.
+    if (state.rain) {
+      ctx.fillStyle = "rgba(20,40,80,0.16)"; ctx.fillRect(0, 0, W, H);
+      if (!state.rainDrops.length) { for (var rd=0; rd<80; rd++) state.rainDrops.push({ x: Math.random()*W, y: Math.random()*H, s: 14 + Math.random()*10 }); }
+      ctx.strokeStyle = "rgba(180,210,255,0.55)"; ctx.lineWidth = 2;
+      for (var rdi=0; rdi<state.rainDrops.length; rdi++){ var rd2 = state.rainDrops[rdi]; rd2.y += rd2.s; rd2.x += 2; if (rd2.y > H) { rd2.y = -20; rd2.x = Math.random()*W; } ctx.beginPath(); ctx.moveTo(rd2.x, rd2.y); ctx.lineTo(rd2.x - 4, rd2.y + 18); ctx.stroke(); }
+    }
+    // v1.8.5 hitmarker: a gold X at the crosshair for 250ms after a hit.
+    if (state.hitmark && Date.now() < state.hitmark) {
+      ctx.strokeStyle = "#ffcd00"; ctx.lineWidth = 5;
+      var hx = W/2, hy = H/2, hs = 18;
+      ctx.beginPath(); ctx.moveTo(hx-hs, hy-hs); ctx.lineTo(hx-hs/2, hy-hs/2); ctx.moveTo(hx+hs, hy-hs); ctx.lineTo(hx+hs/2, hy-hs/2); ctx.moveTo(hx-hs, hy+hs); ctx.lineTo(hx-hs/2, hy+hs/2); ctx.moveTo(hx+hs, hy+hs); ctx.lineTo(hx+hs/2, hy+hs/2); ctx.stroke();
+    }
     drawMini();
     drawViewmodel(ctx, W, H);
+    if (shook) { try { ctx.restore(); } catch (e) {} }
   }
   // First-person viewmodel: a realistic Neon Blaster held in two hands,
   // drawn in 3D perspective at the bottom of the 1080p screen. It kicks up
@@ -1605,9 +2284,20 @@
     ctx.fillStyle = "#3d3d4d";
     ctx.fillRect(-120, 66, 92, 46); ctx.fillRect(28, 66, 92, 46);
     ctx.fillStyle = "#ffcd00"; ctx.fillRect(-120, 66, 92, 6); ctx.fillRect(28, 66, 92, 6);
+    // v1.8.6 weapon models: each weapon looks different in your hands.
+    var wv = curWeapon();
+    if (wv.id === "pistol") { ctx.fillStyle = "#111"; ctx.fillRect(-14, -300, 28, 60); ctx.fillStyle = "#ffcd00"; ctx.fillRect(-14, -300, 28, 5); }
+    else if (wv.id === "shotgun") { ctx.fillStyle = "#3d3d4d"; ctx.fillRect(-26, -520, 52, 130); ctx.fillStyle = "#8a5a2a"; ctx.fillRect(-20, -330, 40, 50); ctx.fillStyle = "#111"; ctx.fillRect(-30, -470, 60, 10); }
+    else if (wv.id === "semi") { ctx.fillStyle = "#111"; ctx.fillRect(-10, -500, 20, 40); ctx.beginPath(); ctx.arc(0, -510, 16, 0, Math.PI*2); ctx.fill(); ctx.fillStyle = "#00e5ff"; ctx.fillRect(-3, -512, 6, 6); }
+    else if (wv.id === "machine") { ctx.fillStyle = "#23232e"; ctx.beginPath(); ctx.moveTo(-20, -180); ctx.quadraticCurveTo(-40, -60, -10, 10); ctx.lineTo(10, 10); ctx.quadraticCurveTo(-5, -60, 20, -180); ctx.closePath(); ctx.fill(); ctx.fillStyle = "#8a5a2a"; ctx.fillRect(-34, -260, 14, 70); }
+    else if (wv.id === "lmg") { ctx.fillStyle = "#2c2c38"; ctx.beginPath(); ctx.arc(0, -160, 52, 0, Math.PI*2); ctx.fill(); ctx.strokeStyle = "#555"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, -160, 52, 0, Math.PI*2); ctx.stroke(); ctx.fillStyle = "#ffcd00"; ctx.beginPath(); ctx.arc(0, -160, 14, 0, Math.PI*2); ctx.fill(); }
     ctx.restore();
   }
   function drawMini(){
+    // v100.0 performance: minimap redraws every 3rd frame instead of every frame.
+    state._miniTick = (state._miniTick || 0) + 1;
+    if (state._miniTick % 3 !== 0 && state._miniDrawn) return;
+    state._miniDrawn = true;
     var m = $("miniCanvas");
     if (!m || !m.getContext) return;
     var ctx = m.getContext("2d"); if (!ctx) return;
@@ -1624,6 +2314,9 @@
     dot(RESCUE_SPOT.x, RESCUE_SPOT.y, "#4db6ac", 5);
     dot(ESCAPE.x, ESCAPE.y, "#29b6f6", 5);
     dot(state.vehicle.x, state.vehicle.y, "#ffcd00", 5);
+    for (var bi=0;bi<(state.buildings||[]).length;bi++) dot(state.buildings[bi].x, state.buildings[bi].y, "#8d6e63", 2);
+    for (var pi2=0;pi2<(state.pickups||[]).length;pi2++) dot(state.pickups[pi2].x, state.pickups[pi2].y, state.pickups[pi2].pickup === "health" ? "#00e5a0" : "#ffcd00", 3);
+    for (var ci2=0;ci2<(state.cryptoCoins||[]).length;ci2++) dot(state.cryptoCoins[ci2].x, state.cryptoCoins[ci2].y, state.cryptoCoins[ci2].colour || "#f7931a", 3);
     for (var i=0;i<state.enemies.length;i++) dot(state.enemies[i].x, state.enemies[i].y, "#e53935", 3);
     for (var ti=0;ti<state.traffic.length;ti++) dot(state.traffic[ti].x, state.traffic[ti].y, "#29b6f6", 3);
     for (var ci=0;ci<state.civilians.length;ci++) dot(state.civilians[ci].x, state.civilians[ci].y, "#4db6ac", 3);
@@ -1822,7 +2515,7 @@
     for (var i=0;i<els.length;i++) els[i].classList.remove("scan-on");
     if (mode === "voice") { bciVoiceStart(); }
     else if (mode === "switch") {
-      var targets = ["fireBtn","aimBtn","reloadBtn","vehicleBtn","pauseBtn","jumpTouch","kneelTouch","fireTouch","aimTouch","reloadTouch"];
+      var targets = ["fireBtn","aimBtn","weaponBtn","vehicleBtn","pauseBtn","jumpTouch","kneelTouch","fireTouch","aimTouch","reloadTouch"];
       state.bci.scanIdx = 0;
       state.bci.scanTimer = setInterval(function(){
         var all = document.querySelectorAll(".scan-on");
@@ -1915,24 +2608,224 @@
       });
     }).catch(function(){ bciStatus("Serial pick cancelled — no device connected."); });
   }
+
+  // ================= v1.8.7 — Lobby / Ranked / Store / Battle Pass =================
+  // Style of a modern mobile shooter ONLY — all art drawn in code, original Ned Kelly
+  // branding only. No copied logo, names, characters or images. Store / Pass items
+  // cost Outback Coins earned by playing — NO real-money purchases, NO gambling,
+  // NO loot boxes for real money.
+  var STORE_ITEMS = [
+    { id:"dust-pistol", name:"Dust Gold Pistol", desc:"Gold-finish pistol skin", price:200, cat:"weapons" },
+    { id:"sunset-rifle", name:"Sunset Rifle", desc:"Orange sunset rifle skin", price:300, cat:"weapons" },
+    { id:"storm-lmg", name:"Dust Storm LMG", desc:"Featured LMG, gold finish", price:400, cat:"weapons" },
+    { id:"iron-frame", name:"Iron Frame", desc:"Iron-helmet profile frame", price:150, cat:"crates" },
+    { id:"gold-ute", name:"Sunset Ute Paint", desc:"Gold paint for your driveable ute", price:400, cat:"crates" },
+    { id:"pickup-pack", name:"Pickup Pack", desc:"Extra health + ammo pickups in your next game", price:100, cat:"crates" },
+    { id:"red-dust", name:"Red Dust Pack", desc:"Outback sunset skin pack", price:250, cat:"weapons" },
+    { id:"helmet-charm", name:"Helmet Charm", desc:"Small iron-helmet charm for your rifle", price:120, cat:"crates" }
+  ];
+  var PASS_CARDS = [
+    { id:"red-dust-run", name:"Red Dust Run", desc:"Race the dust storm across the outback", price:250 },
+    { id:"to-the-mesa", name:"To The Mesa", desc:"Climb the red mesas at dawn", price:250 },
+    { id:"shadow-helmet", name:"Shadow Of The Helmet", desc:"A night mission under the neon sun", price:500 },
+    { id:"final-dust", name:"Final Dust", desc:"The last dust storm of Season 1", price:500 },
+    { id:"the-muster", name:"The Muster", desc:"Round up the robot outlaws", price:250 },
+    { id:"orbital-outback", name:"Orbital Outback", desc:"Outback skies, stars and robots", price:500 }
+  ];
+  function drawCodSoldier(ctx, W, H){
+    // Outback sunset sky, mesas, dust ground, then a Ned Kelly soldier with a rifle, drawn in code.
+    var sky = ctx.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, "#ff9a3d"); sky.addColorStop(0.55, "#ff6b35"); sky.addColorStop(1, "#6e2a12");
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#fff3a0"; ctx.beginPath(); ctx.arc(W*0.78, H*0.28, 42, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "rgba(255,240,180,0.35)"; ctx.beginPath(); ctx.arc(W*0.78, H*0.28, 70, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#8c2f1b";
+    for (var m=0;m<5;m++){ ctx.fillRect(m*W/5+10, H*0.58-(40+(m*23)%50), 90, 120); }
+    ctx.fillStyle = "#6e2a12"; ctx.fillRect(0, H*0.62, W, H*0.38);
+    ctx.fillStyle = "#5a7d3a";
+    for (var g=0;g<10;g++){ var gx = ((g*97)%100)/100*W; ctx.fillRect(gx, H*0.62-16, 5, 16); ctx.beginPath(); ctx.arc(gx+2, H*0.62-22, 11, 0, Math.PI*2); ctx.fill(); }
+    // Soldier, centre: iron helmet, armour, rifle held up.
+    var cx = W*0.5, cy = H*0.52;
+    ctx.fillStyle = "#14141c";
+    ctx.beginPath(); ctx.arc(cx, cy-95, 52, Math.PI, 0); ctx.fill();
+    ctx.fillRect(cx-52, cy-95, 104, 38);
+    ctx.fillStyle = "#ffcd00"; ctx.fillRect(cx-38, cy-102, 76, 8);
+    ctx.fillStyle = "#2c2c38"; ctx.fillRect(cx-52, cy-57, 104, 10);
+    ctx.fillStyle = "#3a3a4a"; ctx.fillRect(cx-46, cy-47, 92, 110); // torso armour
+    ctx.fillStyle = "#ffcd00"; ctx.fillRect(cx-46, cy-10, 92, 8); // belt
+    ctx.fillStyle = "#2c2c38"; ctx.fillRect(cx-70, cy-40, 24, 70); // left arm
+    ctx.fillStyle = "#2c2c38"; ctx.fillRect(cx+46, cy-40, 24, 70); // right arm
+    ctx.fillStyle = "#14141c"; ctx.fillRect(cx-20, cy+63, 40, 60); // legs
+    ctx.fillStyle = "#c1440e"; ctx.fillRect(cx-20, cy+63, 40, 8);
+    // Rifle, held up at an angle.
+    ctx.save(); ctx.translate(cx+58, cy-60); ctx.rotate(-0.6);
+    ctx.fillStyle = "#1a1a22"; ctx.fillRect(0, -6, 150, 12);
+    ctx.fillStyle = "#ffcd00"; ctx.fillRect(120, -4, 22, 8);
+    ctx.fillStyle = "#3a3a4a"; ctx.fillRect(30, 6, 14, 26);
+    ctx.restore();
+    ctx.fillStyle = "#fff"; ctx.font = "bold 28px Arial"; ctx.textAlign = "center";
+    ctx.fillText("NED KELLY", cx, H-18);
+  }
+  function drawLobbyHero(){ var cv = $("lobbyHeroCanvas"); if (!cv || !cv.getContext) return; var ctx = cv.getContext("2d"); if (!ctx) return; drawCodSoldier(ctx, cv.width, cv.height); }
+  function drawRankBadge(){
+    var cv = $("rankBadgeCanvas"); if (!cv || !cv.getContext) return; var ctx = cv.getContext("2d"); if (!ctx) return;
+    var W = cv.width, H = cv.height;
+    ctx.fillStyle = "#23232e"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#ffcd00"; ctx.font = "bold 30px Arial"; ctx.textAlign = "center"; ctx.fillText("SEASON 1", W/2, 44);
+    // Hexagonal S1 badge, drawn in code.
+    ctx.fillStyle = "#14141c"; ctx.beginPath();
+    for (var i=0;i<6;i++){ var a = Math.PI/3*i - Math.PI/6; var x = W/2 + 90*Math.cos(a), y = H/2 + 90*Math.sin(a); if (i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); }
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "#ffcd00"; ctx.lineWidth = 5; ctx.stroke();
+    ctx.fillStyle = "#ffcd00"; ctx.font = "bold 64px Arial"; ctx.fillText("S1", W/2, H/2+22);
+    ctx.fillStyle = "#fff"; ctx.font = "bold 22px Arial"; ctx.fillText("NEO-OUTBACK", W/2, H-30);
+  }
+  function drawStoreHero(){
+    var cv = $("storeHeroCanvas"); if (!cv || !cv.getContext) return; var ctx = cv.getContext("2d"); if (!ctx) return;
+    var W = cv.width, H = cv.height;
+    var g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#1a2a4a"); g.addColorStop(1, "#0d0d14");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // Featured LMG, gold finish, drawn in code.
+    ctx.save(); ctx.translate(W/2-180, H/2); ctx.fillStyle = "#ffcd00"; ctx.fillRect(0, -14, 360, 28);
+    ctx.fillStyle = "#1a1a22"; ctx.fillRect(0, -14, 60, 28); ctx.fillRect(300, -10, 60, 20);
+    ctx.fillStyle = "#c1440e"; ctx.fillRect(120, 14, 30, 50); ctx.fillRect(220, 14, 30, 40);
+    ctx.fillStyle = "#fff"; ctx.font = "bold 26px Arial"; ctx.textAlign = "center"; ctx.fillText("DUST STORM LMG", W/2, H-24); ctx.restore();
+  }
+  function drawPassHero(){
+    var cv = $("passHeroCanvas"); if (!cv || !cv.getContext) return; var ctx = cv.getContext("2d"); if (!ctx) return;
+    var W = cv.width, H = cv.height;
+    var g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#ff9a3d"); g.addColorStop(1, "#6e2a12");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#14141c"; ctx.beginPath(); ctx.arc(W/2, H/2-10, 70, Math.PI, 0); ctx.fill(); ctx.fillRect(W/2-70, H/2-10, 140, 48);
+    ctx.fillStyle = "#ffcd00"; ctx.fillRect(W/2-52, H/2-18, 104, 10);
+    ctx.fillStyle = "#fff"; ctx.font = "bold 30px Arial"; ctx.textAlign = "center"; ctx.fillText("BATTLE PASS VAULT", W/2, H-30);
+  }
+  function renderStore(filter){
+    var grid = $("storeGrid"); if (!grid) return;
+    var html = "";
+    for (var i=0;i<STORE_ITEMS.length;i++){
+      var it = STORE_ITEMS[i];
+      if (filter && filter !== "all" && it.cat !== filter) continue;
+      var owned = (state.owned || []).indexOf(it.id) >= 0;
+      html += '<div class="cod-item' + (owned ? ' owned' : '') + '"><b>' + it.name + '</b><span>' + it.desc + '</span><span class="cod-price">&#9679; ' + it.price + ' Outback Coins</span><button class="btn gold" data-buy="' + it.id + '" type="button">' + (owned ? 'OWNED' : 'BUY') + '</button></div>';
+    }
+    grid.innerHTML = html || "<p>No items in this section yet.</p>";
+    var btns = grid.querySelectorAll("[data-buy]");
+    for (var b=0;b<btns.length;b++){ (function(id){ btns[b].addEventListener("click", function(){ buyStore(id); }); })(btns[b].getAttribute("data-buy")); }
+  }
+  function buyStore(id){
+    var item = null; for (var i=0;i<STORE_ITEMS.length;i++) if (STORE_ITEMS[i].id === id) item = STORE_ITEMS[i];
+    var msg = $("storeMsg"); if (!item) return;
+    if ((state.owned || []).indexOf(id) >= 0) { if (msg) msg.textContent = item.name + " is already yours."; return; }
+    if ((state.coins || 0) < item.price) { if (msg) msg.textContent = "Not enough Outback Coins for " + item.name + " (" + item.price + " needed, you have " + (state.coins || 0) + "). Play a game to earn more — no real money involved."; return; }
+    state.coins -= item.price; state.owned.push(id); saveScores(); updateHud(); renderStore("all");
+    if (msg) msg.textContent = "Bought " + item.name + " for " + item.price + " Outback Coins. It is yours now.";
+  }
+  function renderPass(){
+    var grid = $("passGrid"); if (!grid) return;
+    var html = "";
+    for (var i=0;i<PASS_CARDS.length;i++){
+      var c = PASS_CARDS[i];
+      var owned = (state.passOwned || []).indexOf(c.id) >= 0;
+      html += '<div class="cod-pass-card"><span class="cod-new">NEW</span><h3>' + c.name + '</h3><span style="font-size:13px;color:#cfe0ff">' + c.desc + '</span><span class="cod-price" style="display:block;margin:8px 0;color:#ffcd00;font-weight:bold">&#9679; ' + c.price + ' Outback Coins</span><button class="btn gold" data-pass="' + c.id + '" type="button">' + (owned ? 'UNLOCKED' : 'UNLOCK') + '</button></div>';
+    }
+    grid.innerHTML = html;
+    var btns = grid.querySelectorAll("[data-pass]");
+    for (var b=0;b<btns.length;b++){ (function(id){ btns[b].addEventListener("click", function(){ unlockPass(id); }); })(btns[b].getAttribute("data-pass")); }
+  }
+  function unlockPass(id){
+    var card = null; for (var i=0;i<PASS_CARDS.length;i++) if (PASS_CARDS[i].id === id) card = PASS_CARDS[i];
+    var msg = $("passMsg"); if (!card) return;
+    if ((state.passOwned || []).indexOf(id) >= 0) { if (msg) msg.textContent = card.name + " is already unlocked."; return; }
+    if ((state.coins || 0) < card.price) { if (msg) msg.textContent = "Not enough Outback Coins for " + card.name + " (" + card.price + " needed, you have " + (state.coins || 0) + "). Play a game to earn more."; return; }
+    state.coins -= card.price; state.passOwned.push(id); saveScores(); updateHud(); renderPass();
+    if (msg) msg.textContent = "Unlocked " + card.name + " for " + card.price + " Outback Coins.";
+  }
+  function goPlay(mode){
+    if (mode) { var ms = $("modeSelect"); if (ms) ms.value = mode; }
+    if (state.timer) clearInterval(state.timer); state.playing = false; showPage("play");
+  }
   function bind(){
+    loadSavedScores(); renderDaily();
+    drawNedLogo();
+    drawLobbyHero(); drawRankBadge(); drawStoreHero(); drawPassHero(); renderStore("all"); renderPass(); updateHud();
+    var goPlayBtns = { lobbyGoBtn:"story", rankedGoBtn:"waves", storeGoBtn:"story", passGoBtn:"story" };
+    Object.keys(goPlayBtns).forEach(function(id){ var el = $(id); if (el) el.addEventListener("click", function(){ goPlay(goPlayBtns[id]); }); });
+    var backBtns = { rankedBackBtn:"lobby", storeBackBtn:"lobby", passBackBtn:"lobby", lobbySettingsBtn:"menu" };
+    Object.keys(backBtns).forEach(function(id){ var el = $(id); if (el) el.addEventListener("click", function(){ showPage(backBtns[id]); }); });
+    var lb = $("lobbyRankedBtn"); if (lb) lb.addEventListener("click", function(){ showPage("ranked"); });
+    var lm = $("lobbyMultiBtn"); if (lm) lm.addEventListener("click", function(){ showPage("multiplayer"); });
+    var lr = $("lobbyRoyaleBtn"); if (lr) lr.addEventListener("click", function(){ goPlay("waves"); });
+    var ld = $("lobbyDmzBtn"); if (ld) ld.addEventListener("click", function(){ goPlay("freeroam"); });
+    var lt = $("lobbyTourneyBtn"); if (lt) lt.addEventListener("click", function(){ showPage("ranked"); });
+    var lvt = $("lobbyVehicleTile"); if (lvt) lvt.addEventListener("click", function(){ var m = $("lobbyMsg"); if (m) m.textContent = "Gold Ute — plate NED-77. Get in it in-game with E."; });
+    var lst = $("lobbySeasonTile"); if (lst) lst.addEventListener("click", function(){ showPage("menu"); });
+    var lsto = $("lobbyStoreTile"); if (lsto) lsto.addEventListener("click", function(){ showPage("store"); });
+    var lev = $("lobbyEventsTile"); if (lev) lev.addEventListener("click", function(){ var m2 = $("lobbyMsg"); if (m2) m2.textContent = "Daily challenge: tag 10 robot outlaws in one game to earn 50 Outback Coins."; });
+    var lpt = $("lobbyPlayTile"); if (lpt) lpt.addEventListener("click", function(){ goPlay("story"); });
+    var lwt = $("lobbyWavesTile"); if (lwt) lwt.addEventListener("click", function(){ goPlay("waves"); });
+    var lo2 = $("loadoutBtn"); if (lo2) lo2.addEventListener("click", function(){ cycleWeapon(); var m3 = $("lobbyMsg"); if (m3) m3.textContent = "Loadout: " + curWeapon().name + " — switch in-game with keys 1–5 or the Weapon button."; });
+    var mlb = $("menuLobbyBtn"); if (mlb) mlb.addEventListener("click", function(){ showPage("lobby"); });
+    var rrb = $("rankedRoyaleBtn"); if (rrb) rrb.addEventListener("click", function(){ goPlay("waves"); });
+    var rdb = $("rankedDmzBtn"); if (rdb) rdb.addEventListener("click", function(){ goPlay("freeroam"); });
+    var vrb = $("viewRewardsBtn"); if (vrb) vrb.addEventListener("click", function(){ var m4 = $("rankedMsg"); if (m4) m4.textContent = "Rewards: S1 Badge, Dust Gold Pistol skin, 100 Outback Coins, Iron Frame — earn them by playing, in-game only."; });
+    var rdb2 = $("rankedDetailsBtn"); if (rdb2) rdb2.addEventListener("click", function(){ var m5 = $("rankedMsg"); if (m5) m5.textContent = "Ranked details — Season 1, Rookie I, " + (state.rankProgress || 1) + "/200, best score " + state.best + ", " + state.history.length + " games played. Local progress only."; });
+    var sfs = document.querySelectorAll("[data-store-filter]");
+    for (var sf=0; sf<sfs.length; sf++){ (function(el){ el.addEventListener("click", function(){ var all = document.querySelectorAll("[data-store-filter]"); for (var q=0;q<all.length;q++) all[q].classList.remove("on"); el.classList.add("on"); renderStore(el.getAttribute("data-store-filter")); }); })(sfs[sf]); }
+    var scd = $("storeCardDust"); if (scd) scd.addEventListener("click", function(){ buyStore("red-dust"); });
+    var scu = $("storeCardUte"); if (scu) scu.addEventListener("click", function(){ buyStore("gold-ute"); });
+    var sch = $("storeCardHelmet"); if (sch) sch.addEventListener("click", function(){ buyStore("iron-frame"); });
+    var ptb = $("passTabBtn"); if (ptb) ptb.addEventListener("click", function(){ var m6 = $("passMsg"); if (m6) m6.textContent = "Battle Pass — Season 1 cards below, unlocked with Outback Coins."; });
+    var pgb = $("passGroundBtn"); if (pgb) pgb.addEventListener("click", function(){ var m7 = $("passMsg"); if (m7) m7.textContent = "Ground Forces — story missions and co-op. Play Story or Multiplayer from the Lobby."; });
+    var pvb = $("passVaultBtn"); if (pvb) pvb.addEventListener("click", function(){ var m8 = $("passMsg"); if (m8) m8.textContent = "BP Vault — unlocked pass cards stay yours on this device. You have " + (state.passOwned || []).length + " unlocked."; });
+    var clockEl = $("psTime");
+    if (clockEl) { var updClock = function(){ try { clockEl.textContent = new Date().toLocaleTimeString([], { hour:"2-digit", minute:"2-digit" }); } catch (e) {} }; updClock(); setInterval(updClock, 30000); }
+    var pn = $("playerName"); if (pn) pn.addEventListener("input", function(){ var el = $("psPlayerName"); if (el) el.textContent = this.value || "Player 1"; });
+    // v1.8.5 settings that actually work: sensitivity, volume, invert look, rain.
+    var sens = $("sensitivityRange"); if (sens) { sens.value = Math.round((state.sensitivity || 1) * 100); sens.addEventListener("input", function(){ state.sensitivity = this.value / 100; var el = $("sensitivityNow"); if (el) el.textContent = this.value + "%"; saveScores(); }); }
+    var vol = $("volumeRange"); if (vol) { vol.value = Math.round((state.volume == null ? 0.8 : state.volume) * 100); vol.addEventListener("input", function(){ state.volume = this.value / 100; var el = $("volumeNow"); if (el) el.textContent = this.value + "%"; saveScores(); }); }
+    var inv = $("invertLook"); if (inv) { inv.checked = !!state.invertLook; inv.addEventListener("change", function(){ state.invertLook = this.checked; saveScores(); }); }
+    var rainT = $("rainToggle"); if (rainT) { rainT.checked = !!state.rain; rainT.addEventListener("change", function(){ state.rain = this.checked; saveScores(); draw(); }); }
+    var dustT2 = $("dustToggle"); if (dustT2) dustT2.addEventListener("change", function(){ state.dustStorm = this.checked; draw(); });
+    // v1.8.5 PlayStation-style tiles: click, arrows, dots, keyboard left/right.
+    var tileActions = {
+      tilePlay: function(){ if (state.timer) clearInterval(state.timer); state.playing = false; showPage("play"); },
+      tileMissions: function(){ var ms = $("modeSelect"); if (ms) ms.value = "story"; if (state.timer) clearInterval(state.timer); state.playing = false; showPage("play"); },
+      tileMultiplayer: function(){ showPage("multiplayer"); },
+      tileSettings: function(){ var sc = $("settingsCard"); if (sc && sc.scrollIntoView) sc.scrollIntoView(); },
+    };
+    Object.keys(tileActions).forEach(function(id){ var el = $(id); if (el) el.addEventListener("click", tileActions[id]); });
+    var tiles = document.querySelectorAll(".ps-tile");
+    for (var ti=0; ti<tiles.length; ti++){ (function(idx){ tiles[idx].addEventListener("mouseenter", function(){ psFocus(idx); }); tiles[idx].addEventListener("focus", function(){ psFocus(idx); }); })(ti); }
+    var pPrev = $("psPrev"); if (pPrev) pPrev.addEventListener("click", function(){ psFocus(psTileIdx - 1); });
+    var pNext = $("psNext"); if (pNext) pNext.addEventListener("click", function(){ psFocus(psTileIdx + 1); });
+    var pDots = document.querySelectorAll("#psDots button");
+    for (var pd=0; pd<pDots.length; pd++){ (function(idx){ pDots[idx].addEventListener("click", function(){ psFocus(idx); }); })(pd); }
+    var pSet = $("psSettingsBtn"); if (pSet) pSet.addEventListener("click", function(){ var sc2 = $("settingsCard"); if (sc2 && sc2.scrollIntoView) sc2.scrollIntoView(); });
+    document.addEventListener("keydown", function(e){ if (state.page === "menu" && e.key === "ArrowRight") psFocus(psTileIdx + 1); if (state.page === "menu" && e.key === "ArrowLeft") psFocus(psTileIdx - 1); });
+    psFocus(0);
     var navBtns = document.querySelectorAll("nav button");
     for (var i=0;i<navBtns.length;i++){
       navBtns[i].addEventListener("click", function(){ showPage(this.getAttribute("data-page")); });
     }
     $("startBtn").addEventListener("click", function(){ if (state.timer) clearInterval(state.timer); state.playing = false; showPage("play"); });
+    var sbb = $("startBtnBig"); if (sbb) sbb.addEventListener("click", function(){ if (state.timer) clearInterval(state.timer); state.playing = false; showPage("play"); });
     $("howBtn").addEventListener("click", function(){ showPage("how"); });
     $("howStartBtn").addEventListener("click", function(){ if (state.timer) clearInterval(state.timer); state.playing = false; showPage("play"); });
     $("playAgainBtn").addEventListener("click", function(){ if (state.timer) clearInterval(state.timer); state.playing = false; showPage("play"); });
-    $("clearScoresBtn").addEventListener("click", function(){ state.history = []; state.best = 0; state.bestWave = 0; renderScores(); updateHud(); });
+    $("clearScoresBtn").addEventListener("click", function(){ state.history = []; state.best = 0; state.bestWave = 0; saveScores(); renderScores(); updateHud(); });
     $("quitBtn").addEventListener("click", function(){ if (state.timer) clearInterval(state.timer); state.playing = false; showPage("menu"); });
     $("restartBtn").addEventListener("click", function(){ startGame(); });
     $("pauseBtn").addEventListener("click", function(){
       state.paused = !state.paused;
       $("pauseBtn").textContent = state.paused ? "Resume" : "Pause";
       $("gameMsg").textContent = state.paused ? "Paused." : "Go!";
+      var ov = $("pauseOverlay"); if (ov) ov.style.display = state.paused ? "flex" : "none";
     });
-    $("reloadBtn").addEventListener("click", reload);
+    var wb2 = $("weaponBtn"); if (wb2) wb2.addEventListener("click", cycleWeapon);
+    // v1.8.6 hold-to-fire: holding FIRE keeps an automatic weapon firing.
+    var fb = $("fireBtn"); if (fb) { fb.addEventListener("mousedown", function(){ state.holdingFire = true; fire(); }); fb.addEventListener("mouseup", function(){ state.holdingFire = false; }); fb.addEventListener("mouseleave", function(){ state.holdingFire = false; }); }
+    var ft2 = $("fireTouch"); if (ft2) { ft2.addEventListener("touchstart", function(){ state.holdingFire = true; fire(); }, {passive:true}); ft2.addEventListener("touchend", function(){ state.holdingFire = false; }); }
     $("vehicleBtn").addEventListener("click", toggleVehicle);
     $("fireBtn").addEventListener("click", fire);
     var aimB = $("aimBtn"); if (aimB) aimB.addEventListener("click", toggleAim);
@@ -1983,7 +2876,7 @@
     var dots = document.querySelectorAll("#seasonDots button");
     for (var di=0; di<dots.length; di++){ (function(idx){ dots[idx].addEventListener("click", function(){ seasonGo(idx); }); })(di); }
     var up = $("updateNowBtn"); if (up) up.addEventListener("click", function(){
-      var bar = $("updateBar"); if (bar) bar.innerHTML = "<p><strong>You are on v1.8.4 — the latest season!</strong></p><p>Season 1: Neo-Outback — on-screen controls, no scrolling, realistic shading.</p>";
+      var bar = $("updateBar"); if (bar) bar.innerHTML = "<p><strong>You are on v100.0 — the latest season!</strong></p><p>Season 1: Neo-Outback — lobby, ranked, store and pass screens in the style of a modern mobile shooter, all original Ned Kelly art.</p>";
       var sb = $("startBtn"); if (sb) sb.focus();
     });
     $("soundToggle").addEventListener("change", function(){ state.sound = this.checked; });
@@ -1996,14 +2889,16 @@
     document.addEventListener("mouseup", function(){ state.dragging = false; });
     document.addEventListener("mousemove", function(e){
       if (!state.dragging) return;
-      state.angle += (e.clientX - state.lastX) * 0.005;
+      var dirM = state.invertLook ? -1 : 1;
+      state.lookVel += (e.clientX - state.lastX) * 0.005 * (state.sensitivity || 1) * dirM;
       state.lastX = e.clientX;
       draw();
     });
     canvas.addEventListener("touchstart", function(e){ state.dragging = true; state.lastX = e.touches[0].clientX; }, {passive:true});
     canvas.addEventListener("touchmove", function(e){
       if (!state.dragging) return;
-      state.angle += (e.touches[0].clientX - state.lastX) * 0.008;
+      var dirT = state.invertLook ? -1 : 1;
+      state.lookVel += (e.touches[0].clientX - state.lastX) * 0.008 * (state.sensitivity || 1) * dirT;
       state.lastX = e.touches[0].clientX;
       draw();
     }, {passive:true});
@@ -2021,6 +2916,7 @@
       if (key === "f" && state.page === "play") { toggleAim(); }
       if (key === "c" && state.page === "play") { toggleCrouch(); }
       if (key === "r" && state.page === "play") { reload(); }
+      if (state.page === "play" && ["1","2","3","4","5"].indexOf(key) >= 0) { switchWeapon(parseInt(key, 10) - 1); }
       if (key === "e" && state.page === "play") { toggleVehicle(); }
       if (key === "p" && state.page === "play") { $("pauseBtn").click(); }
     });
@@ -2037,7 +2933,10 @@
     mpCreateLobby: mpCreateLobby, mpJoinLobby: mpJoinLobby, mpConnectHost: mpConnectHost, mpLeave: mpLeave, mpSend: mpSend, mpHandle: mpHandle,
     toggleAim: toggleAim, jump: jump, toggleCrouch: toggleCrouch, renderMissions: renderMissions, spawnRobotAt: spawnRobotAt, timeLabel: timeLabel, ambientEventTick: ambientEventTick, checkMission: checkMission,
     newBrain: newBrain, brainThink: brainThink, scoreGoals: scoreGoals, squadOf: squadOf, squadMorale: squadMorale, civilianThink: civilianThink,
-    setBciMode: setBciMode, bciCommand: bciCommand, dwellCheck: dwellCheck, bciConnectBluetooth: bciConnectBluetooth, bciConnectSerial: bciConnectSerial };
+    setBciMode: setBciMode, bciCommand: bciCommand, dwellCheck: dwellCheck, bciConnectBluetooth: bciConnectBluetooth, bciConnectSerial: bciConnectSerial,
+    spawnPickups: spawnPickups, checkPickups: checkPickups, updateObjective: updateObjective, loadSavedScores: loadSavedScores, saveScores: saveScores, drawNedLogo: drawNedLogo, psFocus: psFocus,
+    switchWeapon: switchWeapon, cycleWeapon: cycleWeapon, curWeapon: curWeapon, WEAPONS: WEAPONS, reload: reload, drawBuilding: drawBuilding, drawCar: drawCar,
+    drawLobbyHero: drawLobbyHero, drawRankBadge: drawRankBadge, drawStoreHero: drawStoreHero, drawPassHero: drawPassHero, renderStore: renderStore, renderPass: renderPass, buyStore: buyStore, unlockPass: unlockPass, STORE_ITEMS: STORE_ITEMS, PASS_CARDS: PASS_CARDS, goPlay: goPlay, finishGame: finishGame };
 })();
 </script>
 </body>
