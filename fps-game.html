@@ -8,6 +8,7 @@
 <title>Ned Kelly: Future Killer — Real Game v100.0</title>
 <style>
   *{box-sizing:border-box}
+  html,body{overflow-x:hidden;max-width:100%}
   body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0a0014;color:#eaf6ff;font-size:18px}
   header{background:linear-gradient(90deg,#ff2d55,#7b00ff 55%,#00e5ff);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
   header h1{font-size:26px;margin:0}
@@ -44,28 +45,66 @@
 
   /* v1.8.1 — PLAY page: one screen, no scroll, controls on-screen */
   #page-play.active{display:flex;flex-direction:column;position:fixed;inset:0;height:100dvh;z-index:20;background:#0a0014;overflow:hidden;padding:0}
-  #page-play.active #hud{order:1;margin:0;border-radius:0;padding:6px 10px;font-size:14px;gap:6px 12px;flex-wrap:wrap}
-  #page-play.active .barrow{order:2;display:flex;gap:10px;padding:4px 10px;margin:0}
-  #page-play.active .barwrap{min-width:110px}
-  #page-play.active #missionNow{order:3;margin:0;padding:6px 10px;background:#1c0a2e;font-size:15px}
+  /* Fix (Joel, 13 Dec): slim top HUD — one thin bar, no wall of writing. Only
+     Score / Wave / Lives / Crypto show; everything else (Time, Wanted, AI,
+     Weapon, Stance, Event, Combo, Level, Streak, Objective, FPS, Focus) hides
+     behind the small Stats toggle. The canvas then takes most of the screen. */
+  #page-play.active #hud{order:1;margin:0;border-radius:0;padding:4px 8px;font-size:12px;gap:8px;flex-wrap:nowrap;overflow:hidden;align-items:center;min-height:30px}
+  #page-play.active #hud>span{display:none;white-space:nowrap}
+  #page-play.active #hud>span:nth-child(2),#page-play.active #hud>span:nth-child(3),#page-play.active #hud>span:nth-child(4),#page-play.active #hud>span:nth-child(17){display:inline}
+  #page-play.active #hud.stats-open{flex-wrap:wrap;overflow:visible}
+  #page-play.active #hud.stats-open>span{display:inline}
+  #page-play.active #hud .crypto-chip{padding:2px 8px;font-size:12px}
+  #page-play.active #statsBtn{min-height:24px;min-width:0;padding:2px 8px;font-size:12px;border-radius:6px;background:#3a1a5e;color:#ffcd00;border:1px solid #ffcd00;cursor:pointer;flex:0 0 auto}
+  #page-play.active .barrow{order:2;display:flex;gap:8px;padding:3px 8px;margin:0;align-items:center}
+  #page-play.active .barwrap{min-width:80px;font-size:11px}
+  #page-play.active #healthBar,#page-play.active #ammoBar{height:8px;margin-top:2px}
+  #page-play.active #weaponBtn{min-width:0!important;min-height:32px;padding:4px 8px;font-size:12px;flex:0 0 auto}
+  #page-play.active #missionNow{display:none}
   #page-play.active .wrap{order:4;flex:1;min-height:0;margin:0}
   #page-play.active #gameCanvas{width:100%!important;height:100%!important;object-fit:cover;border-radius:0}
-  #page-play.active #playBar{order:5;display:flex;gap:4px;padding:4px 6px;margin:0;background:#1c0a2e}
-  #page-play.active #playBar .btn{flex:1;min-width:0;min-height:44px;font-size:13px;padding:6px 4px;border-radius:8px}
+  #page-play.active #playBar{order:5;display:flex;gap:6px;padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px));margin:0;background:#1c0a2e}
+  #page-play.active #playBar .btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  #page-play.active #playBar .btn{flex:1;min-width:0;min-height:52px;font-size:15px;font-weight:bold;padding:6px 4px;border-radius:10px}
+  /* Fix (Joel, 13 Dec): extra bottom buttons live in a toggle wheel, not a
+     crowded bar. One big "Menu" button opens a wheel with View (now in
+     Settings), Aim Assist, Settings, Vehicle, Pause, Restart and Back to
+     Home. FIRE / AIM stay on the bar; thumbstick, Y/X/B/A, Reload and Jump
+     stay on screen. */
+  #wheelMenu{display:none;position:absolute;right:8px;bottom:66px;z-index:30;flex-direction:column;gap:8px;padding:10px;background:#1c0a2e;border:2px solid #ffcd00;border-radius:12px;min-width:230px;box-shadow:0 6px 24px rgba(0,0,0,.6)}
+  #wheelMenu.open{display:flex}
+  #wheelMenu .btn{min-height:52px;font-size:16px;font-weight:bold;text-align:left;padding:10px 14px;white-space:nowrap}
+  #wheelMenu .btn.gold{background:linear-gradient(180deg,#ffe066,#ffcd00 55%,#e6a800);color:#111}
+  /* HUD size setting (Settings menu): small is the slim default. */
+  #page-play.hud-normal #hud{font-size:14px;min-height:36px}
+  #page-play.hud-large #hud{font-size:16px;min-height:42px}
+  #page-play.hud-large .barwrap{font-size:13px}
+  #page-play.hud-large #healthBar,#page-play.hud-large #ammoBar{height:12px}
+  #page-play.no-minimap #miniCanvas{display:none!important}
   #page-play.active .card{display:none}
   #page-play.active .minimap-row{display:contents}
   #page-play.active .minimap-row p{display:none}
-  #page-play.active #miniCanvas{position:absolute;top:8px;right:8px;width:110px!important;height:110px!important;opacity:.94;z-index:5}
-  #page-play.active #missionTracker{position:absolute;top:8px;left:8px;z-index:5;max-width:46%;font-size:12px;background:rgba(10,0,20,.6);border-radius:8px;padding:4px}
+  /* Fix (Joel, 13 Dec): minimap SMALL — 64px, top-right corner, compact, not covering the view. */
+  #page-play.active #miniCanvas{position:absolute;top:8px;right:8px;width:64px!important;height:64px!important;opacity:.88;z-index:5}
+  /* Fix (Joel, 13 Dec): mission list no longer sits over the gun view. Hidden by default;
+     tap the small Missions button (top-left of the canvas) to open it, tap again to close. */
+  #page-play.active #missionTracker{display:none;position:absolute;top:48px;left:8px;z-index:7;max-width:min(320px,72%);max-height:55%;overflow-y:auto;font-size:12px;background:rgba(10,0,20,.88);border:1px solid #ffcd00;border-radius:8px;padding:4px}
+  #page-play.active #missionTracker.open{display:block}
   #page-play.active #missionTracker li{padding:3px 6px;margin:2px 0;font-size:12px}
-  #page-play.active #gameMsg{position:absolute;left:50%;transform:translateX(-50%);bottom:176px;z-index:5;max-width:62%;text-align:center;font-size:14px;background:rgba(10,0,20,.65);margin:0}
-  #page-play.active #stick{display:block;position:absolute;left:10px;bottom:54px;z-index:6}
-  #page-play.active #touchActions{display:block;position:absolute;right:8px;bottom:54px;width:150px;height:150px;z-index:6;margin:0}
-  #page-play.active #reloadTouch{display:flex;position:absolute;right:58px;bottom:212px;z-index:6}
+  #page-play.active #missionsBtn{position:absolute;top:8px;left:8px;z-index:8;min-height:36px;padding:4px 10px;font-size:13px;font-weight:bold;background:#1c0a2e;color:#ffcd00;border:2px solid #ffcd00;border-radius:8px;cursor:pointer}
+  #enterVehicleBtn{position:absolute;left:50%;transform:translateX(-50%);bottom:120px;z-index:9;display:none;min-height:52px;padding:12px 22px;font-size:18px;font-weight:bold;background:#ffcd00;color:#1c0a2e;border:3px solid #fff;border-radius:12px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.5)}
+  #menuBgCanvas{width:100%;max-width:900px;height:auto;border-radius:12px;display:block;margin:0 auto 10px}
+  /* Fix (Joel, 13 Dec): event/message text is a small toast at the TOP of the canvas,
+     never in the middle over the gun. It fades out after a few seconds (see showGameMsg). */
+  #page-play.active #gameMsg{position:absolute;left:50%;transform:translateX(-50%);top:6px;bottom:auto;z-index:6;max-width:40%;text-align:center;font-size:11px;background:rgba(10,0,20,.75);margin:0;padding:6px 10px;border-radius:8px;pointer-events:none;transition:opacity .6s}
+  #page-play.active #gameMsg.toast-hide{opacity:0}
+  #page-play.active #stick{display:block;position:absolute;left:10px;bottom:74px;z-index:6}
+  #page-play.active #touchActions{display:block;position:absolute;right:8px;bottom:74px;width:150px;height:150px;z-index:6;margin:0}
+  #page-play.active #reloadTouch{display:flex;position:absolute;right:58px;bottom:232px;z-index:6}
   @media (max-width:640px){
     #page-play.active #missionTracker{max-width:52%}
-    #page-play.active #miniCanvas{width:88px!important;height:88px!important}
-    #page-play.active #gameMsg{bottom:176px;max-width:56%;font-size:13px}
+    #page-play.active #miniCanvas{width:56px!important;height:56px!important}
+    #page-play.active #gameMsg{top:6px;max-width:38%;font-size:11px}
   }
   /* v1.8.1 — Season banner menu, gold pro style (original Xgo/Ned Kelly only) */
   header{background:#0d0d0d;border-bottom:3px solid #ffcd00}
@@ -292,6 +331,9 @@
       <p><strong>v1.8.3 — smaller console-style controls (0.05 size):</strong> left side is a virtual thumbstick (100px circle, 48px nub — drag it to move, like a console left stick), right side is a 4-button diamond, 50px each (0.05 scale): top Y/AIM (yellow), left X/SHOOT (blue), right B/KNEEL (red), bottom A/JUMP (green), each labelled with its action. Jump (Space / A): a short hop, you can still shoot while jumping. Kneel (C / B, toggle): slower, steadier aim, robot bolts do half damage. Pause is a compact shoulder-style pill (44px tall); Reload was a pill in the bottom bar in v1.8.3 and is a square button in v1.8.4 (see below). Original Xgo buttons only — no Xbox/PlayStation logos or artwork.</p>
       <p><strong>v1.8.5 — better game + PlayStation-style starting screen + Ned Kelly logo:</strong> the starting screen is now a dashboard — profile card top-left, time and Settings top-right, the original Ned Kelly iron-helmet logo front and centre, and mixed-size tiles (big featured Play tile, wide Missions tile, smaller Multiplayer / Brain Interface / Settings / How to Play tiles) you can swipe or arrow through, with a focused tile that grows and glows. No PlayStation logo or artwork — original Xgo / Ned Kelly branding only. Gameplay is better too: health and ammo pickups, combo scoring, aiming does double damage, easier Easy mode (1-hit robots), clearer objectives, hitmarker + screen shake, rain weather, smoother movement and aim, FPS counter, working sensitivity / volume / invert-look settings, and your best score now saves on this device.</p>
       <p><strong>v100.0 — crypto coins, levels, daily challenges, alignment &amp; performance (13 Dec 2026):</strong> in-game crypto coins (Bitcoin ₿ +50, Morpho M +40, Ethereum Ξ +35, Solana ◎ +25) spawn around Neon Outback City — collect them on foot for score and Outback Coins, in-game only, no real crypto, no real money, no real trading. Levels: every 500 points = level up (+50 bonus, level-up sound). Streak bonus: tagging robots without taking a hit builds a streak (best streak saved on this device). Daily challenges on the Menu page (tag 20 robots, collect 4 crypto coins, reach Wave 3) — new each day, tracked in-game. Alignment: one spacing system, HUD / nav / play bar line up on a 375px phone and desktop, no overlap, no horizontal scroll. Performance: HUD elements cached (no repeated DOM lookups each tick), minimap redraws only every 3rd frame, raycast unchanged at 2px columns. All v1.8.8 features kept; version numbers are labels — the work above is the real upgrade.</p>
+      <p><strong>v100.0 fix (Joel, 13 Dec 2026):</strong> mission list is hidden by default behind a small &#9776; Missions button (tap to open/close); game messages are a small top toast that fades after 4 seconds, never over the gun. <strong>Slim HUD fix (same day):</strong> the top writing is gone — one slim bar shows Score / Wave / Lives / Crypto only, the rest hides behind a small Stats toggle; the pink Weapon button is a small pill, the Mission line is hidden during play, and the minimap is SMALL (64px desktop / 56px phone, top-right corner) so the game canvas takes most of the screen. All stats are still available via Stats / Missions.</p>
+      <p><strong>v100.0 graphics — highest level + 2K + phone fix (13 Dec 2026, Joel):</strong> graphics taken to the highest level in this single file — layered shaded clouds, low sun rays, warm dusk light wash and a soft vignette, tyre tracks / grass tufts / stones on the ground, brick courses and glass reflections on buildings, door seams and spoked wheels on cars, and Ned rebuilt in detail: coat folds and stitching, belt with brass buckle and holster, boots, helmet rivets, armour scratches and a dent, and a fully detailed revolver (long barrel, front sight, muzzle ring, fluted 6-chamber cylinder, hammer, trigger guard, wooden grip with grain and a screw, blued-steel shading, warm rim light). Robots, trees, rocks, pickups and crypto coins all got the same treatment. <strong>2K:</strong> Settings now has Graphics quality — Auto / High / 2K (2560×1440) / Low, saved on the device; Auto picks 2K on strong phones and falls back on older ones, and the raycast step grows at 2K so it stays smooth. <strong>Phone:</strong> thumbstick, face buttons and Reload lifted clear of the bottom bar, safe-area padding, no horizontal scroll — the game works properly on Joel's Galaxy A17 5G (375px tested). Third-person only, slim HUD, small minimap, wheel, aim assist and Settings all kept.</p>
+      <p><strong>v100.0 AI engine v2.0 + GTA 3 style + more boxes, guns &amp; cars + third person (13 Dec 2026, Joel):</strong> the AI brain is smarter — robots only see you if they have a clear line of sight (walls block vision), they take cover behind rocks and buildings when hurt, a distractor suppresses you with faster fire while a flanker circles round your side (pincer), squads share what they know and regroup then come back when their morale recovers, and they get sharper, faster and better at spotting you as waves and levels rise. GTA 3 style: wanted level shows as stars, tagging a robot raises your heat, and laying low at the hideout (your safehouse) cools wanted 3x faster. More pickups: 5 health boxes, 3 ammo boxes and 2 purple gun boxes that unlock the Blaster Rifle (key 6) and Rocket Blaster (key 7) — boxes respawn after 20 seconds in a new spot. Two driveable cars now (gold ute + red ute), a big ENTER VEHICLE button appears when you are near one, and getting in is one tap (radius 2.5). Third-person view (V or the View button): Ned seen from behind in his iron helmet, armour breastplate, long coat and revolver — original code-art inspired by Joel's photo, the photo itself is not in the game. The lobby has original outback background art (gum trees, dirt track, dusk sky) in the same mood. All v100.0 features kept; version kept at v100.0.</p>
       <p><strong>v1.8.8 — version bump only (13 Dec 2026):</strong> no gameplay changes — version number updated in the title, header badge, update bar and footer. All v1.8.7 features kept.</p>
       <p><strong>v1.8.7 — lobby, ranked, store &amp; battle pass (modern mobile-shooter style, original art only):</strong> a new Lobby is now the front page — player card top-left, Outback Coins top (in-game coins earned by playing, no real money), a Ned Kelly soldier with a rifle in an outback sunset drawn in code, left tiles, right menu (Ranked / Multiplayer / Battle Royale / DMZ: Recon / Tournament) and a gold GO button. Ranked shows a Season 1 badge, Rookie I rank card (1/200, local progress only) and a rewards row. Store and Battle Pass sell in-game items for Outback Coins only — no real-money purchases, no gambling, no loot boxes for real money. All v1.8.6 features kept.</p>
       <p><strong>v1.8.6 — better buildings &amp; cars, 5 weapons, cleaner front page:</strong> buildings now have windows (some lit), doors, pitched or flat corrugated roofs, chimneys, awnings and signs — houses, shops, pubs, sheds and garages, each a different type. Cars are now detailed utes, sedans, trucks and police cars with wheels and hubs, windows, headlights and taillights, bumpers, grilles and number plates, plus the driveable vehicle. Five weapons: Pistol, Shotgun, Semi-Automatic, Machine Gun and LMG — each with its own damage, fire rate, range, ammo, reload time, sound and gun model in code; switch with keys 1–5 or the Weapon button by the ammo bar. The starting screen is simpler now — Ned Kelly logo, big START GAME, Season 1 banner and 4 tiles (Play, Missions, Multiplayer, Settings); the long About text is collapsed. The play bottom bar is slimmer too — the duplicate Reload pill is gone (Reload is the square □ button above the diamond, or R); Settings lives only on the starting screen. All v1.8.5 features kept.</p>
@@ -324,6 +366,16 @@
       <label><input type="checkbox" id="invertLook" style="width:auto"> Invert look (drag left to look right)</label>
       <label><input type="checkbox" id="rainToggle" style="width:auto"> Rain weather — wet outback, streaks in the air</label>
       <label><input type="checkbox" id="aiToggle" checked style="width:auto"> AI engine on (GTA-style AI: patrol / chase / cover / traffic / civilians)</label>
+      <label><input type="checkbox" id="aimAssistToggle" checked style="width:auto"> Aim assist — gently snap your aim to the nearest robot when you fire or aim (on by default on phones, off on desktop)</label>
+      <label for="aimAssistRange">Aim assist strength — <span id="aimAssistNow">60%</span></label>
+      <input type="range" id="aimAssistRange" min="0" max="100" value="60" step="10">
+      <label><input type="checkbox" id="musicToggle" style="width:auto"> Music on — soft outback tune while you play (simple tones, off by default)</label>
+      <label><input type="checkbox" id="minimapToggle" checked style="width:auto"> Mini-map on (small, top-right)</label>
+      <label for="hudSizeSelect">HUD size</label>
+      <select id="hudSizeSelect"><option value="small" selected>Small — slim bar, least distraction</option><option value="normal">Normal</option><option value="large">Large — bigger text and bars</option></select>
+      <label for="qualitySelect">Graphics quality — 2K</label>
+      <select id="qualitySelect"><option value="auto" selected>Auto — best for your phone (2K on strong phones, lower on older ones)</option><option value="high">High — 1920×1080, smooth on most phones</option><option value="2k">2K — 2560×1440, sharpest, needs a strong phone</option><option value="low">Low — 1280×720, fastest on older phones</option></select>
+      <p class="hint">2K renders the game canvas at 2560×1440 — crisp lines and text on a big phone screen. If it ever feels laggy, switch back to Auto or High; the game falls back on its own if the device is slow.</p>
       <p class="hint">Tip: click the game screen first, then use your mouse to look. On a phone, drag on the screen to look and tap FIRE. Press R to reload. Your Neon Blaster and both hands are shown at the bottom of the screen in 1080p — it kicks when you fire and drops while you reload.</p>
     </div>
     <details class="card"><summary><strong>How to win &amp; the story</strong> (tap to expand)</summary><h2>How to win</h2>
@@ -351,6 +403,8 @@
           <button class="cod-tile" id="lobbyEventsTile" type="button"><b>&#127775; Events</b><span>Daily outback challenges — play to earn coins</span></button>
         </div>
         <div>
+          <canvas id="menuBgCanvas" width="960" height="420" aria-label="Australian outback bush scene with gum trees and a dirt track, drawn in code"></canvas>
+          <p class="cod-hero-title" style="font-size:13px">NEON OUTBACK — original Xgo art, inspired by Joel's photo (not the photo itself)</p>
           <canvas class="cod-hero" id="lobbyHeroCanvas" width="900" height="420" aria-label="Ned Kelly soldier with a rifle in an outback sunset, drawn in code"></canvas>
           <p class="cod-hero-title">NED KELLY &bull; FUTURE KILLER &bull; SEASON 1</p>
           <div class="cod-tiles">
@@ -456,6 +510,7 @@
 
   <section class="page" id="page-play">
     <div id="hud">
+      <button class="btn" id="statsBtn" type="button" aria-expanded="false" aria-controls="hud" title="Show all stats">Stats</button>
       <span>Score: <span id="score">0</span></span>
       <span>Wave: <span id="waveNow">1</span>/5</span>
       <span>Lives: <span id="livesNow">3</span></span>
@@ -483,18 +538,22 @@
       <div class="barwrap">Ammo: <span id="ammoNow">12</span>/12<div id="ammoBar"><div id="ammoFill"></div></div><div id="reloadBar" style="display:none"><div id="reloadFill"></div></div></div>
       <button class="btn" id="weaponBtn" type="button" style="min-width:150px">Weapon: Pistol (1–5)</button>
     </div>
-    <div class="wrap" style="margin-top:10px"><canvas id="gameCanvas" width="1920" height="1080"></canvas><div id="crosshair">+</div></div>
+    <div class="wrap" style="margin-top:10px"><canvas id="gameCanvas" width="1920" height="1080"></canvas><div id="crosshair">+</div><button id="missionsBtn" type="button" aria-expanded="false" aria-controls="missionTracker">&#9776; Missions</button><button id="enterVehicleBtn" type="button">ENTER VEHICLE — tap or press E</button><ul id="missionTracker" aria-label="Story missions"></ul><p class="hint" id="gameMsg">Click the game screen, then move with W A S D and look with the mouse. Click or tap SHOOT to tag a robot outlaw. Press Space to jump, C to kneel, R to reload. On a phone, use the on-screen arrows to move, drag the screen to look, and tap FIRE.</p></div>
     <p class="hint" id="missionNow">Mission: —</p>
-    <ul id="missionTracker"></ul>
-    <div class="row minimap-row" style="align-items:center"><canvas id="miniCanvas" width="200" height="200"></canvas><p style="flex:1">Mini-map: white dot is you, red dots are robot outlaws, green is the hideout, gold is the vehicle, blue is the escape zone.</p></div>
+    <div class="row minimap-row" style="align-items:center"><canvas id="miniCanvas" width="200" height="200"></canvas><p style="flex:1">Mini-map: white dot is you, red dots are robot outlaws, green is the hideout, gold and red are the vehicles, blue is the escape zone.</p></div>
+    <div id="wheelMenu" role="menu" aria-label="More options">
+      <button class="btn" id="aimAssistBtn" type="button">Aim Assist: ON</button>
+      <button class="btn" id="settingsWheelBtn" type="button">&#9881; Settings</button>
+      <button class="btn gold" id="vehicleBtn" type="button">Enter vehicle (E)</button>
+      <button class="btn" id="pauseBtn" type="button">Pause</button>
+      <button class="btn red" id="restartBtn" type="button">Restart</button>
+      <button class="btn ghost" id="quitBtn" type="button">&larr; Back to Home</button>
+    </div>
     <div class="row" id="playBar" style="margin-top:10px">
-      <button class="btn gold" id="vehicleBtn">Enter vehicle (E)</button>
       <button class="btn gold" id="fireBtn">FIRE</button>
       <button class="btn" id="aimBtn">AIM (F)</button>
       <button class="btn" id="reviveBtn" style="display:none">Revive teammate</button>
-      <button class="btn" id="pauseBtn">Pause</button>
-      <button class="btn red" id="restartBtn">Restart</button>
-      <button class="btn ghost" id="quitBtn">&larr; Back to Home</button>
+      <button class="btn gold" id="wheelBtn" type="button" aria-expanded="false" aria-controls="wheelMenu">&#8943; Menu</button>
     </div>
 
     <div id="pauseOverlay"><h2>PAUSED</h2><p>Take a break, Ned. Your game is waiting.</p><p>Press Pause / P again to keep playing.</p></div>
@@ -506,10 +565,9 @@
     </div>
     <div id="stick" aria-label="Move thumbstick — drag the nub to move"><div id="stickNub"></div></div>
     <button id="reloadTouch" aria-label="Reload — square button"><span class="reload-symbol">&#9633;</span><span class="reload-label">RELOAD</span></button>
-    <p class="hint" id="gameMsg">Click the game screen, then move with W A S D and look with the mouse. Click or tap SHOOT to tag a robot outlaw. Press Space to jump, C to kneel, R to reload. On a phone, use the on-screen arrows to move, drag the screen to look, and tap FIRE.</p>
     <div class="card play-controls-card"><h2>Controls</h2>
       <p>W / Up — forward &nbsp;|&nbsp; S / Down — back &nbsp;|&nbsp; A / D — strafe &nbsp;|&nbsp; Mouse / drag — look &nbsp;|&nbsp; Click / Space / FIRE — shoot &nbsp;|&nbsp; F / AIM — iron sights (slower, steadier, better aim) &nbsp;|&nbsp; Right-click — aim too &nbsp;|&nbsp; R — reload &nbsp;|&nbsp; P — pause</p>
-      <p>On a phone: console-style controls — drag the left thumbstick (100px, 48px nub) to move; right side is a 4-button diamond, 50px each (0.05 scale): top Y/AIM (yellow), left X/SHOOT (blue), right B/KNEEL (red), bottom A/JUMP (green). Reload is a 50px square &#9633; button above the face-button diamond (tap it or press R) — there is no second Reload button in the bottom bar. Pause is in the bottom bar. Weapons: keys 1–5 or the Weapon button by the ammo bar. Dust storm and day/night are on the Menu page. Multiplayer is peer-to-peer — no server.</p>
+      <p>On a phone: console-style controls — drag the left thumbstick (100px, 48px nub) to move; right side is a 4-button diamond, 50px each (0.05 scale): top Y/AIM (yellow), left X/SHOOT (blue), right B/KNEEL (red), bottom A/JUMP (green). Reload is a 50px square &#9633; button above the face-button diamond (tap it or press R) — there is no second Reload button in the bottom bar. Pause is in the bottom bar. Weapons: keys 1–7 (6 = Blaster Rifle, 7 = Rocket Blaster — find purple gun boxes in the city to unlock them) or the Weapon button by the ammo bar. Dust storm and day/night are on the Menu page. Multiplayer is peer-to-peer — no server.</p>
     </div>
   </section>
 
@@ -519,6 +577,7 @@
         <li>Choose a difficulty on the Menu page, then press Start game.</li>
         <li>Move with <strong>W A S D</strong> (or the arrow keys). Look with the mouse, or drag on a touch screen.</li>
         <li>Tag the red robot outlaws with your Neon Blaster — click, press Space, or tap FIRE. Each robot is worth 20 points.</li>
+        <li><strong>Boxes:</strong> green health boxes (+25 health), yellow ammo boxes (+8 shots) and purple gun boxes (unlock the Blaster Rifle and Rocket Blaster) — 10 boxes around the city, and each one comes back 20 seconds after you take it. <strong>Cars:</strong> two driveable utes (gold + red) — walk near one and tap the big ENTER VEHICLE button, or press E. <strong>Wanted:</strong> stars rise when you tag robots and fall when you hide — lay low at the hideout to cool down 3x faster. <strong>View:</strong> this is a third-person game — you always see Ned from behind in his iron helmet and coat. There is no first-person mode.</li>
         <li>Robot outlaws move and shoot light bolts back. If a bolt hits you, you lose health. Health 0 costs a life.</li>
         <li>You have 12 shots before you must reload (R, or the Reload button). Reloading takes about 1 second.</li>
         <li>Energy cores are bonus targets worth 10 points and do not shoot back.</li>
@@ -592,7 +651,9 @@
     { id:"shotgun", name:"Shotgun",        mag:6,  dmg:3, range:5,  fireMs:800, reloadMs:1400, spread:0.45, pellets:5, auto:false },
     { id:"semi",    name:"Semi-Automatic", mag:15, dmg:2, range:11, fireMs:320, reloadMs:900,  spread:0.20, pellets:1, auto:false },
     { id:"machine", name:"Machine Gun",    mag:30, dmg:1, range:9,  fireMs:95,  reloadMs:1300, spread:0.30, pellets:1, auto:true },
-    { id:"lmg",     name:"LMG",            mag:60, dmg:2, range:10, fireMs:110, reloadMs:2600, spread:0.35, pellets:1, auto:true }
+    { id:"lmg",     name:"LMG",            mag:60, dmg:2, range:10, fireMs:110, reloadMs:2600, spread:0.35, pellets:1, auto:true },
+    { id:"rifle",   name:"Blaster Rifle",  mag:24, dmg:2, range:12, fireMs:140, reloadMs:1100, spread:0.18, pellets:1, auto:true },
+    { id:"rocket",  name:"Rocket Blaster", mag:4,  dmg:6, range:10, fireMs:1200, reloadMs:2000, spread:0.35, pellets:1, auto:false }
   ];
   // v100.0 — in-game crypto coins (collectibles only). Values are points, not
   // money: Bitcoin +50, Morpho +40, Ethereum +35, Solana +25. No real crypto,
@@ -607,16 +668,18 @@
   function curWeapon(){ return WEAPONS[state.weapon || 0]; }
   function switchWeapon(i){
     if (!WEAPONS[i]) return;
+    if (!state.unlocked[i]) { showGameMsg(WEAPONS[i].name + " is locked — find a purple gun box in the city to unlock it!"); return; }
     if (state.reloading) { state.reloading = false; var rb = $("reloadBar"); if (rb) rb.style.display = "none"; var rt = $("reloadTouch"); if (rt) rt.classList.remove("reloading"); }
     state.weapon = i;
     state.ammo = state.weaponAmmo[i];
     var w = WEAPONS[i];
-    $("gameMsg").textContent = w.name + " — " + w.mag + " shots, " + (w.auto ? "hold to fire" : "one shot per pull") + ". Press 1–5 or tap Weapon to switch.";
+    showGameMsg(w.name + " — " + w.mag + " shots, " + (w.auto ? "hold to fire" : "one shot per pull") + ". Press 1–7 or tap Weapon to switch.");
     tone(660, 0.08, "square", 0.05);
     updateHud();
   }
-  function cycleWeapon(){ switchWeapon(((state.weapon || 0) + 1) % WEAPONS.length); }
+  function cycleWeapon(){ var n = WEAPONS.length; for (var k=1;k<=n;k++){ var ni = ((state.weapon || 0) + k) % n; if (state.unlocked[ni]) { switchWeapon(ni); return; } } }
   var HIDEOUT = { x:25.5, y:2.5 }, ESCAPE = { x:25.5, y:25.5 }, VEHICLE_SPOT = { x:14.5, y:14.5 };
+  var VEHICLE2_SPOT = { x:20.5, y:20.5 }; // second driveable car (red ute)
   var RESCUE_SPOT = { x:3.5, y:25.5 };
   var MISSIONS = [
     "Mission 1/5 — Reach the hideout (green marker, top-right of the city).",
@@ -626,12 +689,12 @@
     "Mission 5/5 — Get in the vehicle (press E) and drive to the blue escape zone."
   ];
   var state = { page:"menu", playing:false, paused:false, won:false, over:false,
-    score:0, hits:0, shots:0, timeLeft:60, wave:1, health:100, lives:3, ammo:MAG, reloading:false, weapon:0, weaponAmmo:[12,6,15,30,60], lastFireAt:0, holdingFire:false,
+    score:0, hits:0, shots:0, timeLeft:60, wave:1, health:100, lives:3, ammo:MAG, reloading:false, weapon:0, weaponAmmo:[12,6,15,30,60,0,0], unlocked:[true,true,true,true,true,false,false], thirdPerson:true, aimAssist:true, aimAssistStrength:0.6, music:false, musicTimer:null, minimap:true, hudSize:"small", graphicsQuality:"auto", pickupRespawns:[], lastFireAt:0, holdingFire:false,
     angle:0, px:2.5, py:2.5, keys:{}, enemies:[], bonuses:[], markers:[], gameNo:0, best:0, bestWave:0,
     history:[], timer:null, lastX:0, dragging:false, lastEnemyShot:0, sound:true, flash:0,
     mode:"story", mission:0, missionTags:0, alert:0, wanted:0, inVehicle:false, ambience:"outback", muzzle:0,
     recoil:0, reloadStart:0, stepDist:0, lastEngine:0, trees:[],
-    vehicle:{ x:VEHICLE_SPOT.x, y:VEHICLE_SPOT.y }, lastSpawn:0,
+    vehicle:{ x:VEHICLE_SPOT.x, y:VEHICLE_SPOT.y }, vehicle2:{ x:VEHICLE2_SPOT.x, y:VEHICLE2_SPOT.y }, vehicleActive:null, lastSpawn:0,
     traffic:[], civilians:[], aiOn:true, aiMode:"Patrol", lastShotAt:0,
     aiDirector:{ last:0, intensity:0 },
     dayTime:0.35, timeMode:"cycle", dustStorm:false, aiming:false, downed:false, downedUntil:0, jumping:false, jumpT:0, crouched:false,
@@ -674,6 +737,16 @@
     "############################"
   ];
   function $(id){ return document.getElementById(id); }
+  /* Fix (Joel, 13 Dec): every game message goes through showGameMsg — a small toast at
+     the top of the canvas that fades out after 4 seconds, never sitting over the gun. */
+  var gameMsgTimer = null;
+  function showGameMsg(txt){ var el = $("gameMsg"); if (!el) return; el.textContent = txt; el.classList.remove("toast-hide"); if (gameMsgTimer) clearTimeout(gameMsgTimer); gameMsgTimer = setTimeout(function(){ el.classList.add("toast-hide"); }, 4000); }
+  /* Mission list is hidden during play by default; the Missions button opens/closes it. */
+  function toggleMissions(){ var ul = $("missionTracker"); var btn = $("missionsBtn"); if (!ul) return false; var open = ul.classList.toggle("open"); if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false"); return open; }
+  /* Fix (Joel, 13 Dec): slim HUD — Stats toggles the full stat list on/off. */
+  function toggleStats(){ var hud = $("hud"); var btn = $("statsBtn"); if (!hud) return false; var open = hud.classList.toggle("stats-open"); if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false"); return open; }
+  function closeStats(){ var hud = $("hud"); var btn = $("statsBtn"); if (hud) hud.classList.remove("stats-open"); if (btn) btn.setAttribute("aria-expanded", "false"); }
+  function closeMissions(){ var ul = $("missionTracker"); var btn = $("missionsBtn"); if (ul) ul.classList.remove("open"); if (btn) btn.setAttribute("aria-expanded", "false"); }
   function diff(){ return DIFF[$("difficultySelect").value] || DIFF.normal; }
   // --- Sound: realistic Web Audio effects, all synthesised in code ---
   // No copyrighted sounds, no external audio files. Gun fire is a noise
@@ -722,7 +795,7 @@
   function sfx(name){
     if (!state.sound) return;
     try {
-      if (name === "fire") { var wf = curWeapon(); if (wf.id === "shotgun") { noise(0.25, 0.3, 900, "lowpass"); tone(90, 0.25, "sine", 0.22, 40); } else if (wf.id === "pistol") { noise(0.08, 0.2, 3200, "bandpass"); tone(220, 0.08, "sine", 0.16, 60); } else if (wf.id === "semi") { noise(0.12, 0.22, 2400, "bandpass"); tone(140, 0.12, "sine", 0.18, 45); tone(1000, 0.05, "square", 0.04, 300); } else if (wf.id === "lmg") { noise(0.14, 0.24, 1800, "bandpass"); tone(110, 0.14, "sine", 0.2, 40); } else { noise(0.1, 0.2, 2800, "bandpass"); tone(150, 0.1, "sine", 0.18, 45); } }
+      if (name === "fire") { var wf = curWeapon(); if (wf.id === "shotgun") { noise(0.25, 0.3, 900, "lowpass"); tone(90, 0.25, "sine", 0.22, 40); } else if (wf.id === "pistol") { noise(0.08, 0.2, 3200, "bandpass"); tone(220, 0.08, "sine", 0.16, 60); } else if (wf.id === "semi") { noise(0.12, 0.22, 2400, "bandpass"); tone(140, 0.12, "sine", 0.18, 45); tone(1000, 0.05, "square", 0.04, 300); } else if (wf.id === "lmg") { noise(0.14, 0.24, 1800, "bandpass"); tone(110, 0.14, "sine", 0.2, 40); } else if (wf.id === "rocket") { noise(0.3, 0.4, 500, "lowpass"); tone(60, 0.35, "sine", 0.25, 30); } else { noise(0.1, 0.2, 2800, "bandpass"); tone(150, 0.1, "sine", 0.18, 45); } }
       else if (name === "hit") { tone(1046, 0.1, "triangle", 0.07); setTimeout(function(){ tone(1568, 0.14, "triangle", 0.05); }, 60); }
       else if (name === "bolt") { tone(700, 0.2, "sawtooth", 0.06, 120); noise(0.1, 0.05, 900); }
       else if (name === "reload") { tone(900, 0.05, "square", 0.05); noise(0.05, 0.07, 2000); setTimeout(function(){ tone(500, 0.05, "square", 0.05); }, 350); setTimeout(function(){ tone(1100, 0.07, "square", 0.06); noise(0.06, 0.06, 2000); }, 700); }
@@ -784,7 +857,7 @@
     if (Math.sqrt(dx*dx+dy*dy) < 4) { p = randomOpen(); }
     var rob = { x:p.x, y:p.y, r:0.35, speed:d.robotSpeed + 0.1 + Math.random()*0.2,
       dir:Math.random()*Math.PI*2, colour:"#e53935", hp:2, maxHp:2, kind:"robot",
-      aiState:"guard", patrolX:p.x, patrolY:p.y, coverX:p.x, coverY:p.y, coverUntil:0, fleeUntil:0,
+      aiState:"guard", patrolX:p.x, patrolY:p.y, homeX:p.x, homeY:p.y, coverX:p.x, coverY:p.y, coverUntil:0, fleeUntil:0,
       surrenderUntil:0, flankSide:(state.enemies.length % 2 === 0 ? 1 : -1), investigateX:p.x, investigateY:p.y };
     rob.hp = d.robotHp || 2; rob.maxHp = d.robotHp || 2;
     rob.brain = newBrain("robot", "member");
@@ -867,13 +940,24 @@
   function scoreGoals(t){
     var now = Date.now(), mem = t.brain.memory;
     var dx = state.px - t.x, dy = state.py - t.y, d = Math.sqrt(dx*dx+dy*dy) || 1;
-    var seenFresh = mem.lastSeen && (now - mem.lastSeenT < 5000);
+    var sc = aiScale();
+    var seenFresh = mem.lastSeen && (now - mem.lastSeenT < sc.memoryMs);
     var noiseFresh = mem.noise && (now - mem.noiseT < 4000);
     var morale = squadMorale(t);
+    var sq = squadOf(t);
+    var sqFresh = sq.knowledge.t && (now - sq.knowledge.t < sc.memoryMs);
+    var hurtNow = (now - (mem.hurtT || 0) < 3000); // shot at in the last 3 seconds
     var s = {};
-    s.hunt = (seenFresh ? 55 : 0) + 20 - d * 2 + mem.morale / 10 - ((t.hp || 2) <= 1 ? 35 : 0);
-    s.flank = (seenFresh ? 40 : 0) + 15 + (t.brain.role === "flanker" ? 18 : 0) + (squadOf(t).members.length >= 2 ? 10 : 0) - d;
+    // Squad attack call: when the squad knows where you are, everyone hunts harder.
+    s.hunt = (seenFresh ? 55 : 0) + (sqFresh ? 15 : 0) + 20 - d * 2 + mem.morale / 10 - ((t.hp || 2) <= 1 ? 35 : 0) - (hurtNow ? 30 : 0);
+    // Pincer: a flanker with a living squadmate circles round your side (+20).
+    s.flank = (seenFresh ? 40 : 0) + 15 + (t.brain.role === "flanker" ? 18 : 0) + (squadAlive(t).length >= 2 ? 20 : 0) - d - (hurtNow ? 25 : 0);
     s.distract = (seenFresh ? 25 : 0) + (t.brain.role === "distractor" ? 22 : 0) + (d > 3 && d < 7 ? 12 : 0);
+    // Suppress: the distractor pins you down with fire while a flanker closes in.
+    s.suppress = (t.brain.role === "distractor" && sqFresh && d > 4 && d < 8 && squadAlive(t).length >= 2) ? 95 : 0; // suppressing is the distractor's job — it must outscore hunt
+    // Cover: hurt or just shot at, and close enough to matter — dive behind something solid.
+    var hurt = hurtNow;
+    s.cover = (hurt || (t.hp || 2) <= 1) && d < 8 ? 78 - d * 2 : 0;
     s.investigate = noiseFresh ? 50 - Math.sqrt((mem.noise.x - t.x)*(mem.noise.x - t.x) + (mem.noise.y - t.y)*(mem.noise.y - t.y)) * 2 : 0;
     s.guard = 28 - Math.sqrt((t.patrolX - t.x)*(t.patrolX - t.x) + (t.patrolY - t.y)*(t.patrolY - t.y));
     s.protect = (state.mode === "story" && (state.mission === 3 || state.mission === 4)) ? 58 : 0;
@@ -887,7 +971,14 @@
     // Remember: if you are close enough to be seen, the brain remembers where.
     var now = Date.now();
     var dx = state.px - t.x, dy = state.py - t.y, d = Math.sqrt(dx*dx+dy*dy) || 1;
-    if (d < 6.5) { t.brain.memory.lastSeen = { x:state.px, y:state.py }; t.brain.memory.lastSeenT = now; }
+    var sc = aiScale();
+    // v2.0: you are only SEEN through open ground — a wall between you and the
+    // robot means it does not know where you are, however close you are.
+    if (d < sc.sight && hasLOS(t.x, t.y, state.px, state.py)) { t.brain.memory.lastSeen = { x:state.px, y:state.py }; t.brain.memory.lastSeenT = now; }
+    // Morale recovers when the squad has been calm for 8+ seconds — a regrouped
+    // squad comes back and hunts again instead of hiding forever.
+    var rt = t.brain.memory.regenT || now; t.brain.memory.regenT = now;
+    if (now - (t.brain.memory.hurtT || 0) > 8000) t.brain.memory.morale = Math.min(100, t.brain.memory.morale + Math.max(0, now - rt) / 1000 * 4);
     if (now - state.lastShotAt < 4000) { t.brain.memory.noise = { x:state.noiseX, y:state.noiseY }; t.brain.memory.noiseT = state.lastShotAt; }
     shareKnowledge(t);
     var scores = scoreGoals(t);
@@ -915,6 +1006,55 @@
     if (!isWall(nx, t.y)) t.x = nx; else t.x += (dx/d) * sp * 2;
     if (!isWall(t.x, ny)) t.y = ny; else t.y += (dy/d) * sp * 2;
   }
+  // ================= AI ENGINE v2.0 (13 Dec 2026) — smarter brains =================
+  // New in v2.0, on top of the v1.8.1 utility brain:
+  //   * LINE OF SIGHT: robots only SEE you through open ground — walls block
+  //     vision, so breaking line of sight genuinely loses them (and cools wanted).
+  //   * COVER: a hurt robot dives behind the nearest real rock / building / tree
+  //     and holds there until it is safe to peek out again.
+  //   * SUPPRESS + PINCER: a distractor pins you down with faster fire while a
+  //     flanker circles round your side; two flankers split left and right.
+  //   * DIFFICULTY SCALING: sight range, memory, reaction speed and shot gap
+  //     all scale with wave + level + difficulty — later waves hunt smarter.
+  //   * MORALE RECOVERY: a squad that regroups calms down and comes back to
+  //     hunt again instead of hiding forever.
+  // All in-browser, no network, no real AI model. See AI_ENGINE.md.
+  function hasLOS(ax, ay, bx, by){
+    var dx = bx - ax, dy = by - ay, d = Math.sqrt(dx*dx + dy*dy);
+    var steps = Math.max(1, Math.ceil(d / 0.25));
+    for (var i=1;i<steps;i++){ if (isWall(ax + dx*i/steps, ay + dy*i/steps)) return false; }
+    return true;
+  }
+  function aiScale(){
+    var sel = $("difficultySelect") ? $("difficultySelect").value : "normal";
+    var base = { easy:{ sight:5.5, mem:4000, gap:1.15 }, normal:{ sight:6.5, mem:5000, gap:1 }, hard:{ sight:7.5, mem:6000, gap:0.9 } }[sel] || { sight:6.5, mem:5000, gap:1 };
+    var wv = state.wave || 1, lv = state.level || 1;
+    return { sight: Math.min(9.5, base.sight + (wv - 1) * 0.2 + (lv - 1) * 0.15),
+      memoryMs: Math.min(9000, base.mem + (wv - 1) * 400 + (lv - 1) * 300),
+      shotGapMul: Math.max(0.55, base.gap - (wv - 1) * 0.04 - (lv - 1) * 0.02) };
+  }
+  function randomOpenNear(cx, cy, r){
+    for (var i=0;i<30;i++){
+      var x = cx + (Math.random()*2 - 1) * r, y = cy + (Math.random()*2 - 1) * r;
+      if (!isWall(x, y)) return { x:x, y:y };
+    }
+    return { x:cx, y:cy };
+  }
+  function nearestRealCover(t){
+    // Best real cover: a rock / building / tree whose far side (away from the
+    // player) is open ground and hidden from the player's line of sight.
+    var objs = (state.rocks || []).concat(state.buildings || []).concat(state.trees || []);
+    var best = null, bestScore = -1e9;
+    for (var i=0;i<objs.length;i++){
+      var o = objs[i];
+      var dx = o.x - state.px, dy = o.y - state.py, d = Math.sqrt(dx*dx + dy*dy) || 1;
+      var px = o.x + (dx/d) * ((o.r || 0.5) + 0.7), py = o.y + (dy/d) * ((o.r || 0.5) + 0.7);
+      if (isWall(px, py)) continue;
+      var score = (hasLOS(state.px, state.py, px, py) ? 0 : 60) - Math.sqrt((px - t.x)*(px - t.x) + (py - t.y)*(py - t.y)) * 4;
+      if (score > bestScore) { bestScore = score; best = { x:px, y:py }; }
+    }
+    return best || nearestCover(t);
+  }
   function brainAct(t){
     var goal = brainThink(t);
     var sp = t.speed * 0.08;
@@ -925,6 +1065,19 @@
       else moveAway(t, sp * 1.4);
     }
     else if (goal === "investigate" && mem.noise) moveToward(t, mem.noise.x, mem.noise.y, sp * 0.8);
+    else if (goal === "cover") {
+      var nowC = Date.now();
+      if (!t.coverX || nowC > (t.coverUntil || 0)) { var cv = nearestRealCover(t); t.coverX = cv.x; t.coverY = cv.y; t.coverUntil = nowC + 4000; }
+      var cdx = t.coverX - t.x, cdy = t.coverY - t.y;
+      if (Math.sqrt(cdx*cdx+cdy*cdy) > 0.4) moveToward(t, t.coverX, t.coverY, sp * 1.2);
+      /* in cover: hold still, hidden from the player — peek when the timer ends */
+    }
+    else if (goal === "suppress") {
+      var sdx = state.px - t.x, sdy = state.py - t.y, sd = Math.sqrt(sdx*sdx+sdy*sdy) || 1;
+      if (sd > 6) moveToward(t, state.px, state.py, sp * 0.9);
+      else if (sd < 4) moveAway(t, sp * 0.9);
+      /* else hold at 4–6 cells and keep firing — pins the player down while the flanker circles */
+    }
     else if (goal === "flank") {
       var dx = state.px - t.x, dy = state.py - t.y, d = Math.sqrt(dx*dx+dy*dy) || 1;
       var side = (t.brain.role === "flanker" ? 1 : -1) * (t.flankSide || 1);
@@ -939,7 +1092,7 @@
     }
     else { // guard: drift back to its post, then hold it
       var pdx = t.patrolX - t.x, pdy = t.patrolY - t.y, pd = Math.sqrt(pdx*pdx+pdy*pdy) || 1;
-      if (pd < 0.5) { var p = randomOpen(); t.patrolX = p.x; t.patrolY = p.y; }
+      if (pd < 0.5) { var p = randomOpenNear(t.homeX || t.patrolX, t.homeY || t.patrolY, 4); t.patrolX = p.x; t.patrolY = p.y; }
       else moveToward(t, t.patrolX, t.patrolY, sp * 0.5);
     }
   }
@@ -1049,7 +1202,8 @@
       var dx = state.px - c.x, dy = state.py - c.y, d = Math.sqrt(dx*dx+dy*dy) || 1;
       if (goal === "flee") {
         c.routine = "flee"; c.fleeUntil = now + 2000;
-        c.x += (dx/d) * -c.speed * 0.12; c.y += (dy/d) * -c.speed * 0.12;
+        var fs = c.brain.memory.fear > 80 ? 0.18 : 0.12;
+        c.x += (dx/d) * -c.speed * fs; c.y += (dy/d) * -c.speed * fs;
         if (isWall(c.x, c.y)) { c.x -= (dx/d) * -c.speed * 0.24; c.y -= (dy/d) * -c.speed * 0.24; }
       } else if (goal === "warn") {
         // Warn each other: nearby civilians catch the fear and flee too.
@@ -1060,7 +1214,7 @@
         }
         if (state.wanted >= 4 && !c.calling) {
           c.calling = true; state.alert = Math.min(100, state.alert + 5);
-          $("gameMsg").textContent = "A civilian robot called for help — your wanted level is rising!";
+          showGameMsg("A civilian robot called for help — your wanted level is rising!");
         }
         c.x += (dx/d) * -c.speed * 0.08; c.y += (dy/d) * -c.speed * 0.08;
       } else if (goal === "help") {
@@ -1115,29 +1269,78 @@
     var target = 4 + state.wanted + nightBonus;
     if (state.wanted >= 2 && state.enemies.length < target) {
       spawnRobot();
-      $("gameMsg").textContent = "AI director: wanted level " + state.wanted + " — more robot outlaws are coming!";
+      showGameMsg("AI director: wanted level " + state.wanted + " — more robot outlaws are coming!");
     }
     // World event picked by the world brain from the same state.
     if (state.wanted >= 4 && now - state.worldBrain.lastEvent > 30000) {
       state.worldBrain.lastEvent = now;
       state.worldEvent = "Squad sweep — a whole squad is moving on your last known position";
-      $("gameMsg").textContent = "World event: " + state.worldEvent + ".";
+      showGameMsg("World event: " + state.worldEvent + ".");
     }
   }
   // ================= end AI ENGINE =================
 
+  function isTouchDevice(){ try { return ("ontouchstart" in window) || (navigator && navigator.maxTouchPoints > 0); } catch (e) { return false; } }
+  // Settings menu: apply view / minimap / HUD size to the play page, and
+  // keep the Settings card controls in sync with the saved state.
+  function applyDisplaySettings(){
+    var pp = $("page-play"); if (pp) { pp.classList.toggle("no-minimap", !state.minimap); pp.classList.remove("hud-small", "hud-normal", "hud-large"); pp.classList.add("hud-" + (state.hudSize || "small")); }
+  }
+  // 2K graphics (Joel, 13 Dec — "Go 2k"): render the canvas at up to
+  // 2560x1440 where the device supports it. Auto picks by devicePixelRatio
+  // and falls back gracefully; raycast step grows with resolution so the
+  // frame rate stays smooth on a phone. No 4K — Joel corrected to 2K.
+  function applyCanvasQuality(){
+    var c = $("gameCanvas"); if (!c) return;
+    var q = state.graphicsQuality || "auto", dpr = 1;
+    try { dpr = window.devicePixelRatio || 1; } catch (e) {}
+    var target;
+    if (q === "2k") target = [2560, 1440];
+    else if (q === "high") target = [1920, 1080];
+    else if (q === "low") target = [1280, 720];
+    else target = dpr >= 2.5 ? [2560, 1440] : dpr >= 1.5 ? [1920, 1080] : [1280, 720];
+    try { if (c.width !== target[0] || c.height !== target[1]) { c.width = target[0]; c.height = target[1]; } } catch (e) {}
+    state.rayStep = c.width >= 2560 ? 3 : 2; // fewer rays at 2K = same speed
+    state.graphicsW = c.width; state.graphicsH = c.height;
+  }
+  function syncSettingsUI(){
+    var aa = $("aimAssistToggle"); if (aa) aa.checked = !!state.aimAssist;
+    var ar = $("aimAssistRange"); if (ar) ar.value = Math.round((state.aimAssistStrength == null ? 0.6 : state.aimAssistStrength) * 100);
+    var an = $("aimAssistNow"); if (an) an.textContent = Math.round((state.aimAssistStrength == null ? 0.6 : state.aimAssistStrength) * 100) + "%";
+    var mu = $("musicToggle"); if (mu) mu.checked = !!state.music;
+    var mm = $("minimapToggle"); if (mm) mm.checked = !!state.minimap;
+    var hs = $("hudSizeSelect"); if (hs) hs.value = state.hudSize || "small";
+    var qs = $("qualitySelect"); if (qs) qs.value = state.graphicsQuality || "auto";
+    applyCanvasQuality();
+    var st2 = $("soundToggle"); if (st2) st2.checked = !!state.sound;
+    applyDisplaySettings();
+  }
+  // Music: a soft outback tune (simple generated tones, no audio files) that
+  // plays quietly while a game is running, only when Music is on.
+  var __musicNotes = [220, 277.45, 329.63, 261.63, 196, 246.94];
+  function startMusic(){
+    stopMusic();
+    if (!state.music || !state.sound) return;
+    var ni = 0;
+    state.musicTimer = setInterval(function(){
+      if (!state.music || !state.playing || state.paused) return;
+      tone(__musicNotes[ni % __musicNotes.length], 1.4, "triangle", 0.03);
+      ni++;
+    }, 1600);
+  }
+  function stopMusic(){ if (state.musicTimer) { clearInterval(state.musicTimer); state.musicTimer = null; } }
   // v1.8.5 — saved best score (localStorage, this device only, guarded) + settings.
   function loadSavedScores(){
     try {
       var raw = window.localStorage && window.localStorage.getItem("nedKellyBest");
       if (raw) { var d = JSON.parse(raw); if (d) { state.best = d.best || 0; state.bestWave = d.bestWave || 0; if (d.history) state.history = d.history.slice(0, 10); if (d.coins) state.coins = d.coins; if (d.bestCrypto) state.bestCrypto = d.bestCrypto; if (d.bestStreak) state.bestStreak = d.bestStreak; if (d.dailyDone) state.dailyDone = d.dailyDone; if (d.rankProgress) state.rankProgress = d.rankProgress; if (d.owned) state.owned = d.owned; if (d.passOwned) state.passOwned = d.passOwned; } }
       var rawS = window.localStorage && window.localStorage.getItem("nedKellySettings");
-      if (rawS) { var st = JSON.parse(rawS); if (st) { if (st.sensitivity) state.sensitivity = st.sensitivity; if (st.volume != null) state.volume = st.volume; state.invertLook = !!st.invertLook; state.rain = !!st.rain; } }
+      if (rawS) { var st = JSON.parse(rawS); if (st) { if (st.sensitivity) state.sensitivity = st.sensitivity; if (st.volume != null) state.volume = st.volume; state.invertLook = !!st.invertLook; state.rain = !!st.rain; state.thirdPerson = true; /* third-person only — any old saved view is ignored */ if (st.aimAssist != null) state.aimAssist = !!st.aimAssist; else state.aimAssist = isTouchDevice(); if (st.aimAssistStrength != null) state.aimAssistStrength = st.aimAssistStrength; if (st.music != null) state.music = !!st.music; if (st.minimap != null) state.minimap = !!st.minimap; if (st.hudSize) state.hudSize = st.hudSize; if (st.graphicsQuality) state.graphicsQuality = st.graphicsQuality; } }
     } catch (e) { /* storage unavailable — scores stay in-page only */ }
   }
   function saveScores(){
     try { if (window.localStorage) window.localStorage.setItem("nedKellyBest", JSON.stringify({ best: state.best, bestWave: state.bestWave, history: state.history.slice(-10), coins: state.coins, rankProgress: state.rankProgress, owned: state.owned, passOwned: state.passOwned, bestCrypto: state.bestCrypto, bestStreak: state.bestStreak, dailyDone: state.dailyDone })); } catch (e) {}
-    try { if (window.localStorage) window.localStorage.setItem("nedKellySettings", JSON.stringify({ sensitivity: state.sensitivity, volume: state.volume, invertLook: state.invertLook, rain: state.rain })); } catch (e) {}
+    try { if (window.localStorage) window.localStorage.setItem("nedKellySettings", JSON.stringify({ sensitivity: state.sensitivity, volume: state.volume, invertLook: state.invertLook, rain: state.rain, thirdPerson: true, aimAssist: state.aimAssist, aimAssistStrength: state.aimAssistStrength, music: state.music, minimap: state.minimap, hudSize: state.hudSize, graphicsQuality: state.graphicsQuality })); } catch (e) {}
   }
   // v100.0 — crypto coins: spawn 6 around open ground, respawn on collect.
   function spawnCryptoCoins(){
@@ -1158,7 +1361,7 @@
         state.score += c.value; state.dailyProgress.crypto = (state.dailyProgress.crypto || 0) + 1;
         state.streak = (state.streak || 0) + 1;
         if (state.streak > (state.bestStreak || 0)) state.bestStreak = state.streak;
-        $("gameMsg").textContent = c.name + " coin collected! +" + c.value + " points (in-game only — no real crypto).";
+        showGameMsg(c.name + " coin collected! +" + c.value + " points (in-game only — no real crypto).");
         sfx("pickup"); state.cryptoCoins.splice(i, 1);
         var np = randomOpen(), nc = CRYPTO_COINS[Math.floor(Math.random()*CRYPTO_COINS.length)];
         state.cryptoCoins.push({ x:np.x, y:np.y, r:0.35, kind:"crypto-" + nc.id, sym:nc.sym, name:nc.name, value:nc.value, colour:nc.colour });
@@ -1171,7 +1374,7 @@
     var lv = 1 + Math.floor(state.score / 500);
     if (lv > (state.level || 1)) {
       state.level = lv; state.score += 50;
-      $("gameMsg").textContent = "Level " + lv + "! +50 bonus points.";
+      showGameMsg("Level " + lv + "! +50 bonus points.");
       tone(1046, 0.25, "triangle", 0.07);
     }
   }
@@ -1204,7 +1407,7 @@
       if (!state.dailyDone[dc.key + ":" + ch.id] && prog >= ch.target) {
         state.dailyDone[dc.key + ":" + ch.id] = true;
         state.coins = (state.coins || 0) + 25;
-        $("gameMsg").textContent = "Daily challenge done: " + ch.text + "! +25 Outback Coins.";
+        showGameMsg("Daily challenge done: " + ch.text + "! +25 Outback Coins.");
         tone(880, 0.2, "triangle", 0.06);
       }
     }
@@ -1212,10 +1415,25 @@
   }
   function spawnPickups(){
     state.pickups = [];
-    var kinds = ["health", "ammo", "health", "ammo"];
+    state.pickupRespawns = [];
+    // More boxes now: 5 health, 3 ammo, 2 gun boxes — clearly visible, balanced.
+    var kinds = ["health","health","health","health","health","ammo","ammo","ammo","gun","gun"];
     for (var i=0;i<kinds.length;i++){
       var p = randomOpen();
-      state.pickups.push({ x:p.x, y:p.y, r:0.35, kind:"pickup-" + kinds[i], colour: kinds[i] === "health" ? "#00e5a0" : "#ffcd00", pickup: kinds[i] });
+      state.pickups.push({ x:p.x, y:p.y, r:0.35, kind:"pickup-" + kinds[i], colour: kinds[i] === "health" ? "#00e5a0" : kinds[i] === "gun" ? "#b388ff" : "#ffcd00", pickup: kinds[i] });
+    }
+  }
+  function respawnPickups(){
+    // Boxes respawn after 20 seconds in a new spot — never unlimited, never gone for good.
+    if (!state.playing || !state.pickupRespawns) return;
+    var now = Date.now();
+    for (var i=state.pickupRespawns.length-1;i>=0;i--){
+      if (now >= state.pickupRespawns[i].at) {
+        var r = state.pickupRespawns[i];
+        var p = randomOpen();
+        state.pickups.push({ x:p.x, y:p.y, r:0.35, kind:"pickup-" + r.pickup, colour: r.colour, pickup: r.pickup });
+        state.pickupRespawns.splice(i, 1);
+      }
     }
   }
   function checkPickups(){
@@ -1224,11 +1442,27 @@
       var pk = state.pickups[i];
       var dx = pk.x - state.px, dy = pk.y - state.py;
       if (Math.sqrt(dx*dx+dy*dy) < 0.9) {
-        if (pk.pickup === "health") { state.health = Math.min(100, state.health + 25); $("gameMsg").textContent = "Health pickup! +25 health."; }
-        else { var wp0 = curWeapon(); state.ammo = Math.min(wp0.mag, state.ammo + 6); state.weaponAmmo[state.weapon || 0] = state.ammo; $("gameMsg").textContent = "Ammo pickup! +6 shots for your " + wp0.name + "."; }
+        if (pk.pickup === "health") { state.health = Math.min(100, state.health + 25); showGameMsg("Health box! +25 health."); }
+        else if (pk.pickup === "gun") {
+          var locked = [];
+          for (var li=0;li<WEAPONS.length;li++) if (!state.unlocked[li]) locked.push(li);
+          if (locked.length) {
+            var gi = locked[Math.floor(Math.random()*locked.length)];
+            state.unlocked[gi] = true; state.weaponAmmo[gi] = WEAPONS[gi].mag;
+            showGameMsg("New gun! " + WEAPONS[gi].name + " unlocked — press " + (gi+1) + " or tap Weapon to use it.");
+          } else {
+            var ri = Math.floor(Math.random()*WEAPONS.length);
+            state.weaponAmmo[ri] = Math.min(WEAPONS[ri].mag, (state.weaponAmmo[ri] || 0) + 12);
+            if ((state.weapon || 0) === ri) state.ammo = state.weaponAmmo[ri];
+            showGameMsg("Gun box! +12 ammo for your " + WEAPONS[ri].name + ".");
+          }
+        }
+        else { var wp0 = curWeapon(); state.ammo = Math.min(wp0.mag, state.ammo + 8); state.weaponAmmo[state.weapon || 0] = state.ammo; showGameMsg("Ammo box! +8 shots for your " + wp0.name + "."); }
         state.score += 5; sfx("pickup");
         state.pickups.splice(i, 1);
-        var np = randomOpen(); state.pickups.push({ x:np.x, y:np.y, r:0.35, kind:"pickup-" + pk.pickup, colour: pk.colour, pickup: pk.pickup });
+        // The box comes back after 20 seconds in a new spot (see respawnPickups).
+        if (!state.pickupRespawns) state.pickupRespawns = [];
+        state.pickupRespawns.push({ pickup: pk.pickup, colour: pk.colour, at: Date.now() + 20000 });
         updateHud();
       }
     }
@@ -1285,27 +1519,29 @@
     state.mission = 0; state.missionTags = 0; state.alert = 0; state.wanted = 0; state.inVehicle = false;
     state.missionDefend = 0; state.missionDefendTotal = 0; state.rescued = false; state.downed = false;
     state.vehicle = { x:VEHICLE_SPOT.x, y:VEHICLE_SPOT.y };
+    state.vehicle2 = { x:VEHICLE2_SPOT.x, y:VEHICLE2_SPOT.y }; state.vehicleActive = null;
     state.enemies = []; state.bonuses = [];
     for (var i=0;i<4;i++) spawnRobot();
     for (var j=0;j<2;j++){ var b = randomOpen(); state.bonuses.push({ x:b.x, y:b.y, r:0.3, speed:0.3, dir:Math.random()*Math.PI*2, moving:true, colour:"#ffcd00", kind:"bonus" }); }
-    setMarkers([{x:HIDEOUT.x,y:HIDEOUT.y,colour:"#00e5a0"},{x:RESCUE_SPOT.x,y:RESCUE_SPOT.y,colour:"#4db6ac"},{x:VEHICLE_SPOT.x,y:VEHICLE_SPOT.y,colour:"#ffcd00"},{x:ESCAPE.x,y:ESCAPE.y,colour:"#29b6f6"}]);
+    setMarkers([{x:HIDEOUT.x,y:HIDEOUT.y,colour:"#00e5a0"},{x:RESCUE_SPOT.x,y:RESCUE_SPOT.y,colour:"#4db6ac"},{x:VEHICLE_SPOT.x,y:VEHICLE_SPOT.y,colour:"#ffcd00"},{x:VEHICLE2_SPOT.x,y:VEHICLE2_SPOT.y,colour:"#ff5252"},{x:ESCAPE.x,y:ESCAPE.y,colour:"#29b6f6"}]);
     initAI(); spawnPickups();
     renderMissions();
     state.timeLeft = 420;
     $("missionNow").textContent = MISSIONS[0];
-    $("gameMsg").textContent = "Story (5 missions): reach the green hideout. Follow the mini-map — green is the hideout, teal is the rescue, gold is the vehicle, blue is the escape zone.";
+    showGameMsg("Story (5 missions): reach the green hideout. Follow the mini-map — green is the hideout, teal is the rescue, gold is the vehicle, blue is the escape zone.");
   }
   function startFreeRoam(){
     state.mission = 0; state.missionTags = 0; state.alert = 0; state.wanted = 0; state.inVehicle = false;
     state.vehicle = { x:VEHICLE_SPOT.x, y:VEHICLE_SPOT.y };
+    state.vehicle2 = { x:VEHICLE2_SPOT.x, y:VEHICLE2_SPOT.y }; state.vehicleActive = null;
     state.enemies = []; state.bonuses = [];
     for (var i=0;i<6;i++) spawnRobot();
     for (var j=0;j<2;j++){ var b = randomOpen(); state.bonuses.push({ x:b.x, y:b.y, r:0.3, speed:0.3, dir:Math.random()*Math.PI*2, moving:true, colour:"#ffcd00", kind:"bonus" }); }
-    setMarkers([{x:VEHICLE_SPOT.x,y:VEHICLE_SPOT.y,colour:"#ffcd00"}]);
+    setMarkers([{x:VEHICLE_SPOT.x,y:VEHICLE_SPOT.y,colour:"#ffcd00"},{x:VEHICLE2_SPOT.x,y:VEHICLE2_SPOT.y,colour:"#ff5252"}]);
     initAI(); spawnPickups();
     state.timeLeft = 9999;
     $("missionNow").textContent = "Free Roam — explore Neon Outback City. No timer, no fail. Tag robot outlaws, drive the vehicle, watch your wanted level.";
-    $("gameMsg").textContent = "Free Roam: explore the city. Press E near the gold vehicle to drive it.";
+    showGameMsg("Free Roam: explore the city. Press E near the gold vehicle to drive it.");
   }
   function renderMissions(){
     var ul = $("missionTracker"); if (!ul) return;
@@ -1324,7 +1560,7 @@
         state.score += 100; state.mission = 1;
         tone(784, 0.2, "triangle", 0.06);
         $("missionNow").textContent = MISSIONS[1];
-        $("gameMsg").textContent = "Mission 1 complete! +100 points. Now tag 10 robot outlaws.";
+        showGameMsg("Mission 1 complete! +100 points. Now tag 10 robot outlaws.");
         updateHud();
       }
     } else if (state.mission === 2) {
@@ -1346,7 +1582,7 @@
         state.missionDefendTotal = Math.max(1, spawnedDef);
         tone(784, 0.2, "triangle", 0.06);
         $("missionNow").textContent = MISSIONS[3] + " Defended: 0/5.";
-        $("gameMsg").textContent = "Civilian rescued! +150 points. Now defend the hideout — tag the 5 attacking robot outlaws.";
+        showGameMsg("Civilian rescued! +150 points. Now defend the hideout — tag the 5 attacking robot outlaws.");
         renderMissions(); updateHud();
       }
     } else if (state.mission === 3) {
@@ -1354,7 +1590,7 @@
         state.mission = 4; state.score += 150;
         tone(784, 0.2, "triangle", 0.06);
         $("missionNow").textContent = MISSIONS[4];
-        $("gameMsg").textContent = "Hideout defended! +150 points. Get in the vehicle and drive to the blue escape zone.";
+        showGameMsg("Hideout defended! +150 points. Get in the vehicle and drive to the blue escape zone.");
         renderMissions(); updateHud();
       }
     } else if (state.mission === 4) {
@@ -1368,7 +1604,7 @@
   function spawnRobotAt(x, y){
     var d = diff();
     var rob2 = { x:x, y:y, r:0.35, speed:d.robotSpeed + 0.1, dir:Math.random()*Math.PI*2, colour:"#e53935", hp:(d.robotHp || 2), maxHp:(d.robotHp || 2), kind:"robot",
-      aiState:"hunt", patrolX:x, patrolY:y, coverX:x, coverY:y, coverUntil:0, fleeUntil:0, surrenderUntil:0, flankSide:1, investigateX:x, investigateY:y };
+      aiState:"hunt", patrolX:x, patrolY:y, homeX:x, homeY:y, coverX:x, coverY:y, coverUntil:0, fleeUntil:0, surrenderUntil:0, flankSide:1, investigateX:x, investigateY:y };
     rob2.brain = newBrain("robot", "member");
     state.enemies.push(rob2);
     assignSquad(rob2);
@@ -1377,39 +1613,57 @@
     var spotted = false;
     for (var i=0;i<state.enemies.length;i++){
       var t = state.enemies[i];
-      if (state.aiOn && (t.aiState === "retreat" || t.aiState === "surrender" || t.aiState === "regroup")) continue;
+      if (state.aiOn && (t.aiState === "retreat" || t.aiState === "surrender" || t.aiState === "regroup" || t.aiState === "cover")) continue;
       var dx = state.px - t.x, dy = state.py - t.y;
-      if (Math.sqrt(dx*dx+dy*dy) < 6.5) { spotted = true; break; }
+      if (Math.sqrt(dx*dx+dy*dy) < 6.5 && hasLOS(t.x, t.y, state.px, state.py)) { spotted = true; break; }
     }
     if (!spotted) { state.hiddenTime = (state.hiddenTime || 0) + 0.1; } else { state.hiddenTime = 0; }
     // Hiding works like GTA: stay out of sight and wanted falls faster the longer you hide.
+    // Laying low at the hideout (your safehouse) cools wanted 3x faster.
+    var nearHideout = Math.sqrt((HIDEOUT.x - state.px)*(HIDEOUT.x - state.px) + (HIDEOUT.y - state.py)*(HIDEOUT.y - state.py)) < 2.5;
     var decay = state.hiddenTime > 10 ? -1.2 : state.hiddenTime > 5 ? -0.6 : -0.25;
+    if (!spotted && nearHideout) decay *= 3;
     state.alert = Math.max(0, Math.min(100, state.alert + (spotted ? 0.6 : decay)));
     state.wanted = Math.min(5, Math.floor(state.alert / 20));
     var now = Date.now();
     if (state.wanted >= 3 && state.enemies.length < 8 && now - state.lastSpawn > 5000) {
       state.lastSpawn = now; spawnRobot();
-      $("gameMsg").textContent = "Wanted level " + state.wanted + " — more robot outlaws are coming!";
+      showGameMsg("Wanted level " + state.wanted + " — more robot outlaws are coming!");
     }
+  }
+  function nearestVehicle(){
+    // Nearest of the two driveable cars (gold ute + red ute).
+    var best = null, bestD = 1e9;
+    var cars = [state.vehicle, state.vehicle2].filter(Boolean);
+    for (var i=0;i<cars.length;i++){
+      var dx = cars[i].x - state.px, dy = cars[i].y - state.py, dd = Math.sqrt(dx*dx+dy*dy);
+      if (dd < bestD) { bestD = dd; best = cars[i]; }
+    }
+    return { car: best, d: bestD };
   }
   function toggleVehicle(){
     if (!state.playing || state.paused) return;
     if (state.inVehicle) {
       state.inVehicle = false;
       state.px += 0.8; if (isWall(state.px, state.py)) state.px -= 1.6;
-      $("gameMsg").textContent = "You got out of the vehicle.";
-      $("vehicleBtn").textContent = "Enter vehicle (E)";
+      if (state.tpWas) { state.thirdPerson = true; state.tpWas = false; }
+      showGameMsg("You got out of the vehicle.");
+      var vb = $("vehicleBtn"); if (vb) vb.textContent = "Enter vehicle (E)";
       updateHud(); return;
     }
-    var dx = state.vehicle.x - state.px, dy = state.vehicle.y - state.py;
-    if (Math.sqrt(dx*dx+dy*dy) < 1.5) {
+    // Easy entry: generous 2.5-cell radius, one tap on the big ENTER VEHICLE
+    // button (or E) — no pixel-perfect parking needed.
+    var nv = nearestVehicle();
+    if (nv.car && nv.d < 2.5) {
+      state.vehicleActive = nv.car;
       state.inVehicle = true;
-      state.px = state.vehicle.x; state.py = state.vehicle.y;
-      $("gameMsg").textContent = "You are driving! W = drive, A / D = steer, E = get out. You cannot fire while driving.";
-      $("vehicleBtn").textContent = "Get out (E)";
+      if (state.thirdPerson) { state.tpWas = true; state.thirdPerson = false; }
+      state.px = nv.car.x; state.py = nv.car.y;
+      showGameMsg("You are driving! W = drive, A / D = steer, E = get out. You cannot fire while driving.");
+      var vb2 = $("vehicleBtn"); if (vb2) vb2.textContent = "Get out (E)";
       sfx("engine");
     } else {
-      $("gameMsg").textContent = "The vehicle is not close enough — walk to the gold marker on the mini-map.";
+      showGameMsg("No car close enough — walk to a gold or red marker on the mini-map and tap ENTER VEHICLE.");
     }
     updateHud();
   }
@@ -1421,7 +1675,7 @@
       var p = randomOpen();
       var wr = { x:p.x, y:p.y, r:0.35, speed:d.robotSpeed + state.wave*0.08 + Math.random()*0.2,
         dir:Math.random()*Math.PI*2, colour:"#e53935", hp:(d.robotHp || 2), maxHp:(d.robotHp || 2), kind:"robot",
-        aiState:"guard", patrolX:p.x, patrolY:p.y, coverX:p.x, coverY:p.y, coverUntil:0, fleeUntil:0,
+        aiState:"guard", patrolX:p.x, patrolY:p.y, homeX:p.x, homeY:p.y, coverX:p.x, coverY:p.y, coverUntil:0, fleeUntil:0,
         surrenderUntil:0, flankSide:(i % 2 === 0 ? 1 : -1), investigateX:p.x, investigateY:p.y };
       wr.brain = newBrain("robot", "member");
       state.enemies.push(wr);
@@ -1435,22 +1689,24 @@
     state.timeLeft = 60;
     if (!state.pickups || !state.pickups.length) spawnPickups();
     $("waveNow").textContent = state.wave;
-    $("gameMsg").textContent = "Wave " + state.wave + " — " + count + " robot outlaws. Tag them all!";
+    showGameMsg("Wave " + state.wave + " — " + count + " robot outlaws. Tag them all!");
   }
   function reviveTeammate(){
     if (!state.downed && !(state.mp && state.mp.connected)) return;
     state.downed = false; state.health = 100; state.lives = Math.max(state.lives, 1);
     var rb = $("reviveBtn"); if (rb) rb.style.display = "none";
     sfx("revive");
-    $("gameMsg").textContent = "Teammate revived! Back in the fight with full health.";
+    showGameMsg("Teammate revived! Back in the fight with full health.");
     mpSend({ type:"revive" });
     updateHud();
   }
-  function startGame(){
+  function startGame(){ closeMissions(); closeStats(); closeWheel();
+    state.thirdPerson = true; /* third-person only — no first-person mode */
+    applyDisplaySettings();
     var d = diff();
     state.score = 0; state.hits = 0; state.shots = 0; state.downed = false; state.jumping = false; state.jumpT = 0; state.crouched = false;
-    state.combo = 0; state.comboUntil = 0; state.pickups = []; state.hitmark = 0; state.shake = 0; state.moveVel = {x:0, y:0}; state.lookVel = 0; state.cryptoCoins = []; state.cryptoTotal = 0; state.cryptoCollected = 0; state.level = 1; state.streak = 0; state.dailyProgress = { tags:0, crypto:0, wave:0 };
-    state.wave = 1; state.health = 100; state.lives = d.lives; state.weapon = 0; state.weaponAmmo = WEAPONS.map(function(w){ return w.mag; }); state.ammo = WEAPONS[0].mag; state.lastFireAt = 0; state.holdingFire = false; state.reloading = false;
+    state.combo = 0; state.comboUntil = 0; state.pickups = []; state.pickupRespawns = []; state.unlocked = [true,true,true,true,true,false,false]; state.vehicleActive = null; state.hitmark = 0; state.shake = 0; state.moveVel = {x:0, y:0}; state.lookVel = 0; state.cryptoCoins = []; state.cryptoTotal = 0; state.cryptoCollected = 0; state.level = 1; state.streak = 0; state.dailyProgress = { tags:0, crypto:0, wave:0 };
+    state.wave = 1; state.health = 100; state.lives = d.lives; state.weapon = 0; state.weaponAmmo = WEAPONS.map(function(w, wi){ return state.unlocked[wi] ? w.mag : 0; }); state.ammo = WEAPONS[0].mag; state.lastFireAt = 0; state.holdingFire = false; state.reloading = false;
     state.px = 2.5; state.py = 2.5; state.angle = 0; state.markers = [];
     state.squads = [];
     spawnTrees();
@@ -1468,6 +1724,7 @@
     else { setMarkers([]); $("missionNow").textContent = "Wave Arena — clear all robot outlaws in each wave. Clear Wave 5 to win."; spawnWave(); initAI(); }
     $("pauseBtn").textContent = "Pause";
     spawnCryptoCoins(); renderDaily();
+    startMusic();
     updateHud();
     if (state.timer) clearInterval(state.timer);
     state.timer = setInterval(tick, 100);
@@ -1475,6 +1732,7 @@
     requestAnimationFrame(draw);
   }
   function finishGame(result){
+    stopMusic();
     state.playing = false; state.over = true;
     if (state.timer) { clearInterval(state.timer); state.timer = null; }
     var acc = state.shots ? Math.round(state.hits/state.shots*100) : 0;
@@ -1492,7 +1750,7 @@
     $("lastScore").textContent = state.score;
     $("accuracy").textContent = acc + "%";
     $("resultLine").textContent = result + " Final score: " + state.score + " — reached Wave " + state.wave + " (" + state.hits + " hits, " + acc + "% accuracy).";
-    $("gameMsg").textContent = result + " Final score: " + state.score + ".";
+    showGameMsg(result + " Final score: " + state.score + ".");
     tone(result.indexOf("You win") === 0 ? 784 : 196, 0.4, "triangle", 0.07);
     renderScores();
     showPage("score");
@@ -1501,7 +1759,7 @@
     // Co-op: first time down in multiplayer, a teammate can revive you instead of losing a life.
     if (state.mp && state.mp.connected && !state.downed) {
       state.downed = true; state.downedUntil = Date.now() + 20000; state.health = 0; updateHud();
-      $("gameMsg").textContent = "You are DOWN! A teammate can revive you (Revive button) — 20 seconds left.";
+      showGameMsg("You are DOWN! A teammate can revive you (Revive button) — 20 seconds left.");
       mpSend({ type:"down", name:($("playerName") ? $("playerName").value : "Player 1") });
       var rb = $("reviveBtn"); if (rb) rb.style.display = "inline-block";
       return;
@@ -1513,13 +1771,13 @@
     if (state.lives <= 0) { state.health = 0; updateHud(); finishGame("Game over — out of lives."); return; }
     state.health = 100;
     if (state.mode === "story") {
-      $("gameMsg").textContent = "Hit! You lost a life. " + state.lives + " lives left — the mission continues.";
+      showGameMsg("Hit! You lost a life. " + state.lives + " lives left — the mission continues.");
       state.enemies = []; for (var i=0;i<4;i++) spawnRobot();
     } else if (state.mode === "freeroam") {
-      $("gameMsg").textContent = "Hit! You lost a life. " + state.lives + " lives left.";
+      showGameMsg("Hit! You lost a life. " + state.lives + " lives left.");
       state.enemies = []; for (var j=0;j<6;j++) spawnRobot();
     } else {
-      $("gameMsg").textContent = "Hit! You lost a life. " + state.lives + " lives left — Wave " + state.wave + " restarts.";
+      showGameMsg("Hit! You lost a life. " + state.lives + " lives left — Wave " + state.wave + " restarts.");
       spawnWave();
     }
     updateHud();
@@ -1540,7 +1798,7 @@
     if (roll < 0.4) { state.worldEvent = "Buggy crash on the ring road — traffic stopped"; }
     else if (roll < 0.7) { state.worldEvent = "Two civilian robots are arguing on the footpath"; }
     else { state.worldEvent = "A dust devil crosses the main street"; }
-    $("gameMsg").textContent = "Ambient event: " + state.worldEvent + ".";
+    showGameMsg("Ambient event: " + state.worldEvent + ".");
   }
   function tick(){
     if (!state.playing || state.paused) return;
@@ -1548,7 +1806,8 @@
     if (state.holdingFire && curWeapon().auto) fire();
     if (state.timeMode === "cycle") { state.dayTime = (state.dayTime + 0.001) % 1; }
     if (state.lookVel) { state.angle += state.lookVel; state.lookVel *= 0.55; if (Math.abs(state.lookVel) < 0.0005) state.lookVel = 0; }
-    checkPickups(); checkCryptoCoins(); checkDaily(); updateObjective();
+    if (state.aiming && state.aimAssist) applyAimAssist(0.08); // gentle pull while aiming
+    checkPickups(); respawnPickups(); checkCryptoCoins(); checkDaily(); updateObjective();
     if (state.downed && Date.now() > state.downedUntil) { state.downed = false; var rb2 = $("reviveBtn"); if (rb2) rb2.style.display = "none"; loseLife(); return; }
     if (state.reloading) { var rp = Math.min(100, (Date.now() - state.reloadStart) / 10); var rf = $("reloadFill"); if (rf) rf.style.width = rp + "%"; }
     if (state.jumping) { state.jumpT += 0.1; if (state.jumpT >= 0.6) { state.jumping = false; state.jumpT = 0; } }
@@ -1587,7 +1846,7 @@
       var vnx = state.px + vdx, vny = state.py + vdy;
       if (!isWall(vnx, state.py)) state.px = vnx;
       if (!isWall(state.px, vny)) state.py = vny;
-      state.vehicle.x = state.px; state.vehicle.y = state.py;
+      var av = state.vehicleActive || state.vehicle; av.x = state.px; av.y = state.py;
       return;
     }
     var sp = (state.aiming || state.crouched) ? 0.06 : 0.12, dx = 0, dy = 0, k = state.keys; // aiming/kneeling: slower, steadier
@@ -1631,24 +1890,26 @@
   function enemyShoot(){
     var now = Date.now();
     var d = diff();
-    if (now - state.lastEnemyShot < d.shotGap) return;
-    // The nearest robot outlaw in view shoots a light bolt.
-    for (var i=0;i<state.enemies.length;i++){
-      var t = state.enemies[i];
+    var sc2 = aiScale();
+    if (now - state.lastEnemyShot < d.shotGap * sc2.shotGapMul) return;
+    // The nearest robot outlaw in view shoots a light bolt — suppressors shoot first.
+    var order = state.enemies.slice().sort(function(a,b){ return (b.aiState === "suppress" ? 1 : 0) - (a.aiState === "suppress" ? 1 : 0); });
+    for (var i=0;i<order.length;i++){
+      var t = order[i];
       var dx = state.px - t.x, dy = state.py - t.y;
       var dist = Math.sqrt(dx*dx+dy*dy);
       var ang = Math.atan2(dy, dx);
       var diffAng = Math.abs(((ang - state.angle + Math.PI*3) % (Math.PI*2)) - Math.PI);
       // Robot outlaw fires toward the player regardless of view; it hits if close and roughly facing.
       var facing = Math.abs(((Math.atan2(-dy,-dx) - Math.atan2(state.py-t.y, state.px-t.x) + Math.PI*3) % (Math.PI*2)) - Math.PI);
-      var canShoot = !state.aiOn || ["hunt","flank","distract","guard","protect"].indexOf(t.aiState) >= 0;
+      var canShoot = (!state.aiOn || ["hunt","flank","distract","guard","protect","suppress"].indexOf(t.aiState) >= 0) && hasLOS(t.x, t.y, state.px, state.py); // v2.0: no shooting through walls, no shooting from cover
       if (canShoot && dist < 7 && diffAng < 1.2) {
         state.lastEnemyShot = now;
         state.flash = 1;
         var dmg = state.crouched ? Math.ceil(d.robotDamage / 2) : d.robotDamage;
         state.health -= dmg;
         sfx("bolt"); sfx("hurt"); state.shake = 8;
-        $("gameMsg").textContent = "A robot outlaw bolt hit you! -" + dmg + " health." + (state.crouched ? " (kneeling — half damage)" : "");
+        showGameMsg("A robot outlaw bolt hit you! -" + dmg + " health." + (state.crouched ? " (kneeling — half damage)" : ""));
         if (state.health <= 0) { state.health = 0; updateHud(); loseLife(); }
         updateHud();
         return;
@@ -1660,7 +1921,7 @@
     state.aiming = !state.aiming;
     var b = $("aimBtn"); if (b) b.textContent = state.aiming ? "AIMING ✓ (F)" : "AIM (F)";
     var tb = $("aimTouch"); if (tb) tb.classList.toggle("aiming", state.aiming);
-    $("gameMsg").textContent = state.aiming ? "Iron sights — slower, steadier, better aim." : "Hip fire — faster movement.";
+    showGameMsg(state.aiming ? "Iron sights — slower, steadier, better aim." : "Hip fire — faster movement.");
   }
   // v1.8.2 — Jump: a short hop (0.6s). You CAN still shoot while jumping — playable choice.
   // Kneel/Crouch (toggle): slower movement, steadier aim, robot bolts do half damage.
@@ -1668,7 +1929,7 @@
     if (!state.playing || state.paused || state.inVehicle || state.jumping || state.downed) return;
     state.jumping = true; state.jumpT = 0;
     tone(300, 0.15, "sine", 0.06, 520);
-    $("gameMsg").textContent = "Jump! You can still shoot while jumping.";
+    showGameMsg("Jump! You can still shoot while jumping.");
     updateHud();
   }
   function toggleCrouch(){
@@ -1676,7 +1937,7 @@
     state.crouched = !state.crouched;
     var tb = $("kneelTouch"); if (tb) tb.classList.toggle("kneeling", state.crouched);
     var st = $("stanceNow"); if (st) st.textContent = state.crouched ? "Kneeling" : "Standing";
-    $("gameMsg").textContent = state.crouched ? "Kneeling — slower, steadier aim, robot bolts do half damage." : "Standing.";
+    showGameMsg(state.crouched ? "Kneeling — slower, steadier aim, robot bolts do half damage." : "Standing.");
     updateHud();
   }
   function reload(){
@@ -1688,7 +1949,7 @@
     var wIdx = state.weapon || 0;
     state.reloading = true; state.reloadStart = Date.now();
     var rbar = $("reloadBar"); if (rbar) rbar.style.display = "block";
-    $("gameMsg").textContent = "Reloading " + wr.name + "…";
+    showGameMsg("Reloading " + wr.name + "…");
     var rt0 = $("reloadTouch"); if (rt0) rt0.classList.add("reloading");
     sfx("reload");
     setTimeout(function(){
@@ -1697,21 +1958,49 @@
       state.ammo = wr.mag; state.weaponAmmo[state.weapon || 0] = wr.mag; state.reloading = false;
       var rbar2 = $("reloadBar"); if (rbar2) rbar2.style.display = "none";
       var rt1 = $("reloadTouch"); if (rt1) rt1.classList.remove("reloading");
-      $("gameMsg").textContent = "Reloaded — " + wr.name + ", " + wr.mag + " shots ready.";
+      showGameMsg("Reloaded — " + wr.name + ", " + wr.mag + " shots ready.");
       tone(523, 0.1, "square", 0.04);
       updateHud();
     }, wr.reloadMs);
   }
+  // Aim assist: gently snap the aim toward the nearest robot/bonus in the
+  // centre of the view. Subtle and fair — it only helps inside a small cone
+  // and never auto-kills; the shot still has to hit. Strength 0..1.
+  function nearestAimTarget(){
+    var targets = state.enemies.concat(state.bonuses), best = null, bestScore = 1e9;
+    for (var i=0;i<targets.length;i++){
+      var t = targets[i], dx = t.x - state.px, dy = t.y - state.py, dist = Math.sqrt(dx*dx+dy*dy);
+      if (dist > 12) continue;
+      var ang = Math.atan2(dy, dx);
+      var diff = ((ang - state.angle + Math.PI*3) % (Math.PI*2)) - Math.PI;
+      if (Math.abs(diff) > 0.5) continue;
+      var sc = Math.abs(diff) / Math.max(dist, 0.5);
+      if (sc < bestScore) { bestScore = sc; best = { t:t, diff:diff, dist:dist }; }
+    }
+    return best;
+  }
+  function applyAimAssist(pull){
+    if (!state.aimAssist || !state.playing || state.paused || state.inVehicle) return false;
+    var tgt = nearestAimTarget(); if (!tgt) return false;
+    state.angle += tgt.diff * Math.max(0, Math.min(1, pull));
+    return true;
+  }
+  function toggleAimAssist(){
+    state.aimAssist = !state.aimAssist;
+    saveScores(); updateHud();
+    showGameMsg(state.aimAssist ? "Aim assist ON — your aim gently follows the nearest robot." : "Aim assist OFF.");
+  }
   function fire(){
     if (!state.playing || state.paused) return;
-    if (state.inVehicle) { $("gameMsg").textContent = "You cannot fire while driving — press E to get out first."; return; }
-    if (state.reloading) { $("gameMsg").textContent = "Reloading — wait a moment."; return; }
+    applyAimAssist((state.aimAssistStrength == null ? 0.6 : state.aimAssistStrength) * 0.7);
+    if (state.inVehicle) { showGameMsg("You cannot fire while driving — press E to get out first."); return; }
+    if (state.reloading) { showGameMsg("Reloading — wait a moment."); return; }
     // v1.8.6: fire rate + stats come from the current weapon.
     var w = curWeapon();
     var nowF = Date.now();
     if (nowF - (state.lastFireAt || 0) < w.fireMs) return;
     state.lastFireAt = nowF;
-    if (state.ammo <= 0) { $("gameMsg").textContent = "Out of ammo — press R to reload your " + w.name + "!"; tone(110, 0.15, "square", 0.05); return; }
+    if (state.ammo <= 0) { showGameMsg("Out of ammo — press R to reload your " + w.name + "!"); tone(110, 0.15, "square", 0.05); return; }
     state.ammo--; state.weaponAmmo[state.weapon || 0] = state.ammo; state.shots++; state.lastShotAt = Date.now();
     state.noiseX = state.px; state.noiseY = state.py;
     // Shooting makes shops/civilians close up for a while — the world reacts.
@@ -1765,18 +2054,20 @@
       if (best.kind === "robot" && best.hp > dmgDone) {
         // Armour takes tags now: a hit cracks it, robot retreats / surrenders.
         best.hp -= dmgDone; if (best.brain) { best.brain.memory.hurtT = Date.now(); best.brain.memory.morale = Math.max(0, best.brain.memory.morale - 25); }
-        $("gameMsg").textContent = "Hit! Robot armour cracked (" + best.hp + " hit" + (best.hp === 1 ? "" : "s") + " left) — it is retreating. +" + pts + " points" + (state.combo > 1 ? " (combo x" + mult.toFixed(2).replace(/0$/, "") + ")" : "") + ".";
+        state.alert = Math.min(100, state.alert + 4); // GTA-style: hurting a robot raises your heat a little
+        showGameMsg("Hit! Robot armour cracked (" + best.hp + " hit" + (best.hp === 1 ? "" : "s") + " left) — it is retreating. +" + pts + " points" + (state.combo > 1 ? " (combo x" + mult.toFixed(2).replace(/0$/, "") + ")" : "") + ".");
         state.score += pts; sfx("hit");
         if (state.mp && state.mp.connected) mpSend({ type:"tag", score:state.score });
         updateHud(); draw(); return;
       }
       state.score += pts;
       sfx("hit");
-      $("gameMsg").textContent = best.kind === "robot" ? "Robot outlaw tagged! +" + pts + " points." : "Energy core! +" + pts + " points.";
+      showGameMsg(best.kind === "robot" ? "Robot outlaw tagged! +" + pts + " points." : "Energy core! +" + pts + " points.");
       if (best.kind === "robot") {
         if (state.mode === "story" && state.mission === 3) { state.missionDefend++; $("missionNow").textContent = MISSIONS[3] + " Defended: " + state.missionDefend + "/" + state.missionDefendTotal + "."; }
         if (state.mp && state.mp.connected) mpSend({ type:"tag", score:state.score });
         state.enemies.splice(state.enemies.indexOf(best), 1);
+        state.alert = Math.min(100, state.alert + 10); // GTA-style: tagging a robot raises your wanted heat
         if (state.mode === "story" && state.mission === 1) {
           state.missionTags++;
           $("missionNow").textContent = MISSIONS[1] + " Tagged: " + state.missionTags + "/10.";
@@ -1784,7 +2075,7 @@
             state.mission = 2; state.score += 100;
             tone(784, 0.2, "triangle", 0.06);
             $("missionNow").textContent = MISSIONS[2];
-            $("gameMsg").textContent = "Mission 2 complete! +100 points. Get in the vehicle and drive to the blue escape zone.";
+            showGameMsg("Mission 2 complete! +100 points. Get in the vehicle and drive to the blue escape zone.");
             updateHud();
           }
         }
@@ -1793,7 +2084,7 @@
           tone(784, 0.2, "triangle", 0.06);
           if (state.wave >= MAX_WAVE) { updateHud(); finishGame("You win — all 5 waves cleared!"); return; }
           state.wave++;
-          $("gameMsg").textContent = "Wave cleared! +50 bonus. Wave " + state.wave + " starts.";
+          showGameMsg("Wave cleared! +50 bonus. Wave " + state.wave + " starts.");
           spawnWave();
         }
       } else {
@@ -1802,7 +2093,7 @@
         state.bonuses.push({ x:b.x, y:b.y, r:0.3, speed:0.3, dir:Math.random()*Math.PI*2, moving:true, colour:"#ffcd00", kind:"bonus" });
       }
     } else {
-      $("gameMsg").textContent = "Missed — aim at a robot outlaw and try again.";
+      showGameMsg("Missed — aim at a robot outlaw and try again.");
     }
     updateHud();
     draw();
@@ -1820,7 +2111,7 @@
     $("livesNow").textContent = state.lives;
     $("robotsLeft").textContent = state.enemies.length;
     $("timeLeft").textContent = state.mode === "freeroam" ? "—" : Math.ceil(state.timeLeft);
-    $("wantedNow").textContent = state.wanted;
+    $("wantedNow").textContent = "★".repeat(state.wanted) + "☆".repeat(5 - state.wanted) + " " + state.wanted + "/5";
     var aiEl = $("aiNow"); if (aiEl) aiEl.textContent = state.aiOn ? state.aiMode : "Off";
     $("vehicleNow").textContent = state.inVehicle ? "Driving" : "On foot";
     var st2 = $("stanceNow"); if (st2) st2.textContent = state.crouched ? "Kneeling" : "Standing";
@@ -1847,7 +2138,20 @@
     $("healthNow").textContent = Math.max(0, state.health);
     $("ammoNow").textContent = state.ammo;
     var wn = $("weaponNow"); if (wn) wn.textContent = curWeapon().name;
-    var wb = $("weaponBtn"); if (wb) wb.textContent = "Weapon: " + curWeapon().name + " (1–5)";
+    var wb = $("weaponBtn"); if (wb) wb.textContent = "Weapon: " + curWeapon().name + " (1–7)";
+    var aab = $("aimAssistBtn"); if (aab) aab.textContent = "Aim Assist: " + (state.aimAssist ? "ON" : "OFF") + " (" + Math.round((state.aimAssistStrength == null ? 0.6 : state.aimAssistStrength) * 100) + "%)";
+    // Big ENTER VEHICLE prompt: shows only when you are near a car (or driving).
+    var evb = $("enterVehicleBtn");
+    if (evb) {
+      if (state.playing && !state.paused && state.inVehicle) { evb.style.display = "block"; evb.textContent = "GET OUT — tap or press E"; }
+      else if (state.playing && !state.paused) {
+        var nv2 = nearestVehicle();
+        if (nv2.car && nv2.d < 2.5) {
+          evb.style.display = "block"; evb.textContent = "ENTER VEHICLE — tap or press E";
+          if (!state.vehicleHintShown) { state.vehicleHintShown = true; showGameMsg("Near a car — tap ENTER VEHICLE (or press E) to get in!"); }
+        } else { evb.style.display = "none"; state.vehicleHintShown = false; }
+      } else { evb.style.display = "none"; }
+    }
     $("healthFill").style.width = Math.max(0, state.health) + "%";
     $("ammoFill").style.width = (state.ammo / curWeapon().mag * 100) + "%";
     $("bestScore").textContent = state.best;
@@ -1917,6 +2221,11 @@
       ctx.fillStyle = roofC; ctx.fillRect(x0 - size*0.06, top - size*0.18, w + size*0.12, size*0.18);
       ctx.fillStyle = "rgba(255,255,255,0.12)"; ctx.fillRect(x0 - size*0.06, top - size*0.18, w + size*0.12, size*0.05);
     }
+    // Realism: brick courses and grime at the base.
+    ctx.fillStyle = "rgba(0,0,0,0.10)";
+    for (var br=0; br<6; br++) ctx.fillRect(x0, top + (bot-top)*(br+1)/7, w, 1);
+    ctx.fillStyle = "rgba(0,0,0,0.22)"; ctx.fillRect(x0, bot - size*0.12, w, size*0.12);
+    ctx.fillStyle = "rgba(255,255,255,0.06)"; ctx.fillRect(x0, top, w, size*0.06);
     if (t.btype === "house") {
       ctx.fillStyle = darkC; ctx.fillRect(sx + size*0.45, top - size*0.55, size*0.16, size*0.55);
       ctx.fillStyle = roofC; ctx.fillRect(sx + size*0.42, top - size*0.6, size*0.22, size*0.08);
@@ -1930,6 +2239,9 @@
       ctx.fillStyle = lit ? "#ffd76a" : "#16233d"; ctx.fillRect(wx, winY, winW, winH);
       ctx.fillStyle = "rgba(0,0,0,0.35)"; ctx.fillRect(wx + winW/2 - 1, winY, 2, winH); ctx.fillRect(wx, winY + winH/2 - 1, winW, 2);
       if (lit) { ctx.fillStyle = "rgba(255,215,106,0.25)"; ctx.fillRect(wx - size*0.08, winY - size*0.06, winW + size*0.16, winH + size*0.12); }
+      // Glass reflection: a diagonal shine across every window.
+      ctx.fillStyle = "rgba(255,255,255,0.28)";
+      ctx.beginPath(); ctx.moveTo(wx, winY + winH); ctx.lineTo(wx + winW*0.45, winY); ctx.lineTo(wx + winW*0.7, winY); ctx.lineTo(wx + winW*0.25, winY + winH); ctx.closePath(); ctx.fill();
     }
     var dx0 = sx - size*0.15;
     ctx.fillStyle = "#3e2723"; ctx.fillRect(dx0, bot - size*0.55, size*0.3, size*0.55);
@@ -1955,6 +2267,9 @@
     var cy = H/2;
     function wheel(wx){
       ctx.fillStyle = "#111"; ctx.beginPath(); ctx.arc(wx, cy + size*0.42, size*0.26, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = "#222"; ctx.beginPath(); ctx.arc(wx, cy + size*0.42, size*0.21, 0, Math.PI*2); ctx.fill();
+      ctx.strokeStyle = "#555"; ctx.lineWidth = Math.max(1, size*0.03);
+      for (var wsp=0; wsp<5; wsp++){ var wa = wsp * Math.PI*2/5; ctx.beginPath(); ctx.moveTo(wx, cy + size*0.42); ctx.lineTo(wx + Math.cos(wa)*size*0.2, cy + size*0.42 + Math.sin(wa)*size*0.2); ctx.stroke(); }
       ctx.fillStyle = "#9aa0a6"; ctx.beginPath(); ctx.arc(wx, cy + size*0.42, size*0.13, 0, Math.PI*2); ctx.fill();
       ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(wx - size*0.04, cy + size*0.38, size*0.04, 0, Math.PI*2); ctx.fill();
     }
@@ -1992,6 +2307,12 @@
           if (size > 60) { ctx.fillStyle = "#111"; ctx.font = "bold " + Math.max(12, size*0.16) + "px Arial"; ctx.textAlign = "center"; ctx.fillText("POLICE", sx, bodyY + size*0.32); }
         }
       }
+      // Door seam, handle and window shine — the car reads as one vehicle, not a flat box.
+      ctx.strokeStyle = "rgba(0,0,0,0.35)"; ctx.lineWidth = Math.max(1, size*0.03);
+      ctx.beginPath(); ctx.moveTo(sx + size*0.15, cy - size*0.5); ctx.lineTo(sx + size*0.15, bodyY + bodyH); ctx.stroke();
+      ctx.fillStyle = "#222"; ctx.fillRect(sx + size*0.28, bodyY + size*0.28, size*0.16, size*0.05);
+      ctx.fillStyle = "rgba(255,255,255,0.30)";
+      ctx.beginPath(); ctx.moveTo(sx - size*0.24, cy - size*0.2); ctx.lineTo(sx - size*0.05, cy - size*0.5); ctx.lineTo(sx + size*0.05, cy - size*0.5); ctx.lineTo(sx - size*0.14, cy - size*0.2); ctx.closePath(); ctx.fill();
       ctx.fillStyle = "#cfd8dc"; ctx.fillRect(sx + size*0.88, bodyY + size*0.18, size*0.12, size*0.18);
       ctx.fillStyle = "#37474f"; ctx.fillRect(sx + size*0.8, bodyY + size*0.3, size*0.14, size*0.08);
       ctx.fillStyle = "#fff59d"; ctx.beginPath(); ctx.arc(sx + size*0.92, bodyY + size*0.12, size*0.1, 0, Math.PI*2); ctx.fill();
@@ -2008,6 +2329,13 @@
     var ctx = c.getContext("2d");
     if (!ctx) return; // no canvas (e.g. headless test) — game logic still runs
     var W = c.width, H = c.height, pal = palette();
+    // Third-person camera: pull the camera back behind Ned so you can see him.
+    var ox = state.px, oy = state.py;
+    if (state.thirdPerson && !state.inVehicle) {
+      var bx = Math.cos(state.angle), by = Math.sin(state.angle);
+      var tryD = [0.9, 0.6, 0.3, 0];
+      for (var ci2=0; ci2<tryD.length; ci2++){ var cx2 = state.px - bx*tryD[ci2], cy2 = state.py - by*tryD[ci2]; if (!isWall(cx2, cy2)) { ox = cx2; oy = cy2; break; } }
+    }
     // v1.8.5 FPS counter (frames in the last second).
     state.fpsFrames = (state.fpsFrames || 0) + 1;
     var nowF = Date.now();
@@ -2043,21 +2371,40 @@
     ctx.fillStyle = fl; ctx.fillRect(0, H/2, W, H/2);
     ctx.strokeStyle = "rgba(255,205,0,0.25)"; ctx.lineWidth = 1;
     for (var fy = 0; fy < 5; fy++){ var yy = H/2 + (fy + 1) * (H/2) / 6; ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(W, yy); ctx.stroke(); }
-    // v1.8.1 realism: red-dust speckles on the floor, soft clouds in the sky.
+    // Highest-level sky: layered clouds with lit tops and shaded undersides,
+    // plus low sun rays. Drawn over the sky, under the walls.
+    for (var cl=0; cl<5; cl++){
+      var cx2 = ((cl*521 + 90) % W), cy2 = H*0.07 + cl*H*0.055, cw = 200 + (cl%3)*70, ch2 = 22 + (cl%2)*10;
+      ctx.fillStyle = "rgba(255,235,220,0.20)"; ctx.beginPath(); ctx.ellipse(cx2, cy2, cw, ch2, 0, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,0.22)"; ctx.beginPath(); ctx.ellipse(cx2 - cw*0.15, cy2 - ch2*0.35, cw*0.6, ch2*0.6, 0, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = "rgba(60,20,60,0.18)"; ctx.beginPath(); ctx.ellipse(cx2 + cw*0.1, cy2 + ch2*0.45, cw*0.7, ch2*0.5, 0, 0, Math.PI*2); ctx.fill();
+    }
+    // Sun rays fanning from the low dusk sun (outback / sunset only).
+    if (pal.skyBot === "#ff6b35" || pal.skyBot === "#ff7a2f") {
+      ctx.save(); ctx.translate(W*0.72, H*0.30); ctx.fillStyle = "rgba(255,220,150,0.07)";
+      for (var ry=0; ry<7; ry++){ ctx.save(); ctx.rotate(-0.9 + ry*0.3); ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(W*0.5, -W*0.03); ctx.lineTo(W*0.5, W*0.03); ctx.closePath(); ctx.fill(); ctx.restore(); }
+      ctx.restore();
+    }
+    // Ground texture: red-dust speckles, tyre tracks, grass tufts, small stones.
     ctx.fillStyle = "rgba(255,220,160,0.12)";
     for (var sp=0; sp<40; sp++){ ctx.fillRect((sp*173)%W, H/2 + ((sp*97)%(H/2)), 3, 2); }
-    ctx.fillStyle = "rgba(255,255,255,0.10)";
-    for (var cl=0; cl<3; cl++){ var cx2 = ((cl*521)%W), cy2 = H*0.10 + cl*H*0.06; ctx.beginPath(); ctx.ellipse(cx2, cy2, 180, 26, 0, 0, Math.PI*2); ctx.fill(); }
+    ctx.fillStyle = "rgba(0,0,0,0.20)";
+    for (var tt=0; tt<2; tt++){ ctx.beginPath(); ctx.moveTo(W*(0.30+tt*0.06), H); ctx.lineTo(W*(0.47+tt*0.02), H/2); ctx.lineTo(W*(0.49+tt*0.02), H/2); ctx.lineTo(W*(0.36+tt*0.06), H); ctx.closePath(); ctx.fill(); }
+    ctx.strokeStyle = "rgba(122,154,74,0.7)"; ctx.lineWidth = 2;
+    for (var gt=0; gt<18; gt++){ var gx2 = ((gt*211)%100)/100*W, gy2 = H*0.62 + ((gt*89)%30)/100*H; ctx.beginPath(); ctx.moveTo(gx2, gy2); ctx.lineTo(gx2-4, gy2-12); ctx.moveTo(gx2, gy2); ctx.lineTo(gx2+4, gy2-11); ctx.stroke(); }
+    ctx.fillStyle = "rgba(120,90,70,0.55)";
+    for (var stn=0; stn<14; stn++){ ctx.beginPath(); ctx.arc((stn*269)%W, H/2 + ((stn*151)%(H/2)), 3 + (stn%3), 0, Math.PI*2); ctx.fill(); }
     // Walls: raycast with texture stripes, per-wall colour, distance shading + fog.
     // v1.8.1 performance: 2px columns (960 rays instead of 1920) — same look, ~2x faster on a phone.
-    for (var x=0;x<W;x+=2){
+    var rayStep = state.rayStep || 2;
+    for (var x=0;x<W;x+=rayStep){
       var camX = 2*x/W - 1;
       var rayAngle = state.angle + camX * (state.aiming ? 0.28 : 0.5); // iron sights: narrower view
       var rx = Math.cos(rayAngle), ry = Math.sin(rayAngle);
       var dist = 0, hit = false, gx = 0, gy = 0;
-      while (!hit && dist < 12) { dist += 0.05; gx = Math.floor(state.px + rx*dist); gy = Math.floor(state.py + ry*dist); if (isWall(state.px + rx*dist, state.py + ry*dist)) hit = true; }
+      while (!hit && dist < 12) { dist += 0.05; gx = Math.floor(ox + rx*dist); gy = Math.floor(oy + ry*dist); if (isWall(ox + rx*dist, oy + ry*dist)) hit = true; }
       var wallH = Math.min(H * 1.15, 960 / Math.max(dist, 0.2));
-      var wallX = Math.abs(rx) > Math.abs(ry) ? (state.py + ry*dist) % 1 : (state.px + rx*dist) % 1;
+      var wallX = Math.abs(rx) > Math.abs(ry) ? (oy + ry*dist) % 1 : (ox + rx*dist) % 1;
       var stripe = ((wallX * 8) % 1 < 0.5) ? 1 : 0.82;
       var base = pal.wall[Math.abs(gx + gy) % 3];
       var bright = Math.max(0.22, 1 - dist / 11) * stripe;
@@ -2065,21 +2412,21 @@
       var lightF = (state.timeMode === "night" || (state.timeMode === "cycle" && (state.dayTime > 0.75 || state.dayTime < 0.2))) ? 0.55 : (state.timeMode === "dawn" || (state.timeMode === "cycle" && state.dayTime < 0.2)) ? 0.75 : state.timeMode === "sunset" ? 0.9 : 1;
       bright = bright * lightF;
       ctx.fillStyle = shade(base, bright);
-      ctx.fillRect(x, (H-wallH)/2, 2, wallH);
-      if ((wallX * 16) % 1 < 0.5) { ctx.fillStyle = "rgba(0,0,0,0.18)"; ctx.fillRect(x, (H-wallH)/2, 2, wallH); }
-      ctx.fillStyle = "rgba(0,0,0,0.25)"; ctx.fillRect(x, (H-wallH)/2, 2, Math.min(8, wallH * 0.08));
+      ctx.fillRect(x, (H-wallH)/2, rayStep, wallH);
+      if ((wallX * 16) % 1 < 0.5) { ctx.fillStyle = "rgba(0,0,0,0.18)"; ctx.fillRect(x, (H-wallH)/2, rayStep, wallH); }
+      ctx.fillStyle = "rgba(0,0,0,0.25)"; ctx.fillRect(x, (H-wallH)/2, rayStep, Math.min(8, wallH * 0.08));
       // Distance fog: pale overlay grows with distance; dust storm makes it much thicker.
       var fogA = Math.min(state.dustStorm ? 0.85 : 0.55, Math.max(0, (dist - (state.dustStorm ? 1.5 : 4)) / (state.dustStorm ? 6 : 12)));
-      if (fogA > 0){ ctx.fillStyle = "rgba(" + (pal.fogRgb || "10,0,20") + "," + fogA.toFixed(2) + ")"; ctx.fillRect(x, (H-wallH)/2, 2, wallH); }
+      if (fogA > 0){ ctx.fillStyle = "rgba(" + (pal.fogRgb || "10,0,20") + "," + fogA.toFixed(2) + ")"; ctx.fillRect(x, (H-wallH)/2, rayStep, wallH); }
     }
     var list = state.enemies.concat(state.bonuses).concat(state.markers || []).concat(state.pickups || []).concat(state.cryptoCoins || []).concat(state.trees || []).concat(state.rocks || []).concat(state.buildings || []).concat(state.traffic).concat(state.civilians).concat(state.mp && state.mp.peers ? state.mp.peers : []).slice().sort(function(a,b){
-      var da = (a.x-state.px)*(a.x-state.px)+(a.y-state.py)*(a.y-state.py);
-      var db = (b.x-state.px)*(b.x-state.px)+(b.y-state.py)*(b.y-state.py);
+      var da = (a.x-ox)*(a.x-ox)+(a.y-oy)*(a.y-oy);
+      var db = (b.x-ox)*(b.x-ox)+(b.y-oy)*(b.y-oy);
       return db-da;
     });
     for (var i=0;i<list.length;i++){
       var t = list[i];
-      var dx = t.x - state.px, dy = t.y - state.py;
+      var dx = t.x - ox, dy = t.y - oy;
       var dist = Math.sqrt(dx*dx+dy*dy);
       var ang = Math.atan2(dy,dx);
       var diffAng = ((ang - state.angle + Math.PI*3) % (Math.PI*2)) - Math.PI;
@@ -2097,14 +2444,23 @@
         ctx.fillStyle = "#8d6e63"; ctx.beginPath(); ctx.arc(sx, H/2 + size*0.2, size*0.6, Math.PI, 0); ctx.fill();
         ctx.fillStyle = "rgba(255,255,255,0.22)"; ctx.beginPath(); ctx.arc(sx - size*0.2, H/2 + size*0.05, size*0.25, Math.PI, 0); ctx.fill();
         ctx.fillStyle = "#6d4c41"; ctx.beginPath(); ctx.arc(sx - size*0.3, H/2 + size*0.25, size*0.35, Math.PI, 0); ctx.fill();
+        ctx.strokeStyle = "rgba(0,0,0,0.3)"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(sx - size*0.2, H/2 - size*0.1); ctx.lineTo(sx + size*0.1, H/2 + size*0.2); ctx.stroke();
+        ctx.fillStyle = "rgba(255,255,255,0.15)"; ctx.beginPath(); ctx.arc(sx + size*0.25, H/2 + size*0.05, size*0.18, Math.PI, 0); ctx.fill();
       } else if (t.kind === "building") {
         drawBuilding(ctx, sx, size, t, fogB, H);
-      } else if (t.kind === "pickup-health" || t.kind === "pickup-ammo") {
+      } else if (t.kind === "pickup-health" || t.kind === "pickup-ammo" || t.kind === "pickup-gun") {
         var pulse2 = 1 + 0.15 * Math.sin(Date.now()/250);
-        ctx.fillStyle = t.kind === "pickup-health" ? "#00e5a0" : "#ffcd00";
-        ctx.beginPath(); ctx.arc(sx, H/2, size*0.45*pulse2, 0, Math.PI*2); ctx.fill();
-        ctx.fillStyle = "#111"; ctx.font = "bold " + Math.max(16, size*0.4) + "px Arial"; ctx.textAlign = "center";
-        ctx.fillText(t.kind === "pickup-health" ? "+" : "A", sx, H/2 + size*0.15);
+        var pkCol = t.kind === "pickup-health" ? "#00e5a0" : t.kind === "pickup-gun" ? "#b388ff" : "#ffcd00";
+        var pkTxt = t.kind === "pickup-health" ? "+" : t.kind === "pickup-gun" ? "G" : "A";
+        // Boxes, not dots: a white box with a coloured lid and a big letter.
+        ctx.fillStyle = "rgba(0,0,0,0.4)"; ctx.beginPath(); ctx.ellipse(sx, H/2 + size*0.5, size*0.45, size*0.1, 0, 0, Math.PI*2); ctx.fill();
+        ctx.fillStyle = pkCol; ctx.globalAlpha = 0.35; ctx.beginPath(); ctx.arc(sx, H/2, size*0.75*pulse2, 0, Math.PI*2); ctx.fill(); ctx.globalAlpha = fogB;
+        ctx.fillStyle = "#ffffff"; ctx.fillRect(sx - size*0.4*pulse2, H/2 - size*0.4*pulse2, size*0.8*pulse2, size*0.8*pulse2);
+        ctx.fillStyle = pkCol; ctx.fillRect(sx - size*0.4*pulse2, H/2 - size*0.4*pulse2, size*0.8*pulse2, size*0.22*pulse2);
+        ctx.fillStyle = "rgba(0,0,0,0.15)"; ctx.fillRect(sx - size*0.4*pulse2, H/2 + size*0.28*pulse2, size*0.8*pulse2, size*0.12*pulse2);
+        ctx.fillStyle = "#111"; ctx.font = "bold " + Math.max(16, size*0.45) + "px Arial"; ctx.textAlign = "center";
+        ctx.fillText(pkTxt, sx, H/2 + size*0.25);
       } else if (t.kind === "robot") {
         var bob = Math.sin(Date.now()/300 + t.x*3) * size * 0.06;
         // Health bar above a damaged robot (2 hits to tag).
@@ -2118,6 +2474,13 @@
         ctx.fillStyle = "#37474f"; ctx.fillRect(sx - size*0.55, H/2 + size*0.55 + bob, size*0.22, size*0.5);
         ctx.fillRect(sx + size*0.33, H/2 + size*0.55 + bob, size*0.22, size*0.5);
         ctx.fillStyle = "#ffcd00"; ctx.fillRect(sx - size*0.18, H/2 - size*0.1 + bob, size*0.36, size*0.22);
+        ctx.fillStyle = "#c8ccd4";
+        ctx.beginPath(); ctx.arc(sx - size*0.4, H/2 - size*0.28 + bob, Math.max(2, size*0.04), 0, Math.PI*2); ctx.fill();
+        ctx.beginPath(); ctx.arc(sx + size*0.4, H/2 - size*0.28 + bob, Math.max(2, size*0.04), 0, Math.PI*2); ctx.fill();
+        // Warm rim light on the robot's sun side + a detailed blaster in hand.
+        ctx.fillStyle = "rgba(255,180,90,0.5)"; ctx.fillRect(sx + size*0.5, H/2 - size*0.35 + bob, Math.max(2, size*0.05), size*1.1);
+        ctx.fillStyle = "#1a1a22"; ctx.fillRect(sx + size*0.6, H/2 + size*0.2 + bob, size*0.35, size*0.08);
+        ctx.fillStyle = "#565d6b"; ctx.fillRect(sx + size*0.6, H/2 + size*0.2 + bob, size*0.1, size*0.08);
         // Helmet dome + glowing visor slit
         ctx.fillStyle = shade("#8e0000", fogB); ctx.beginPath(); ctx.arc(sx, H/2 - size*0.35 + bob, size*0.55, Math.PI, 0); ctx.fill();
         ctx.fillStyle = "#00e5ff"; ctx.fillRect(sx - size*0.4, H/2 - size*0.42 + bob, size*0.8, size*0.14);
@@ -2140,12 +2503,19 @@
         var spin = 1 + 0.15 * Math.sin(Date.now()/200 + t.x);
         ctx.fillStyle = "rgba(255,255,255,0.25)"; ctx.beginPath(); ctx.arc(sx, H/2, size*0.7*spin, 0, Math.PI*2); ctx.fill();
         ctx.fillStyle = t.colour || "#f7931a"; ctx.beginPath(); ctx.arc(sx, H/2, size*0.5, 0, Math.PI*2); ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.6)"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(sx, H/2, size*0.5, -2.4, -1.2); ctx.stroke();
+        ctx.fillStyle = "rgba(0,0,0,0.25)"; ctx.beginPath(); ctx.arc(sx, H/2 + size*0.28, size*0.3, 0, Math.PI*2); ctx.fill();
         ctx.fillStyle = "#fff"; ctx.font = "bold " + Math.max(12, size*0.45) + "px Arial"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
         ctx.fillText(t.sym || "C", sx, H/2 + 1);
       } else if (t.kind === "tree") {
         // Gum tree: trunk + canopy, scaled by distance.
         var th = size * (t.h || 1.8);
+        ctx.fillStyle = "rgba(0,0,0,0.35)"; ctx.beginPath(); ctx.ellipse(sx, H/2 + th*0.55, size*0.7, size*0.12, 0, 0, Math.PI*2); ctx.fill();
         ctx.fillStyle = "#6e4a2f"; ctx.fillRect(sx - size*0.08, H/2 + th*0.1, size*0.16, th*0.45);
+        ctx.strokeStyle = "rgba(0,0,0,0.35)"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(sx - size*0.04, H/2 + th*0.12); ctx.lineTo(sx - size*0.02, H/2 + th*0.5); ctx.stroke();
+        ctx.fillStyle = "#3d5a26";
+        ctx.beginPath(); ctx.arc(sx, H/2 - th*0.18, size*0.55, 0, Math.PI*2); ctx.fill();
         ctx.fillStyle = "#5a7d3a";
         ctx.beginPath(); ctx.arc(sx, H/2 - th*0.25, size*0.55, 0, Math.PI*2); ctx.fill();
         ctx.beginPath(); ctx.arc(sx - size*0.4, H/2 - th*0.1, size*0.35, 0, Math.PI*2); ctx.fill();
@@ -2164,12 +2534,13 @@
         ctx.beginPath(); ctx.moveTo(sx + size*0.4, H/2 - size*0.1 + bob2); ctx.lineTo(sx + size*0.65, H/2 - size*0.5 + bob2); ctx.stroke();
       } else {
         // Marker: beacon pillar of light + floating diamond. Gold = vehicle.
-        var isVeh = Math.abs(t.x - state.vehicle.x) < 0.6 && Math.abs(t.y - state.vehicle.y) < 0.6;
+        var isVeh = (Math.abs(t.x - state.vehicle.x) < 0.6 && Math.abs(t.y - state.vehicle.y) < 0.6) || (state.vehicle2 && Math.abs(t.x - state.vehicle2.x) < 0.6 && Math.abs(t.y - state.vehicle2.y) < 0.6);
+        var isVeh2 = state.vehicle2 && Math.abs(t.x - state.vehicle2.x) < 0.6 && Math.abs(t.y - state.vehicle2.y) < 0.6;
         var beam = ctx.createLinearGradient(0, H/2 - size*2, 0, H/2 + size);
         beam.addColorStop(0, "rgba(255,255,255,0)"); beam.addColorStop(1, t.colour);
         ctx.fillStyle = beam; ctx.fillRect(sx - size*0.15, H/2 - size*2, size*0.3, size*3);
         if (isVeh) {
-          drawCar(ctx, sx, size, { carType:"ute", colour:"#ff8f00", plate:"NED-77" }, fogB, H);
+          drawCar(ctx, sx, size, isVeh2 ? { carType:"ute", colour:"#e53935", plate:"NED-88" } : { carType:"ute", colour:"#ff8f00", plate:"NED-77" }, fogB, H);
         } else {
           ctx.fillStyle = t.colour; ctx.beginPath(); ctx.moveTo(sx, H/2 - size*0.7); ctx.lineTo(sx + size*0.4, H/2); ctx.lineTo(sx, H/2 + size*0.7); ctx.lineTo(sx - size*0.4, H/2); ctx.closePath(); ctx.fill();
           ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
@@ -2213,10 +2584,178 @@
       var hx = W/2, hy = H/2, hs = 18;
       ctx.beginPath(); ctx.moveTo(hx-hs, hy-hs); ctx.lineTo(hx-hs/2, hy-hs/2); ctx.moveTo(hx+hs, hy-hs); ctx.lineTo(hx+hs/2, hy-hs/2); ctx.moveTo(hx-hs, hy+hs); ctx.lineTo(hx-hs/2, hy+hs/2); ctx.moveTo(hx+hs, hy+hs); ctx.lineTo(hx+hs/2, hy+hs/2); ctx.stroke();
     }
+    // Highest-level finish: warm dusk light wash + soft vignette so the
+    // centre stays bright and the edges fall away like a real camera.
+    try {
+      var vg = ctx.createRadialGradient(W/2, H/2, Math.min(W,H)*0.42, W/2, H/2, Math.max(W,H)*0.72);
+      vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(12,4,24,0.34)");
+      ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "rgba(255,140,60,0.05)"; ctx.fillRect(0, 0, W, H);
+    } catch (e) {}
     drawMini();
-    drawViewmodel(ctx, W, H);
+    if (!state.inVehicle) drawNedThirdPerson(ctx, W, H); /* third-person only — Ned is always visible from behind */
     if (shook) { try { ctx.restore(); } catch (e) {} }
   }
+  // Toggle wheel: one big Menu button opens a wheel with the extra
+  // buttons (Aim Assist, Settings, Vehicle, Pause, Restart, Back to Home).
+  // FIRE / AIM stay on the bar; thumbstick, Y/X/B/A, Reload, Jump stay put.
+  function toggleWheel(){
+    var wm = $("wheelMenu"); if (!wm) return;
+    var open = wm.classList.toggle("open");
+    var wb = $("wheelBtn"); if (wb) wb.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  function closeWheel(){
+    var wm = $("wheelMenu"); if (wm) wm.classList.remove("open");
+    var wb = $("wheelBtn"); if (wb) wb.setAttribute("aria-expanded", "false");
+  }
+  // Third-person Ned: the player seen from behind — iron helmet, dark armour
+  // breastplate, long coat, revolver in the right hand. Original Xgo code-art
+  // inspired by Joel's photo (the photo itself is NOT in the game).
+  function drawNedThirdPerson(ctx, W, H){
+    var s = W / 1920, bob = 0;
+    var mv = state.moveVel ? Math.sqrt(state.moveVel.x*state.moveVel.x + state.moveVel.y*state.moveVel.y) : 0;
+    if (mv > 0.01) bob = Math.sin(Date.now()/180) * 6 * s * Math.min(1, mv * 8);
+    var kick = (state.recoil || 0) * H * 0.02;
+    var cx = W/2, base = H * 0.98 + bob;
+    ctx.save();
+    ctx.translate(cx, base - kick);
+    ctx.scale(s, s);
+    // Ground shadow under Ned's boots.
+    ctx.fillStyle = "rgba(0,0,0,0.45)"; ctx.beginPath(); ctx.ellipse(0, 44, 115, 18, 0, 0, Math.PI*2); ctx.fill();
+    // Long coat (back view): dark, flares to the ground.
+    ctx.fillStyle = "#23232e";
+    ctx.beginPath(); ctx.moveTo(-95, -330); ctx.lineTo(95, -330); ctx.lineTo(130, 40); ctx.lineTo(-130, 40); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,0.10)"; ctx.fillRect(-95, -330, 14, 370);
+    // Coat folds: dark vertical seams and stitching down the back.
+    ctx.fillStyle = "rgba(0,0,0,0.35)";
+    ctx.fillRect(-60, -320, 5, 350); ctx.fillRect(-12, -320, 4, 350); ctx.fillRect(38, -320, 5, 350);
+    ctx.fillStyle = "rgba(255,255,255,0.08)";
+    ctx.fillRect(-52, -320, 2, 350); ctx.fillRect(46, -320, 2, 350);
+    // Belt with brass buckle and a holster on the hip.
+    ctx.fillStyle = "#3a2416"; ctx.fillRect(-130, -180, 260, 22);
+    ctx.fillStyle = "#ffcd00"; ctx.fillRect(-14, -182, 28, 26);
+    ctx.fillStyle = "#111"; ctx.fillRect(-8, -176, 16, 14);
+    ctx.fillStyle = "#4a2c18"; ctx.fillRect(96, -180, 34, 70);
+    ctx.fillStyle = "#ffcd00"; ctx.fillRect(-130, 20, 260, 6);
+    // Boots at the base of the coat.
+    ctx.fillStyle = "#1a1210"; ctx.fillRect(-78, 28, 52, 16); ctx.fillRect(26, 28, 52, 16);
+    ctx.fillStyle = "rgba(255,255,255,0.15)"; ctx.fillRect(-78, 28, 52, 4); ctx.fillRect(26, 28, 52, 4);
+    // Armour breastplate on the back: steel plate with rivets.
+    ctx.fillStyle = "#6a707c";
+    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(-70, -330, 140, 150, 18); ctx.fill(); }
+    else { ctx.fillRect(-70, -330, 140, 150); }
+    ctx.fillStyle = "#9aa0ad";
+    for (var rv=0; rv<4; rv++){ ctx.beginPath(); ctx.arc(-52 + rv*35, -310, 5, 0, Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.arc(-52 + rv*35, -200, 5, 0, Math.PI*2); ctx.fill(); }
+    // Armour wear: scratches and a dent, plus a centre seam.
+    ctx.strokeStyle = "rgba(0,0,0,0.35)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(-40, -280); ctx.lineTo(-10, -250); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(20, -220); ctx.lineTo(45, -195); ctx.stroke();
+    ctx.beginPath(); ctx.arc(30, -260, 12, 0, Math.PI*2); ctx.stroke();
+    ctx.fillStyle = "rgba(0,0,0,0.25)"; ctx.fillRect(-2, -330, 4, 150);
+    ctx.fillStyle = "rgba(255,255,255,0.25)"; ctx.fillRect(-70, -330, 140, 10);
+    // Shoulders.
+    ctx.fillStyle = "#2b2b33";
+    ctx.beginPath(); ctx.ellipse(-88, -320, 34, 22, -0.3, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(88, -320, 34, 22, 0.3, 0, Math.PI*2); ctx.fill();
+    // Iron helmet (back): bucket shape with a narrow vent slit.
+    ctx.fillStyle = "#3a3f4a";
+    ctx.beginPath(); ctx.moveTo(-62, -470); ctx.lineTo(-62, -380); ctx.lineTo(62, -380); ctx.lineTo(62, -470); ctx.quadraticCurveTo(0, -520, -62, -470); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#565d6b"; ctx.fillRect(-62, -470, 124, 12);
+    ctx.fillStyle = "#111"; ctx.fillRect(-40, -430, 80, 8);
+    ctx.fillStyle = "rgba(255,255,255,0.22)"; ctx.fillRect(-58, -470, 10, 90);
+    // Helmet rivets around the rim and two vent slits.
+    ctx.fillStyle = "#c8ccd4";
+    for (var hr=0; hr<5; hr++){ ctx.beginPath(); ctx.arc(-48 + hr*24, -386, 4, 0, Math.PI*2); ctx.fill(); }
+    ctx.fillStyle = "#111"; ctx.fillRect(-40, -452, 80, 5);
+    // Right arm forward, holding the revolver — fully detailed:
+    // long octagonal barrel, front sight, muzzle ring, fluted cylinder
+    // with six chambers, frame, hammer, trigger + guard, wooden grip
+    // with grain and screws, blued-steel shading and wear.
+    ctx.strokeStyle = "#2b2b33"; ctx.lineWidth = 26; ctx.beginPath(); ctx.moveTo(88, -310); ctx.lineTo(150, -430); ctx.stroke();
+    ctx.strokeStyle = "rgba(255,180,90,0.5)"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(96, -318); ctx.lineTo(152, -424); ctx.stroke();
+    var gunG = ctx.createLinearGradient(138, 0, 162, 0);
+    gunG.addColorStop(0, "#0d0d12"); gunG.addColorStop(0.5, "#4a4f5c"); gunG.addColorStop(1, "#14141c");
+    ctx.fillStyle = gunG;
+    ctx.fillRect(140, -520, 14, 92);           // long barrel
+    ctx.fillStyle = "#6a707c"; ctx.fillRect(140, -520, 14, 6);   // muzzle ring
+    ctx.fillStyle = "#ffcd00"; ctx.fillRect(144, -530, 6, 10);   // front sight
+    ctx.fillStyle = "#2a2e38"; ctx.fillRect(136, -428, 22, 46);  // frame
+    ctx.fillStyle = "#565d6b";
+    for (var ch=0; ch<6; ch++){ var ca = ch * Math.PI/3; ctx.beginPath(); ctx.arc(147 + Math.cos(ca)*8, -405 + Math.sin(ca)*8, 3, 0, Math.PI*2); ctx.fill(); } // cylinder chambers
+    ctx.strokeStyle = "#0d0d12"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(147, -405, 13, 0, Math.PI*2); ctx.stroke();
+    ctx.fillStyle = "#8a8f9c"; ctx.fillRect(152, -438, 8, 14);   // hammer
+    ctx.strokeStyle = "#0d0d12"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(147, -372, 10, 0, Math.PI*0.9); ctx.stroke(); // trigger guard
+    ctx.fillStyle = "#c8ccd4"; ctx.fillRect(145, -378, 4, 12);   // trigger
+    ctx.fillStyle = "#6e4520"; ctx.fillRect(138, -366, 18, 42);  // wooden grip
+    ctx.strokeStyle = "rgba(0,0,0,0.4)"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(140, -356); ctx.lineTo(154, -352); ctx.moveTo(140, -344); ctx.lineTo(154, -340); ctx.moveTo(140, -332); ctx.lineTo(154, -328); ctx.stroke(); // grip grain
+    ctx.fillStyle = "#c8ccd4"; ctx.beginPath(); ctx.arc(147, -330, 3, 0, Math.PI*2); ctx.fill(); // grip screw
+    ctx.fillStyle = "rgba(255,255,255,0.25)"; ctx.fillRect(140, -520, 4, 92); // barrel shine
+    if (state.muzzle > 0) { ctx.fillStyle = "rgba(255,240,150,0.95)"; ctx.beginPath(); ctx.arc(147, -530, 26, 0, Math.PI*2); ctx.fill(); state.muzzle = 0; }
+    // Warm dusk rim light down Ned's right side — sun on the armour.
+    ctx.strokeStyle = "rgba(255,180,90,0.55)"; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(62, -470); ctx.lineTo(62, -380); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(95, -330); ctx.lineTo(130, 40); ctx.stroke();
+    // Left arm hangs at the side.
+    ctx.strokeStyle = "#2b2b33"; ctx.lineWidth = 24; ctx.beginPath(); ctx.moveTo(-88, -310); ctx.lineTo(-118, -160); ctx.stroke();
+    ctx.restore();
+  }
+  // Original outback background art (menu / loading): gum trees, a dirt track
+  // and a dusk sky, in the mood of Joel's Ned Kelly photo — drawn in code,
+  // the photo itself is NOT in the game. See README.
+  function drawOutbackBg(ctx, W, H){
+    var sky = ctx.createLinearGradient(0, 0, 0, H*0.62);
+    sky.addColorStop(0, "#2b1a4d"); sky.addColorStop(0.55, "#7a2d4d"); sky.addColorStop(1, "#e8763a");
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H*0.62);
+    var sunX = W*0.68, sunY = H*0.42;
+    var sg = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, H*0.35);
+    sg.addColorStop(0, "rgba(255,240,180,0.95)"); sg.addColorStop(1, "rgba(255,160,60,0)");
+    ctx.fillStyle = sg; ctx.fillRect(sunX - H*0.4, sunY - H*0.4, H*0.8, H*0.8);
+    ctx.fillStyle = "#ffd27a"; ctx.beginPath(); ctx.arc(sunX, sunY, H*0.09, 0, Math.PI*2); ctx.fill();
+    ctx.save(); ctx.translate(sunX, sunY); ctx.fillStyle = "rgba(255,220,150,0.10)";
+    for (var sry=0; sry<6; sry++){ ctx.save(); ctx.rotate(-1.1 + sry*0.44); ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(W*0.4, -W*0.02); ctx.lineTo(W*0.4, W*0.02); ctx.closePath(); ctx.fill(); ctx.restore(); }
+    ctx.restore();
+    for (var bgc=0; bgc<4; bgc++){ var bcx = W*(0.12 + bgc*0.24), bcy = H*(0.10 + (bgc%2)*0.07);
+      ctx.fillStyle = "rgba(255,235,220,0.22)"; ctx.beginPath(); ctx.ellipse(bcx, bcy, W*0.09, H*0.03, 0, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = "rgba(60,20,60,0.16)"; ctx.beginPath(); ctx.ellipse(bcx + W*0.02, bcy + H*0.015, W*0.07, H*0.02, 0, 0, Math.PI*2); ctx.fill(); }
+    ctx.fillStyle = "#8c2f1b";
+    for (var m=0;m<6;m++){ var mw = W*0.12, mx = (m*0.17+0.02)*W, mh = H*0.06 + ((m*53)%3)*H*0.02; ctx.fillRect(mx, H*0.62 - mh, mw, mh); ctx.fillStyle = "rgba(255,180,120,0.25)"; ctx.fillRect(mx, H*0.62 - mh, mw, mh*0.25); ctx.fillStyle = "#8c2f1b"; }
+    ctx.fillStyle = "#5a3a22"; ctx.fillRect(0, H*0.62, W, H*0.38);
+    ctx.fillStyle = "#c98d5a";
+    ctx.beginPath(); ctx.moveTo(W*0.42, H); ctx.lineTo(W*0.58, H); ctx.lineTo(W*0.53, H*0.62); ctx.lineTo(W*0.47, H*0.62); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "rgba(0,0,0,0.15)";
+    for (var tr=0; tr<8; tr++){ var ty = H*0.66 + tr*H*0.04; ctx.fillRect(W*0.485, ty, W*0.03, 3); }
+    ctx.fillStyle = "#3a2a1a";
+    for (var fp=0; fp<5; fp++){ var fx = W*(0.36 - fp*0.02), fy = H*(0.98 - fp*0.07), fh = H*(0.05 + fp*0.008); ctx.fillRect(fx, fy - fh, 5, fh); }
+    function gum(tx, th){
+      var ty2 = H*0.66;
+      ctx.fillStyle = "#d8cfc0"; ctx.fillRect(tx - 4, ty2 - th, 8, th);
+      ctx.fillStyle = "#2f5d33";
+      ctx.beginPath(); ctx.arc(tx - th*0.25, ty2 - th*1.05, th*0.32, 0, Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.arc(tx + th*0.2, ty2 - th*1.15, th*0.38, 0, Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.arc(tx, ty2 - th*1.35, th*0.3, 0, Math.PI*2); ctx.fill();
+    }
+    gum(W*0.10, H*0.30); gum(W*0.22, H*0.22); gum(W*0.86, H*0.34); gum(W*0.95, H*0.24);
+    ctx.strokeStyle = "#7a9a4a"; ctx.lineWidth = 2;
+    for (var g2=0; g2<24; g2++){ var gx = ((g2*137)%100)/100*W, gy = H*(0.68 + ((g2*61)%28)/100); ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx - 4, gy - 10); ctx.moveTo(gx, gy); ctx.lineTo(gx + 4, gy - 9); ctx.stroke(); }
+    ctx.strokeStyle = "rgba(20,10,30,0.8)"; ctx.lineWidth = 2;
+    for (var b2=0; b2<4; b2++){ var bx2 = W*(0.3 + b2*0.12), by2 = H*(0.16 + b2*0.03); ctx.beginPath(); ctx.moveTo(bx2 - 8, by2); ctx.quadraticCurveTo(bx2, by2 - 6, bx2 + 8, by2); ctx.stroke(); }
+  }
+  function applyMenuBackground(){
+    try {
+      var bc = $("menuBgCanvas");
+      if (bc && bc.getContext) { var bctx = bc.getContext("2d"); if (bctx) drawOutbackBg(bctx, bc.width, bc.height); }
+      var off = document.createElement("canvas"); off.width = 960; off.height = 540;
+      var octx = off.getContext("2d"); if (!octx) return;
+      drawOutbackBg(octx, 960, 540);
+      document.body.style.backgroundImage = "url(" + off.toDataURL("image/png") + ")";
+      document.body.style.backgroundSize = "cover";
+      document.body.style.backgroundAttachment = "fixed";
+      document.body.style.backgroundPosition = "center";
+    } catch (e) { /* headless / no canvas — the page keeps its solid background */ }
+  }
+  // Unused since the game went third-person only (Joel, 13 Dec): the old
+  // first-person viewmodel is kept for reference but never drawn now.
   // First-person viewmodel: a realistic Neon Blaster held in two hands,
   // drawn in 3D perspective at the bottom of the 1080p screen. It kicks up
   // when firing, flashes at the muzzle, and drops/tilts while reloading.
@@ -2314,8 +2853,9 @@
     dot(RESCUE_SPOT.x, RESCUE_SPOT.y, "#4db6ac", 5);
     dot(ESCAPE.x, ESCAPE.y, "#29b6f6", 5);
     dot(state.vehicle.x, state.vehicle.y, "#ffcd00", 5);
+    if (state.vehicle2) dot(state.vehicle2.x, state.vehicle2.y, "#ff5252", 5);
     for (var bi=0;bi<(state.buildings||[]).length;bi++) dot(state.buildings[bi].x, state.buildings[bi].y, "#8d6e63", 2);
-    for (var pi2=0;pi2<(state.pickups||[]).length;pi2++) dot(state.pickups[pi2].x, state.pickups[pi2].y, state.pickups[pi2].pickup === "health" ? "#00e5a0" : "#ffcd00", 3);
+    for (var pi2=0;pi2<(state.pickups||[]).length;pi2++) dot(state.pickups[pi2].x, state.pickups[pi2].y, state.pickups[pi2].pickup === "health" ? "#00e5a0" : state.pickups[pi2].pickup === "gun" ? "#b388ff" : "#ffcd00", 3);
     for (var ci2=0;ci2<(state.cryptoCoins||[]).length;ci2++) dot(state.cryptoCoins[ci2].x, state.cryptoCoins[ci2].y, state.cryptoCoins[ci2].colour || "#f7931a", 3);
     for (var i=0;i<state.enemies.length;i++) dot(state.enemies[i].x, state.enemies[i].y, "#e53935", 3);
     for (var ti=0;ti<state.traffic.length;ti++) dot(state.traffic[ti].x, state.traffic[ti].y, "#29b6f6", 3);
@@ -2358,7 +2898,7 @@
       if (!found) { found = { kind:"peer", name:msg.name, x:msg.x, y:msg.y, r:0.4 }; state.mp.peers.push(found); }
       found.x = msg.x; found.y = msg.y;
     } else if (msg.type === "tag") {
-      state.mp.sharedScore = msg.score; $("gameMsg").textContent = "Teammate tagged a robot! Shared score: " + msg.score;
+      state.mp.sharedScore = msg.score; showGameMsg("Teammate tagged a robot! Shared score: " + msg.score);
     } else if (msg.type === "down") {
       mpNotice(msg.name + " is DOWN — press Revive teammate to help!");
       var rb = $("reviveBtn"); if (rb) rb.style.display = "inline-block";
@@ -2819,7 +3359,7 @@
     $("pauseBtn").addEventListener("click", function(){
       state.paused = !state.paused;
       $("pauseBtn").textContent = state.paused ? "Resume" : "Pause";
-      $("gameMsg").textContent = state.paused ? "Paused." : "Go!";
+      showGameMsg(state.paused ? "Paused." : "Go!");
       var ov = $("pauseOverlay"); if (ov) ov.style.display = state.paused ? "flex" : "none";
     });
     var wb2 = $("weaponBtn"); if (wb2) wb2.addEventListener("click", cycleWeapon);
@@ -2827,6 +3367,24 @@
     var fb = $("fireBtn"); if (fb) { fb.addEventListener("mousedown", function(){ state.holdingFire = true; fire(); }); fb.addEventListener("mouseup", function(){ state.holdingFire = false; }); fb.addEventListener("mouseleave", function(){ state.holdingFire = false; }); }
     var ft2 = $("fireTouch"); if (ft2) { ft2.addEventListener("touchstart", function(){ state.holdingFire = true; fire(); }, {passive:true}); ft2.addEventListener("touchend", function(){ state.holdingFire = false; }); }
     $("vehicleBtn").addEventListener("click", toggleVehicle);
+    var whb = $("wheelBtn"); if (whb) whb.addEventListener("click", toggleWheel);
+    var aab2 = $("aimAssistBtn"); if (aab2) aab2.addEventListener("click", toggleAimAssist);
+    var swb = $("settingsWheelBtn"); if (swb) swb.addEventListener("click", function(){ closeWheel(); stopMusic(); if (state.timer) clearInterval(state.timer); state.playing = false; showPage("menu"); var sc3 = $("settingsCard"); if (sc3 && sc3.scrollIntoView) sc3.scrollIntoView(); });
+    // Settings menu controls (menu page): view, aim assist, music, minimap, HUD size.
+    var aat = $("aimAssistToggle"); if (aat) aat.addEventListener("change", function(){ state.aimAssist = this.checked; saveScores(); updateHud(); });
+    var aar = $("aimAssistRange"); if (aar) aar.addEventListener("input", function(){ state.aimAssistStrength = this.value / 100; var el = $("aimAssistNow"); if (el) el.textContent = this.value + "%"; saveScores(); updateHud(); });
+    var mut = $("musicToggle"); if (mut) mut.addEventListener("change", function(){ state.music = this.checked; saveScores(); if (!state.music) stopMusic(); });
+    var mmt = $("minimapToggle"); if (mmt) mmt.addEventListener("change", function(){ state.minimap = this.checked; saveScores(); applyDisplaySettings(); });
+    var hss = $("hudSizeSelect"); if (hss) hss.addEventListener("change", function(){ state.hudSize = this.value; saveScores(); applyDisplaySettings(); });
+    var qsel = $("qualitySelect"); if (qsel) qsel.addEventListener("change", function(){ state.graphicsQuality = this.value; saveScores(); applyCanvasQuality(); draw(); });
+    syncSettingsUI();
+    // Closing the wheel when you pick one of its actions:
+    var pb2 = $("pauseBtn"); if (pb2) pb2.addEventListener("click", closeWheel);
+    var rb2 = $("restartBtn"); if (rb2) rb2.addEventListener("click", closeWheel);
+    var qb2 = $("quitBtn"); if (qb2) qb2.addEventListener("click", function(){ closeWheel(); stopMusic(); });
+    var vb5 = $("vehicleBtn"); if (vb5) vb5.addEventListener("click", closeWheel);
+    var evb2 = $("enterVehicleBtn"); if (evb2) evb2.addEventListener("click", toggleVehicle);
+    applyMenuBackground();
     $("fireBtn").addEventListener("click", fire);
     var aimB = $("aimBtn"); if (aimB) aimB.addEventListener("click", toggleAim);
     var rvB = $("reviveBtn"); if (rvB) rvB.addEventListener("click", reviveTeammate);
@@ -2835,6 +3393,8 @@
     var jt = $("jumpTouch"); if (jt) jt.addEventListener("click", jump);
     var kt = $("kneelTouch"); if (kt) kt.addEventListener("click", toggleCrouch);
     var rt = $("reloadTouch"); if (rt) rt.addEventListener("click", reload);
+    var mb = $("missionsBtn"); if (mb) mb.addEventListener("click", toggleMissions);
+    var sb = $("statsBtn"); if (sb) sb.addEventListener("click", toggleStats);
     var mpC = $("mpCreateBtn"); if (mpC) mpC.addEventListener("click", mpCreateLobby);
     var mpJ = $("mpJoinBtn"); if (mpJ) mpJ.addEventListener("click", mpJoinLobby);
     var mpL = $("mpLeaveBtn"); if (mpL) mpL.addEventListener("click", mpLeave);
@@ -2916,7 +3476,7 @@
       if (key === "f" && state.page === "play") { toggleAim(); }
       if (key === "c" && state.page === "play") { toggleCrouch(); }
       if (key === "r" && state.page === "play") { reload(); }
-      if (state.page === "play" && ["1","2","3","4","5"].indexOf(key) >= 0) { switchWeapon(parseInt(key, 10) - 1); }
+      if (state.page === "play" && ["1","2","3","4","5","6","7"].indexOf(key) >= 0) { switchWeapon(parseInt(key, 10) - 1); }
       if (key === "e" && state.page === "play") { toggleVehicle(); }
       if (key === "p" && state.page === "play") { $("pauseBtn").click(); }
     });
@@ -2931,10 +3491,11 @@
     updateAI: updateAI, initAI: initAI, aiDirectorTick: aiDirectorTick, moveTraffic: moveTraffic, moveCivilians: moveCivilians,
     spawnRobot: spawnRobot, MAP: MAP, drawViewmodel: drawViewmodel, sfx: sfx, spawnTrees: spawnTrees, noise: noise,
     mpCreateLobby: mpCreateLobby, mpJoinLobby: mpJoinLobby, mpConnectHost: mpConnectHost, mpLeave: mpLeave, mpSend: mpSend, mpHandle: mpHandle,
-    toggleAim: toggleAim, jump: jump, toggleCrouch: toggleCrouch, renderMissions: renderMissions, spawnRobotAt: spawnRobotAt, timeLabel: timeLabel, ambientEventTick: ambientEventTick, checkMission: checkMission,
+    toggleAim: toggleAim, jump: jump, toggleCrouch: toggleCrouch, renderMissions: renderMissions, toggleMissions: toggleMissions, closeMissions: closeMissions, toggleStats: toggleStats, closeStats: closeStats, showGameMsg: showGameMsg, spawnRobotAt: spawnRobotAt, timeLabel: timeLabel, ambientEventTick: ambientEventTick, checkMission: checkMission,
     newBrain: newBrain, brainThink: brainThink, scoreGoals: scoreGoals, squadOf: squadOf, squadMorale: squadMorale, civilianThink: civilianThink,
+    hasLOS: hasLOS, aiScale: aiScale, nearestRealCover: nearestRealCover, respawnPickups: respawnPickups, toggleVehicle: toggleVehicle, nearestVehicle: nearestVehicle, drawNedThirdPerson: drawNedThirdPerson, drawOutbackBg: drawOutbackBg, spawnPickups: spawnPickups, checkPickups: checkPickups, toggleWheel: toggleWheel, closeWheel: closeWheel, toggleAimAssist: toggleAimAssist, applyAimAssist: applyAimAssist, nearestAimTarget: nearestAimTarget, syncSettingsUI: syncSettingsUI, applyDisplaySettings: applyDisplaySettings, applyCanvasQuality: applyCanvasQuality, startMusic: startMusic, stopMusic: stopMusic, isTouchDevice: isTouchDevice,
     setBciMode: setBciMode, bciCommand: bciCommand, dwellCheck: dwellCheck, bciConnectBluetooth: bciConnectBluetooth, bciConnectSerial: bciConnectSerial,
-    spawnPickups: spawnPickups, checkPickups: checkPickups, updateObjective: updateObjective, loadSavedScores: loadSavedScores, saveScores: saveScores, drawNedLogo: drawNedLogo, psFocus: psFocus,
+    updateObjective: updateObjective, loadSavedScores: loadSavedScores, saveScores: saveScores, drawNedLogo: drawNedLogo, psFocus: psFocus,
     switchWeapon: switchWeapon, cycleWeapon: cycleWeapon, curWeapon: curWeapon, WEAPONS: WEAPONS, reload: reload, drawBuilding: drawBuilding, drawCar: drawCar,
     drawLobbyHero: drawLobbyHero, drawRankBadge: drawRankBadge, drawStoreHero: drawStoreHero, drawPassHero: drawPassHero, renderStore: renderStore, renderPass: renderPass, buyStore: buyStore, unlockPass: unlockPass, STORE_ITEMS: STORE_ITEMS, PASS_CARDS: PASS_CARDS, goPlay: goPlay, finishGame: finishGame };
 })();
