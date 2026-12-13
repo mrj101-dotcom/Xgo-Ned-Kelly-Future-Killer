@@ -1,5 +1,7 @@
 # Ned Kelly: Future Killer — a Real Game
 
+© 2026 Joel Garland / Xgo — All rights reserved. Do not copy, redistribute or use commercially without permission.
+
 **US$19 one-off (web / source files) · v100.0 · Single-file HTML/JS game — whole new AI brain + one-screen controls + Season 1 menu + Brain Interface readiness + crypto coins, levels & daily challenges**
 **Proposed Google Play price: US$2.99 one-off (playable app only)**
 
@@ -128,3 +130,7 @@ levels, testing on real devices, and — for any store release —
 the store's own accounts, fees and review.
 
 - v100.0 third-person only + toggle wheel + aim assist + Settings (13 Dec 2026, Joel: "Can't see the character it's not third person", "make the extra buttons on the bottom in the toggle wheel", "What about am assist", "set the aim assist in settings", "Have it a third person game", "No first person mode"): the game is **third-person only** — Ned is always visible from behind, centre-screen, from the moment a game starts; there is **no first-person mode** left (no View button, no V-key switch, no Settings option for it). The crowded bottom bar is now a **toggle wheel** — one big ⋯ Menu button opens a wheel with Aim Assist, Settings, Enter vehicle, Pause, Restart and Back to Home, while FIRE / AIM, the thumbstick, Y/X/B/A, Reload and Jump stay on screen. **Aim assist** gently snaps your aim to the nearest robot in the centre of the view when you fire or aim (on by default on phones, off on desktop), with an on/off toggle in the wheel and a strength slider in Settings — subtle, never auto-kill. The **Settings menu** (wheel, or the home screen) puts aim assist on/off + strength, sound, music (soft outback tune), sensitivity, volume, mini-map on/off, HUD size and difficulty together, all saved on the device (localStorage) so they persist. Tested 44/44 (jsdom, 0 JS errors) before the first-person removal, then re-tested after it. Version kept at v100.0.
+
+## Contribute
+
+Want to help add to this project? See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions are welcome via pull request and are licensed to Joel Garland / Xgo — see CONTRIBUTING.md for details.
